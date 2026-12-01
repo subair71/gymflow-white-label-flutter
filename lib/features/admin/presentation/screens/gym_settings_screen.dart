@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../../../core/config/tenant_brand_config.dart';
+import '../../../../data/repositories/auth_repository.dart';
 import '../../../../core/widgets/status_badge.dart';
 import '../providers/admin_providers.dart';
 
@@ -102,6 +103,39 @@ class _GymSettingsScreenState extends ConsumerState<GymSettingsScreen> {
       }
     } finally {
       if (mounted) setState(() => _savingBrand = false);
+    }
+  }
+
+  Future<void> _confirmDeleteAccount() async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Delete Account?'),
+        content: const Text(
+          'This permanently deletes your login profile from this device and Firebase. Gym member records remain intact for your team.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: const Text('Delete'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+    try {
+      await ref.read(authRepositoryProvider).deleteAccount();
+      if (mounted) context.go('/login');
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Re-authenticate before deleting: $e')),
+        );
+      }
     }
   }
 
@@ -280,6 +314,33 @@ class _GymSettingsScreenState extends ConsumerState<GymSettingsScreen> {
                   onChanged: (v) => ref
                       .read(biometricTurnstileLockProvider.notifier)
                       .state = v,
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+          Text('Account', style: tt.titleLarge),
+          const SizedBox(height: 8),
+          Card(
+            child: Column(
+              children: [
+                ListTile(
+                  leading: const Icon(Icons.logout_rounded),
+                  title: const Text('Sign out'),
+                  onTap: () async {
+                    await ref.read(authRepositoryProvider).signOut();
+                    if (mounted) context.go('/login');
+                  },
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: Icon(Icons.delete_forever_outlined, color: cs.error),
+                  title: Text(
+                    'Delete my account',
+                    style: TextStyle(color: cs.error),
+                  ),
+                  subtitle: const Text('Required for Google Play compliance'),
+                  onTap: _confirmDeleteAccount,
                 ),
               ],
             ),

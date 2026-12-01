@@ -1,10 +1,12 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 import '../../../../core/cache/local_cache_service.dart';
 import '../../../../core/config/tenant_brand_config.dart';
 import '../../../../core/firebase/firestore_paths.dart';
 import '../../../../data/repositories/attendance_repository.dart';
+import '../../../members/presentation/providers/member_providers.dart';
 import '../../data/repositories/operations_repository_impl.dart';
 import '../../domain/entities/operations_entities.dart';
 import '../../domain/repositories/operations_repository.dart';
@@ -20,9 +22,42 @@ final manualCheckInInputProvider = StateProvider<String>((ref) => '');
 final lastVerifiedMemberProvider =
     StateProvider<String>((ref) => 'Arjun Menon');
 
+final firestoreCheckInsStreamProvider = StreamProvider<List<CheckInRecord>>((ref) {
+  if (Firebase.apps.isEmpty) {
+    return const Stream.empty();
+  }
+  final tenantId = LocalCacheService.instance.activeTenantId ?? 'default';
+  return FirebaseFirestore.instance
+      .collection(FirestorePaths.attendance(tenantId))
+      .orderBy('checkedInAt', descending: true)
+      .limit(25)
+      .snapshots()
+      .map((snap) {
+    return snap.docs.map((doc) {
+      final d = doc.data();
+      final checkedAt = DateTime.tryParse(d['checkedInAt'] as String? ?? '');
+      final timeLabel = checkedAt != null
+          ? DateFormat('hh:mm a').format(checkedAt)
+          : 'Just now';
+      return CheckInRecord(
+        memberId: d['memberId'] as String? ?? doc.id,
+        memberName: d['memberName'] as String? ?? 'Member',
+        planName: (d['method'] as String? ?? 'qr').toUpperCase(),
+        statusLabel: 'Checked in',
+        isExpiringSoon: false,
+        timeLabel: timeLabel,
+      );
+    }).toList();
+  });
+});
+
 class CheckInNotifier extends Notifier<List<CheckInRecord>> {
   @override
   List<CheckInRecord> build() {
+    final remote = ref.watch(firestoreCheckInsStreamProvider).valueOrNull;
+    if (remote != null && remote.isNotEmpty) {
+      return remote;
+    }
     final prefix = ref.watch(tenantBrandProvider).memberIdPrefix;
     return ref.read(operationsRepositoryProvider).fetchRecentCheckIns(prefix);
   }
@@ -62,6 +97,25 @@ final checkInsProvider =
 class RenewalsDueNotifier extends Notifier<List<RenewalDueItem>> {
   @override
   List<RenewalDueItem> build() {
+    final remoteMembers = ref.watch(firestoreMembersStreamProvider).valueOrNull;
+    if (remoteMembers != null && remoteMembers.isNotEmpty) {
+      final now = DateTime.now();
+      final upcoming = remoteMembers
+          .where((m) => m.expiryDate.difference(now).inDays <= 7)
+          .map((m) {
+        final daysLeft = m.expiryDate.difference(now).inDays;
+        return RenewalDueItem(
+          memberId: m.id,
+          memberName: m.fullName,
+          planAndDueLabel: daysLeft < 0
+              ? '${m.planName} · Overdue ${daysLeft.abs()}d'
+              : '${m.planName} · Due in ${daysLeft}d',
+          amount: 1499,
+          isOverdue: daysLeft < 0,
+        );
+      }).toList();
+      if (upcoming.isNotEmpty) return upcoming;
+    }
     return ref.read(operationsRepositoryProvider).fetchRenewalsDue();
   }
 
