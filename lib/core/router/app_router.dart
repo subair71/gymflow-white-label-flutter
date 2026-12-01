@@ -1,0 +1,108 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../features/admin/presentation/screens/analytics_reports_screen.dart';
+import '../../features/admin/presentation/screens/expenses_ledger_screen.dart';
+import '../../features/admin/presentation/screens/gym_settings_screen.dart';
+import '../../features/admin/presentation/screens/staff_payroll_screen.dart';
+import '../../features/growth/presentation/screens/events_ticketing_screen.dart';
+import '../../features/growth/presentation/screens/membership_plans_screen.dart';
+import '../../features/growth/presentation/screens/online_presence_screen.dart';
+import '../../features/growth/presentation/screens/trainers_pt_screen.dart';
+import '../../features/members/presentation/screens/enquiries_leads_screen.dart';
+import '../../features/members/presentation/screens/member_digital_pass_screen.dart';
+import '../../features/members/presentation/screens/member_profile_screen.dart';
+import '../../features/members/presentation/screens/members_directory_screen.dart';
+import '../../features/operations/presentation/screens/notifications_screen.dart';
+import '../../features/operations/presentation/screens/overview_screen.dart';
+import '../../features/operations/presentation/screens/qr_scanner_screen.dart';
+import '../../features/operations/presentation/screens/workout_schedule_screen.dart';
+import '../widgets/app_shell.dart';
+
+final _rootNavigatorKey = GlobalKey<NavigatorState>();
+final _shellNavigatorKey = GlobalKey<NavigatorState>();
+
+final appRouterProvider = Provider<GoRouter>((ref) {
+  return GoRouter(
+    navigatorKey: _rootNavigatorKey,
+    initialLocation: '/overview',
+    routes: [
+      ShellRoute(
+        navigatorKey: _shellNavigatorKey,
+        builder: (context, state, child) => AppShell(
+          currentLocation: state.uri.path,
+          child: child,
+        ),
+        routes: [
+          GoRoute(
+            path: '/overview',
+            builder: (_, __) => const OverviewScreen(),
+          ),
+          GoRoute(
+            path: '/members',
+            builder: (_, __) => const MembersDirectoryScreen(),
+          ),
+          GoRoute(
+            path: '/check-in/scanner',
+            builder: (_, __) => const QrScannerScreen(),
+          ),
+          GoRoute(
+            path: '/plans',
+            builder: (_, __) => const MembershipPlansScreen(),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: '/schedule',
+        builder: (_, __) => const WorkoutScheduleScreen(),
+      ),
+      GoRoute(
+        path: '/notifications',
+        builder: (_, __) => const NotificationsScreen(),
+      ),
+      GoRoute(
+        path: '/members/:id',
+        builder: (_, state) => MemberProfileScreen(
+          memberId: state.pathParameters['id'] ?? 'UF-1042',
+        ),
+      ),
+      GoRoute(
+        path: '/member/pass',
+        builder: (_, __) => const MemberDigitalPassScreen(),
+      ),
+      GoRoute(
+        path: '/leads',
+        builder: (_, __) => const EnquiriesLeadsScreen(),
+      ),
+      GoRoute(
+        path: '/trainers',
+        builder: (_, __) => const TrainersPtScreen(),
+      ),
+      GoRoute(
+        path: '/events',
+        builder: (_, __) => const EventsTicketingScreen(),
+      ),
+      GoRoute(
+        path: '/online-presence',
+        builder: (_, __) => const OnlinePresenceScreen(),
+      ),
+      GoRoute(
+        path: '/finance/ledger',
+        builder: (_, __) => const ExpensesLedgerScreen(),
+      ),
+      GoRoute(
+        path: '/analytics',
+        builder: (_, __) => const AnalyticsReportsScreen(),
+      ),
+      GoRoute(
+        path: '/staff',
+        builder: (_, __) => const StaffPayrollScreen(),
+      ),
+      GoRoute(
+        path: '/settings',
+        builder: (_, __) => const GymSettingsScreen(),
+      ),
+    ],
+  );
+});
