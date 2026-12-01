@@ -40,7 +40,7 @@ class _RecordPaymentScreenState extends ConsumerState<RecordPaymentScreen> {
     if (amount <= 0) return;
     setState(() => _submitting = true);
     try {
-      final tenantId = LocalCacheService.instance.getActiveTenantId() ?? 'demo';
+      final tenantId = LocalCacheService.instance.activeTenantId ?? 'demo';
       final brand = ref.read(tenantBrandProvider);
       final invoiceId =
           await ref.read(paymentRepositoryProvider).recordPaymentAndExtendMember(
@@ -48,10 +48,12 @@ class _RecordPaymentScreenState extends ConsumerState<RecordPaymentScreen> {
                 memberId: widget.memberId,
                 memberName: widget.memberName,
                 memberPhone: widget.memberPhone,
+                planId: 'monthly_standard',
+                planName: 'Monthly Standard',
                 amount: amount,
-                currency: brand.currency,
+                currency: brand.currencySymbol.trim(),
                 method: _method,
-                extendDays: 30,
+                durationDays: 30,
                 sendWhatsAppReceipt: _sendReceipt,
               );
       if (mounted) {
@@ -112,7 +114,8 @@ class _RecordPaymentScreenState extends ConsumerState<RecordPaymentScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Amount (${brand.currency})', style: tt.titleMedium),
+                  Text('Amount (${brand.currencySymbol.trim()})',
+                      style: tt.titleMedium),
                   const SizedBox(height: 12),
                   TextField(
                     controller: _amountCtrl,
@@ -121,7 +124,7 @@ class _RecordPaymentScreenState extends ConsumerState<RecordPaymentScreen> {
                       fontWeight: FontWeight.w800,
                     ),
                     decoration: InputDecoration(
-                      prefixText: '${brand.currency} ',
+                      prefixText: brand.currencySymbol,
                       hintText: '0.00',
                     ),
                   ),
@@ -132,7 +135,7 @@ class _RecordPaymentScreenState extends ConsumerState<RecordPaymentScreen> {
                     children: presets
                         .map(
                           (p) => ActionChip(
-                            label: Text('${brand.currency} $p'),
+                            label: Text('${brand.currencySymbol}$p'),
                             onPressed: () =>
                                 setState(() => _amountCtrl.text = p),
                           ),
@@ -196,7 +199,8 @@ class _RecordPaymentScreenState extends ConsumerState<RecordPaymentScreen> {
                     ),
                   )
                 : const Icon(Icons.check_circle_outline, size: 18),
-            label: Text(_submitting ? 'Processing...' : 'Confirm & Extend (+30d)'),
+            label:
+                Text(_submitting ? 'Processing...' : 'Confirm & Extend (+30d)'),
           ),
         ],
       ),

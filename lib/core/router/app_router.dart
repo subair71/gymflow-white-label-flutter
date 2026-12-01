@@ -2,12 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../data/repositories/auth_repository.dart';
 import '../../features/admin/presentation/screens/analytics_reports_screen.dart';
 import '../../features/admin/presentation/screens/expenses_ledger_screen.dart';
 import '../../features/admin/presentation/screens/gym_settings_screen.dart';
 import '../../features/admin/presentation/screens/record_payment_screen.dart';
 import '../../features/admin/presentation/screens/staff_payroll_screen.dart';
 import '../../features/auth/presentation/screens/login_screen.dart';
+import '../../features/auth/presentation/screens/subscription_paywall_screen.dart';
 import '../../features/auth/presentation/screens/tenant_onboarding_screen.dart';
 import '../../features/growth/presentation/screens/events_ticketing_screen.dart';
 import '../../features/growth/presentation/screens/membership_plans_screen.dart';
@@ -19,7 +21,6 @@ import '../../features/members/presentation/screens/member_digital_pass_screen.d
 import '../../features/members/presentation/screens/member_portal_screen.dart';
 import '../../features/members/presentation/screens/member_profile_screen.dart';
 import '../../features/members/presentation/screens/members_directory_screen.dart';
-import '../../data/models/member_model.dart';
 import '../../features/operations/presentation/screens/notifications_screen.dart';
 import '../../features/operations/presentation/screens/overview_screen.dart';
 import '../../features/operations/presentation/screens/qr_scanner_screen.dart';
@@ -30,9 +31,11 @@ final _rootNavigatorKey = GlobalKey<NavigatorState>();
 final _shellNavigatorKey = GlobalKey<NavigatorState>();
 
 final appRouterProvider = Provider<GoRouter>((ref) {
+  final authUser = ref.watch(authStateProvider).valueOrNull;
+
   return GoRouter(
     navigatorKey: _rootNavigatorKey,
-    initialLocation: '/overview',
+    initialLocation: authUser == null ? '/login' : '/overview',
     routes: [
       GoRoute(
         path: '/login',
@@ -41,6 +44,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/onboarding',
         builder: (_, __) => const TenantOnboardingScreen(),
+      ),
+      GoRoute(
+        path: '/subscribe',
+        builder: (_, __) => const SubscriptionPaywallScreen(),
       ),
       GoRoute(
         path: '/member-portal',
@@ -70,14 +77,6 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             builder: (_, __) => const MembershipPlansScreen(),
           ),
         ],
-      ),
-      GoRoute(
-        path: '/login',
-        builder: (_, __) => const LoginScreen(),
-      ),
-      GoRoute(
-        path: '/onboarding',
-        builder: (_, __) => const TenantOnboardingScreen(),
       ),
       GoRoute(
         path: '/schedule',

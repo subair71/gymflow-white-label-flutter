@@ -1,4 +1,4 @@
-name: Build Android APK
+name: Build Android APK & App Bundle
 
 on:
   push:
@@ -40,8 +40,17 @@ jobs:
       - name: Build release APK
         run: flutter build apk --release
 
+      - name: Build Play Store App Bundle (.aab)
+        run: flutter build appbundle --release
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: gymflow-white-label-release-apk
           path: build/app/outputs/flutter-apk/app-release.apk
+
+      - name: Upload Play Store AAB artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: gymflow-white-label-release-aab
+          path: build/app/outputs/bundle/release/app-release.aab

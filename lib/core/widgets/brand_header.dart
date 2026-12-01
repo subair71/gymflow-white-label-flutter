@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -40,15 +41,30 @@ class BrandHeader extends ConsumerWidget {
                 ),
               ],
             ),
+            clipBehavior: Clip.antiAlias,
             alignment: Alignment.center,
-            child: Text(
-              brand.memberIdPrefix,
-              style: tt.titleMedium?.copyWith(
-                color: Colors.white,
-                fontWeight: FontWeight.w800,
-                letterSpacing: 0.5,
-              ),
-            ),
+            child: (brand.logoUrl != null && brand.logoUrl!.isNotEmpty)
+                ? CachedNetworkImage(
+                    imageUrl: brand.logoUrl!,
+                    fit: BoxFit.cover,
+                    width: 44,
+                    height: 44,
+                    errorWidget: (_, __, ___) => Text(
+                      brand.memberIdPrefix,
+                      style: tt.titleMedium?.copyWith(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  )
+                : Text(
+                    brand.memberIdPrefix,
+                    style: tt.titleMedium?.copyWith(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 0.5,
+                    ),
+                  ),
           ),
         ),
         const SizedBox(width: 12),

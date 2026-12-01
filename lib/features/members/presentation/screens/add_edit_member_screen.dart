@@ -28,7 +28,7 @@ class _AddEditMemberScreenState extends ConsumerState<AddEditMemberScreen> {
   @override
   void initState() {
     super.initState();
-    _nameCtrl = TextEditingController(text: widget.existing?.name ?? '');
+    _nameCtrl = TextEditingController(text: widget.existing?.fullName ?? '');
     _phoneCtrl = TextEditingController(text: widget.existing?.phone ?? '');
     _emailCtrl = TextEditingController(text: widget.existing?.email ?? '');
   }
@@ -45,39 +45,39 @@ class _AddEditMemberScreenState extends ConsumerState<AddEditMemberScreen> {
     if (!_formKey.currentState!.validate()) return;
     setState(() => _saving = true);
     try {
-      final tenantId = LocalCacheService.instance.getActiveTenantId() ?? 'demo';
+      final tenantId = LocalCacheService.instance.activeTenantId ?? 'demo';
       final id = widget.existing?.id ??
           'mem_${DateTime.now().millisecondsSinceEpoch}';
+      final now = DateTime.now();
       final member = MemberModel(
         id: id,
         tenantId: tenantId,
-        name: _nameCtrl.text.trim(),
+        fullName: _nameCtrl.text.trim(),
         phone: _phoneCtrl.text.trim(),
         email: _emailCtrl.text.trim(),
         planId: widget.existing?.planId ?? 'monthly_standard',
+        planName: widget.existing?.planName ?? 'Monthly Standard',
         status: widget.existing?.status ?? 'active',
-        expiryDate: widget.existing?.expiryDate ??
-            DateTime.now().add(const Duration(days: 30)),
+        startDate: widget.existing?.startDate ?? now,
+        expiryDate:
+            widget.existing?.expiryDate ?? now.add(const Duration(days: 30)),
         qrToken: widget.existing?.qrToken ?? 'GF-$tenantId-$id',
-        updatedAt: DateTime.now(),
       );
 
       await ref.read(memberRepositoryProvider).upsertMember(member);
 
       if (_sendWelcomeWhatsApp && widget.existing == null) {
-        await ref.read(whatsappServiceProvider).sendPaymentReceipt(
-              tenantId: tenantId,
-              phone: member.phone,
-              memberName: member.name,
-              amount: 0,
-              currency: 'AED',
-              invoiceId: 'WELCOME-$id',
-            );
+        await ref.read(whatsappServiceProvider).sendTemplateMessage(
+          tenantId: tenantId,
+          recipientPhone: member.phone,
+          templateName: 'gym_welcome',
+          bodyParams: [member.fullName, member.planName],
+        );
       }
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('${member.name} saved')),
+          SnackBar(content: Text('${member.fullName} saved')),
         );
         context.pop();
       }
