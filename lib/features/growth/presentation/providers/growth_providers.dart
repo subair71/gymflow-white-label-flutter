@@ -1,4 +1,7 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../../core/cache/local_cache_service.dart';
 import '../../../../core/config/tenant_brand_config.dart';
 import '../../data/repositories/growth_repository_impl.dart';
 import '../../domain/entities/growth_entities.dart';
@@ -20,13 +23,21 @@ class TrainersNotifier extends Notifier<List<TrainerCoach>> {
   }
 
   void assignClient(String trainerId) {
+    TrainerCoach? updated;
     state = [
       for (final t in state)
         if (t.id == trainerId && t.activeClients < t.maxClients)
-          t.copyWith(activeClients: t.activeClients + 1)
+          (updated = t.copyWith(activeClients: t.activeClients + 1))
         else
           t,
     ];
+    if (updated != null && Firebase.apps.isNotEmpty) {
+      final tenantId = LocalCacheService.instance.activeTenantId ?? 'default';
+      FirebaseFirestore.instance
+          .collection('tenants/$tenantId/trainers')
+          .doc(trainerId)
+          .set({'activeClients': updated.activeClients}, SetOptions(merge: true));
+    }
   }
 }
 

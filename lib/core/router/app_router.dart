@@ -19,6 +19,7 @@ import '../../features/members/presentation/screens/member_digital_pass_screen.d
 import '../../features/members/presentation/screens/member_portal_screen.dart';
 import '../../features/members/presentation/screens/member_profile_screen.dart';
 import '../../features/members/presentation/screens/members_directory_screen.dart';
+import '../../data/models/member_model.dart';
 import '../../features/operations/presentation/screens/notifications_screen.dart';
 import '../../features/operations/presentation/screens/overview_screen.dart';
 import '../../features/operations/presentation/screens/qr_scanner_screen.dart';
@@ -69,6 +70,14 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             builder: (_, __) => const MembershipPlansScreen(),
           ),
         ],
+      ),
+      GoRoute(
+        path: '/login',
+        builder: (_, __) => const LoginScreen(),
+      ),
+      GoRoute(
+        path: '/onboarding',
+        builder: (_, __) => const TenantOnboardingScreen(),
       ),
       GoRoute(
         path: '/schedule',
