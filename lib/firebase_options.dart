@@ -17,10 +17,7 @@ import 'package:flutter/foundation.dart'
 class DefaultFirebaseOptions {
   static FirebaseOptions get currentPlatform {
     if (kIsWeb) {
-      throw UnsupportedError(
-        'DefaultFirebaseOptions have not been configured for web - '
-        'you can reconfigure this by running the FlutterFire CLI again.',
-      );
+      return web;
     }
     switch (defaultTargetPlatform) {
       case TargetPlatform.android:
@@ -57,6 +54,14 @@ class DefaultFirebaseOptions {
     appId: '1:111751242881:android:3b378294dfc2fbe8ecd980',
     messagingSenderId: '111751242881',
     projectId: 'gymflow-white-label-app',
+    storageBucket: 'gymflow-white-label-app.firebasestorage.app',
+  );
+  static const FirebaseOptions web = FirebaseOptions(
+    apiKey: 'AIzaSyAhXf_K9jlM2n25VqhfLySoOpHvVj2nwoo',
+    appId: '1:111751242881:web:70782e23f51a3f47ecd980',
+    messagingSenderId: '111751242881',
+    projectId: 'gymflow-white-label-app',
+    authDomain: 'gymflow-white-label-app.firebaseapp.com',
     storageBucket: 'gymflow-white-label-app.firebasestorage.app',
   );
 }
