@@ -1,5 +1,10 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../../core/cache/local_cache_service.dart';
 import '../../../../core/config/tenant_brand_config.dart';
+import '../../../../core/firebase/firestore_paths.dart';
+import '../../../../data/repositories/attendance_repository.dart';
 import '../../data/repositories/operations_repository_impl.dart';
 import '../../domain/entities/operations_entities.dart';
 import '../../domain/repositories/operations_repository.dart';
@@ -26,9 +31,11 @@ class CheckInNotifier extends Notifier<List<CheckInRecord>> {
     final prefix = ref.read(tenantBrandProvider).memberIdPrefix;
     final clean = memberIdOrName.trim();
     if (clean.isEmpty) return;
+    final memberId = clean.startsWith(prefix) ? clean : '$prefix-1408';
+    final memberName = clean.startsWith(prefix) ? 'Verified Member' : clean;
     final newRecord = CheckInRecord(
-      memberId: clean.startsWith(prefix) ? clean : '$prefix-1408',
-      memberName: clean.startsWith(prefix) ? 'Verified Member' : clean,
+      memberId: memberId,
+      memberName: memberName,
       planName: 'Active Membership',
       statusLabel: 'Checked in',
       isExpiringSoon: false,
@@ -36,6 +43,16 @@ class CheckInNotifier extends Notifier<List<CheckInRecord>> {
     );
     state = [newRecord, ...state];
     ref.read(lastVerifiedMemberProvider.notifier).state = newRecord.memberName;
+
+    if (Firebase.apps.isNotEmpty) {
+      final tenantId = LocalCacheService.instance.activeTenantId ?? 'default';
+      ref.read(attendanceRepositoryProvider).recordCheckIn(
+            tenantId: tenantId,
+            memberId: memberId,
+            memberName: memberName,
+            method: clean.startsWith(prefix) ? 'qr' : 'manual',
+          );
+    }
   }
 }
 
@@ -50,6 +67,12 @@ class RenewalsDueNotifier extends Notifier<List<RenewalDueItem>> {
 
   void markRenewed(String memberId) {
     state = state.where((e) => e.memberId != memberId).toList();
+    if (Firebase.apps.isNotEmpty) {
+      final tenantId = LocalCacheService.instance.activeTenantId ?? 'default';
+      FirebaseFirestore.instance
+          .doc(FirestorePaths.member(tenantId, memberId))
+          .set({'status': 'active'}, SetOptions(merge: true));
+    }
   }
 }
 
