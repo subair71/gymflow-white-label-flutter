@@ -107,4 +107,12 @@ class AuthRepository {
     await _cache.clearAll();
     await _auth.signOut();
   }
+
+  Future<void> deleteAccount() async {
+    final user = _auth.currentUser;
+    if (user == null) return;
+    await _firestore.doc(FirestorePaths.user(user.uid)).delete();
+    await _cache.clearAll();
+    await user.delete();
+  }
 }

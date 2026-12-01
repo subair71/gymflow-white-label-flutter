@@ -177,3 +177,80 @@ export const whatsappWebhook = onRequest(
     res.sendStatus(405);
   }
 );
+
+export const revenuecatWebhook = onRequest(async (req, res) => {
+  if (req.method !== "POST") {
+    res.sendStatus(405);
+    return;
+  }
+  const event = req.body?.event as
+    | { app_user_id?: string; type?: string }
+    | undefined;
+  const tenantId = event?.app_user_id;
+  const eventType = event?.type ?? "";
+  if (!tenantId) {
+    res.status(400).send("Missing app_user_id");
+    return;
+  }
+
+  const activeEvents = new Set([
+    "INITIAL_PURCHASE",
+    "RENEWAL",
+    "UNCANCELLATION",
+    "PRODUCT_CHANGE",
+  ]);
+  const expiredEvents = new Set(["EXPIRATION", "BILLING_ISSUE"]);
+
+  let subscriptionStatus: string | null = null;
+  if (activeEvents.has(eventType)) subscriptionStatus = "active";
+  if (expiredEvents.has(eventType)) subscriptionStatus = "expired";
+
+  if (subscriptionStatus) {
+    await db.doc(`tenants/${tenantId}`).set(
+      {
+        subscriptionStatus,
+        subscriptionUpdatedAt: admin.firestore.FieldValue.serverTimestamp(),
+      },
+      { merge: true }
+    );
+  }
+  res.status(200).send("OK");
+});
+
+export const esslAdmsPush = onRequest(async (req, res) => {
+  const sn = String(req.query.SN ?? "");
+  if (!sn) {
+    res.status(400).send("Missing SN");
+    return;
+  }
+  if (req.method === "GET") {
+    res.status(200).send("OK");
+    return;
+  }
+  if (req.method === "POST" && req.query.table === "ATTLOG") {
+    const deviceSnap = await db.doc(`devices/${sn}`).get();
+    const tenantId = deviceSnap.data()?.tenantId as string | undefined;
+    if (!tenantId) {
+      res.status(404).send("Unregistered device");
+      return;
+    }
+    const raw = typeof req.body === "string" ? req.body : String(req.body ?? "");
+    const lines = raw.split(/\r?\n/).filter((l) => l.trim().length > 0);
+    for (const line of lines) {
+      const [biometricUserId, timestamp] = line.split("\t");
+      if (!biometricUserId) continue;
+      await db.collection(`tenants/${tenantId}/attendance`).add({
+        memberId: biometricUserId.trim(),
+        memberName: `Biometric #${biometricUserId.trim()}`,
+        method: "essl",
+        deviceSn: sn,
+        checkedInAt: timestamp
+          ? new Date(timestamp).toISOString()
+          : new Date().toISOString(),
+      });
+    }
+    res.status(200).send("OK");
+    return;
+  }
+  res.status(200).send("OK");
+});
