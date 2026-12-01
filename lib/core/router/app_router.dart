@@ -5,13 +5,18 @@ import 'package:go_router/go_router.dart';
 import '../../features/admin/presentation/screens/analytics_reports_screen.dart';
 import '../../features/admin/presentation/screens/expenses_ledger_screen.dart';
 import '../../features/admin/presentation/screens/gym_settings_screen.dart';
+import '../../features/admin/presentation/screens/record_payment_screen.dart';
 import '../../features/admin/presentation/screens/staff_payroll_screen.dart';
+import '../../features/auth/presentation/screens/login_screen.dart';
+import '../../features/auth/presentation/screens/tenant_onboarding_screen.dart';
 import '../../features/growth/presentation/screens/events_ticketing_screen.dart';
 import '../../features/growth/presentation/screens/membership_plans_screen.dart';
 import '../../features/growth/presentation/screens/online_presence_screen.dart';
 import '../../features/growth/presentation/screens/trainers_pt_screen.dart';
+import '../../features/members/presentation/screens/add_edit_member_screen.dart';
 import '../../features/members/presentation/screens/enquiries_leads_screen.dart';
 import '../../features/members/presentation/screens/member_digital_pass_screen.dart';
+import '../../features/members/presentation/screens/member_portal_screen.dart';
 import '../../features/members/presentation/screens/member_profile_screen.dart';
 import '../../features/members/presentation/screens/members_directory_screen.dart';
 import '../../features/operations/presentation/screens/notifications_screen.dart';
@@ -28,6 +33,18 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     navigatorKey: _rootNavigatorKey,
     initialLocation: '/overview',
     routes: [
+      GoRoute(
+        path: '/login',
+        builder: (_, __) => const LoginScreen(),
+      ),
+      GoRoute(
+        path: '/onboarding',
+        builder: (_, __) => const TenantOnboardingScreen(),
+      ),
+      GoRoute(
+        path: '/member-portal',
+        builder: (_, __) => const MemberPortalScreen(),
+      ),
       ShellRoute(
         navigatorKey: _shellNavigatorKey,
         builder: (context, state, child) => AppShell(
@@ -62,6 +79,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (_, __) => const NotificationsScreen(),
       ),
       GoRoute(
+        path: '/members/new',
+        builder: (_, __) => const AddEditMemberScreen(),
+      ),
+      GoRoute(
         path: '/members/:id',
         builder: (_, state) => MemberProfileScreen(
           memberId: state.pathParameters['id'] ?? 'UF-1042',
@@ -70,6 +91,17 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/member/pass',
         builder: (_, __) => const MemberDigitalPassScreen(),
+      ),
+      GoRoute(
+        path: '/payments/new',
+        builder: (_, state) {
+          final qp = state.uri.queryParameters;
+          return RecordPaymentScreen(
+            memberId: qp['memberId'] ?? 'UF-1042',
+            memberName: qp['memberName'] ?? 'Member',
+            memberPhone: qp['memberPhone'] ?? '+971500000000',
+          );
+        },
       ),
       GoRoute(
         path: '/leads',

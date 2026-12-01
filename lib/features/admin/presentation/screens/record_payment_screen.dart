@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/cache/local_cache_service.dart';
+import '../../../../core/config/tenant_brand_config.dart';
 import '../../../../data/repositories/payment_repository.dart';
 
 class RecordPaymentScreen extends ConsumerStatefulWidget {
@@ -35,66 +36,169 @@ class _RecordPaymentScreenState extends ConsumerState<RecordPaymentScreen> {
   }
 
   Future<void> _submit() async {
+    final amount = double.tryParse(_amountCtrl.text.trim()) ?? 0;
+    if (amount <= 0) return;
     setState(() => _submitting = true);
-    final tenantId = LocalCacheService.instance.activeTenantId ?? 'default';
-    await ref.read(paymentRepositoryProvider).recordPaymentAndExtendMember(
-          tenantId: tenantId,
-          memberId: widget.memberId,
-          memberName: widget.memberName,
-          memberPhone: widget.memberPhone,
-          planId: 'monthly_standard',
-          planName: 'Monthly Standard',
-          amount: double.tryParse(_amountCtrl.text) ?? 0,
-          currency: 'AED',
-          method: _method,
-          durationDays: 30,
-          sendWhatsAppReceipt: _sendReceipt,
+    try {
+      final tenantId = LocalCacheService.instance.getActiveTenantId() ?? 'demo';
+      final brand = ref.read(tenantBrandProvider);
+      final invoiceId =
+          await ref.read(paymentRepositoryProvider).recordPaymentAndExtendMember(
+                tenantId: tenantId,
+                memberId: widget.memberId,
+                memberName: widget.memberName,
+                memberPhone: widget.memberPhone,
+                amount: amount,
+                currency: brand.currency,
+                method: _method,
+                extendDays: 30,
+                sendWhatsAppReceipt: _sendReceipt,
+              );
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Payment recorded · Invoice $invoiceId')),
         );
-    if (!mounted) return;
-    context.pop();
+        context.pop();
+      }
+    } finally {
+      if (mounted) setState(() => _submitting = false);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
+    final brand = ref.watch(tenantBrandProvider);
+    final cs = Theme.of(context).colorScheme;
+    final tt = Theme.of(context).textTheme;
+    const presets = ['199', '299', '499', '999'];
+    const methods = [
+      ('card', 'Card', Icons.credit_card_outlined),
+      ('upi', 'UPI', Icons.qr_code_2_outlined),
+      ('cash', 'Cash', Icons.payments_outlined),
+      ('bank', 'Bank', Icons.account_balance_outlined),
+    ];
+
+    final initials = widget.memberName
+        .trim()
+        .split(RegExp(r'\s+'))
+        .where((w) => w.isNotEmpty)
+        .take(2)
+        .map((w) => w[0].toUpperCase())
+        .join();
+
     return Scaffold(
       appBar: AppBar(title: const Text('Record Payment')),
-      body: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text('Member: ${widget.memberName}'),
-            const SizedBox(height: 16),
-            TextField(
-              controller: _amountCtrl,
-              keyboardType: TextInputType.number,
-              decoration: const InputDecoration(labelText: 'Amount (AED)'),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Card(
+            child: ListTile(
+              leading: CircleAvatar(
+                backgroundColor: cs.primary.withValues(alpha: 0.14),
+                foregroundColor: cs.primary,
+                child: Text(
+                  initials.isEmpty ? 'M' : initials,
+                  style: tt.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+                ),
+              ),
+              title: Text(widget.memberName, style: tt.titleMedium),
+              subtitle: Text(widget.memberPhone),
             ),
-            const SizedBox(height: 12),
-            DropdownButtonFormField<String>(
-              value: _method,
-              decoration: const InputDecoration(labelText: 'Payment Method'),
-              items: const [
-                DropdownMenuItem(value: 'card', child: Text('Card')),
-                DropdownMenuItem(value: 'cash', child: Text('Cash')),
-                DropdownMenuItem(value: 'upi', child: Text('UPI / Instant')),
-                DropdownMenuItem(value: 'online', child: Text('Online Link')),
-              ],
-              onChanged: (v) => setState(() => _method = v ?? 'card'),
+          ),
+          const SizedBox(height: 12),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('Amount (${brand.currency})', style: tt.titleMedium),
+                  const SizedBox(height: 12),
+                  TextField(
+                    controller: _amountCtrl,
+                    keyboardType: TextInputType.number,
+                    style: tt.headlineMedium?.copyWith(
+                      fontWeight: FontWeight.w800,
+                    ),
+                    decoration: InputDecoration(
+                      prefixText: '${brand.currency} ',
+                      hintText: '0.00',
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: presets
+                        .map(
+                          (p) => ActionChip(
+                            label: Text('${brand.currency} $p'),
+                            onPressed: () =>
+                                setState(() => _amountCtrl.text = p),
+                          ),
+                        )
+                        .toList(),
+                  ),
+                ],
+              ),
             ),
-            const SizedBox(height: 12),
-            SwitchListTile(
+          ),
+          const SizedBox(height: 12),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('Payment Method', style: tt.titleMedium),
+                  const SizedBox(height: 12),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: methods
+                        .map(
+                          (m) => ChoiceChip(
+                            avatar: Icon(m.$3, size: 16),
+                            label: Text(m.$2),
+                            selected: _method == m.$1,
+                            onSelected: (_) =>
+                                setState(() => _method = m.$1),
+                          ),
+                        )
+                        .toList(),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Card(
+            child: SwitchListTile(
               value: _sendReceipt,
               onChanged: (v) => setState(() => _sendReceipt = v),
-              title: const Text('Auto-send WhatsApp Receipt'),
+              secondary: Icon(Icons.receipt_long_outlined, color: cs.primary),
+              title: const Text('Send WhatsApp Receipt'),
+              subtitle: const Text(
+                'Sends invoice confirmation & extends membership by 30 days',
+              ),
             ),
-            const SizedBox(height: 20),
-            FilledButton(
-              onPressed: _submitting ? null : _submit,
-              child: Text(_submitting ? 'Recording...' : 'Confirm & Renew'),
-            ),
-          ],
-        ),
+          ),
+          const SizedBox(height: 20),
+          FilledButton.icon(
+            onPressed: _submitting ? null : _submit,
+            icon: _submitting
+                ? const SizedBox(
+                    width: 18,
+                    height: 18,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: Colors.white,
+                    ),
+                  )
+                : const Icon(Icons.check_circle_outline, size: 18),
+            label: Text(_submitting ? 'Processing...' : 'Confirm & Extend (+30d)'),
+          ),
+        ],
       ),
     );
   }
