@@ -18,12 +18,16 @@ service cloud.firestore {
     }
 
     match /users/{uid} {
-      allow read: if isSignedIn() && request.auth.uid == uid;
-      allow create, update: if isSignedIn() && request.auth.uid == uid;
+      allow read, create, update, delete: if isSignedIn() && request.auth.uid == uid;
+    }
+
+    match /devices/{serialNumber} {
+      allow read: if isSignedIn() && belongsToTenant(resource.data.tenantId);
+      allow create, update, delete: if isSignedIn() && hasRole(request.resource.data.tenantId, ['owner']);
     }
 
     match /tenants/{tenantId} {
-      allow read: if belongsToTenant(tenantId);
+      allow read: if isSignedIn();
       allow create: if isSignedIn();
       allow update, delete: if hasRole(tenantId, ['owner']);
 
@@ -52,6 +56,20 @@ service cloud.firestore {
 
       match /enquiries/{enquiryId} {
         allow read, write: if hasRole(tenantId, ['owner', 'staff']);
+      }
+
+      match /expenses/{expenseId} {
+        allow read, write: if hasRole(tenantId, ['owner', 'staff']);
+      }
+
+      match /staff/{staffId} {
+        allow read: if hasRole(tenantId, ['owner', 'staff']);
+        allow write: if hasRole(tenantId, ['owner']);
+      }
+
+      match /trainers/{trainerId} {
+        allow read: if belongsToTenant(tenantId);
+        allow write: if hasRole(tenantId, ['owner', 'staff']);
       }
 
       match /whatsapp_logs/{logId} {
