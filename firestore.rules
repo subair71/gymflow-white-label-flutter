@@ -1,0 +1,63 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function userDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function belongsToTenant(tenantId) {
+      return isSignedIn() && userDoc().tenantId == tenantId;
+    }
+
+    function hasRole(tenantId, roles) {
+      return belongsToTenant(tenantId) && userDoc().role in roles;
+    }
+
+    match /users/{uid} {
+      allow read: if isSignedIn() && request.auth.uid == uid;
+      allow create, update: if isSignedIn() && request.auth.uid == uid;
+    }
+
+    match /tenants/{tenantId} {
+      allow read: if belongsToTenant(tenantId);
+      allow create: if isSignedIn();
+      allow update, delete: if hasRole(tenantId, ['owner']);
+
+      match /members/{memberId} {
+        allow read: if hasRole(tenantId, ['owner', 'staff', 'trainer'])
+                    || (belongsToTenant(tenantId) && request.auth.uid == memberId);
+        allow write: if hasRole(tenantId, ['owner', 'staff']);
+      }
+
+      match /plans/{planId} {
+        allow read: if belongsToTenant(tenantId);
+        allow write: if hasRole(tenantId, ['owner', 'staff']);
+      }
+
+      match /attendance/{recordId} {
+        allow read: if hasRole(tenantId, ['owner', 'staff', 'trainer'])
+                    || (belongsToTenant(tenantId) && resource.data.memberId == request.auth.uid);
+        allow create: if hasRole(tenantId, ['owner', 'staff']);
+      }
+
+      match /payments/{paymentId} {
+        allow read: if hasRole(tenantId, ['owner', 'staff'])
+                    || (belongsToTenant(tenantId) && resource.data.memberId == request.auth.uid);
+        allow create, update: if hasRole(tenantId, ['owner', 'staff']);
+      }
+
+      match /enquiries/{enquiryId} {
+        allow read, write: if hasRole(tenantId, ['owner', 'staff']);
+      }
+
+      match /whatsapp_logs/{logId} {
+        allow read: if hasRole(tenantId, ['owner', 'staff']);
+        allow write: if false; // Written exclusively by Cloud Functions
+      }
+    }
+  }
+}
