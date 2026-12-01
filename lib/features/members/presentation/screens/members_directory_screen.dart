@@ -25,7 +25,7 @@ class MembersDirectoryScreen extends ConsumerWidget {
           children: [
             BrandHeader(
               trailing: FilledButton.icon(
-                onPressed: () => context.push('/leads'),
+                onPressed: () => context.push('/members/new'),
                 icon: const Icon(Icons.person_add, size: 18),
                 label: const Text('Add'),
               ),

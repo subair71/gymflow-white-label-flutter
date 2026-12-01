@@ -34,66 +34,10 @@ class AppTheme {
       onInverseSurface: AppColors.lightInverseOnSurface,
     );
 
-    return ThemeData(
-      useMaterial3: true,
+    return _buildTheme(
       colorScheme: colorScheme,
-      scaffoldBackgroundColor: AppColors.lightSurface,
-      textTheme: TextTheme(
-        displaySmall: AppTypography.displayLg(AppColors.lightOnSurface),
-        headlineMedium: AppTypography.headlineMd(AppColors.lightOnSurface),
-        titleLarge: AppTypography.titleLg(AppColors.lightOnSurface),
-        titleMedium: AppTypography.titleMd(AppColors.lightOnSurface),
-        bodyMedium: AppTypography.bodyMd(AppColors.lightOnSurface),
-        labelMedium: AppTypography.labelMd(AppColors.lightOutline),
-        labelSmall: AppTypography.labelSm(AppColors.lightOutline),
-      ),
-      cardTheme: CardThemeData(
-        color: AppColors.lightSurfaceLowest,
-        elevation: 0,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: const BorderSide(color: AppColors.lightOutlineVariant),
-        ),
-      ),
-      filledButtonTheme: FilledButtonThemeData(
-        style: FilledButton.styleFrom(
-          backgroundColor: brand.primaryColor,
-          foregroundColor: Colors.white,
-          minimumSize: const Size(0, 44),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
-          textStyle: AppTypography.labelMd(Colors.white).copyWith(fontSize: 14),
-        ),
-      ),
-      outlinedButtonTheme: OutlinedButtonThemeData(
-        style: OutlinedButton.styleFrom(
-          foregroundColor: brand.primaryColor,
-          minimumSize: const Size(0, 44),
-          side: const BorderSide(color: AppColors.lightOutlineVariant),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
-        ),
-      ),
-      inputDecorationTheme: InputDecorationTheme(
-        filled: true,
-        fillColor: AppColors.lightSurfaceLowest,
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.lightOutlineVariant),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.lightOutlineVariant),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: brand.primaryColor, width: 1.5),
-        ),
-      ),
+      brand: brand,
+      isDark: false,
     );
   }
 
@@ -123,27 +67,143 @@ class AppTheme {
       outlineVariant: AppColors.darkOutlineVariant,
     );
 
+    return _buildTheme(
+      colorScheme: colorScheme,
+      brand: brand,
+      isDark: true,
+    );
+  }
+
+  static ThemeData _buildTheme({
+    required ColorScheme colorScheme,
+    required TenantBrandConfig brand,
+    required bool isDark,
+  }) {
+    final onSurface = colorScheme.onSurface;
+    final outline = colorScheme.outline;
+    final outlineVariant = colorScheme.outlineVariant;
+    final cardColor =
+        isDark ? AppColors.darkSurfaceLow : AppColors.lightSurfaceLowest;
+    final inputFill =
+        isDark ? AppColors.darkSurfaceLow : AppColors.lightSurfaceLowest;
+    final buttonBg =
+        isDark ? brand.primaryContainerColor : brand.primaryColor;
+
+    final textTheme = TextTheme(
+      displaySmall: AppTypography.displayLg(onSurface),
+      headlineMedium: AppTypography.headlineMd(onSurface),
+      titleLarge: AppTypography.titleLg(onSurface),
+      titleMedium: AppTypography.titleMd(onSurface),
+      bodyMedium: AppTypography.bodyMd(onSurface),
+      labelMedium: AppTypography.labelMd(outline),
+      labelSmall: AppTypography.labelSm(outline),
+    );
+
     return ThemeData(
       useMaterial3: true,
       colorScheme: colorScheme,
-      scaffoldBackgroundColor: AppColors.darkSurface,
-      cardTheme: CardThemeData(
-        color: AppColors.darkSurfaceLow,
+      scaffoldBackgroundColor: colorScheme.surface,
+      textTheme: textTheme,
+      appBarTheme: AppBarTheme(
+        backgroundColor: colorScheme.surface,
+        foregroundColor: onSurface,
+        surfaceTintColor: Colors.transparent,
         elevation: 0,
+        scrolledUnderElevation: 0,
+        centerTitle: false,
+        titleTextStyle: AppTypography.titleLg(onSurface),
+      ),
+      cardTheme: CardThemeData(
+        color: cardColor,
+        elevation: 0,
+        margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: const BorderSide(color: AppColors.darkOutlineVariant),
+          borderRadius: BorderRadius.circular(18),
+          side: BorderSide(color: outlineVariant.withValues(alpha: 0.9)),
         ),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: brand.primaryContainerColor,
+          backgroundColor: buttonBg,
           foregroundColor: Colors.white,
-          minimumSize: const Size(0, 44),
+          minimumSize: const Size(0, 48),
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(14),
+          ),
+          textStyle: AppTypography.labelMd(Colors.white).copyWith(fontSize: 14),
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: colorScheme.primary,
+          minimumSize: const Size(0, 48),
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+          side: BorderSide(color: outlineVariant),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
           ),
         ),
+      ),
+      chipTheme: ChipThemeData(
+        backgroundColor: cardColor,
+        selectedColor: colorScheme.primary.withValues(alpha: 0.14),
+        side: BorderSide(color: outlineVariant),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(9999),
+        ),
+        labelStyle: AppTypography.labelMd(onSurface),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: inputFill,
+        hintStyle: AppTypography.bodyMd(outline),
+        prefixIconColor: outline,
+        contentPadding:
+            const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: BorderSide(color: outlineVariant),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: BorderSide(color: outlineVariant),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: BorderSide(color: colorScheme.primary, width: 1.6),
+        ),
+      ),
+      dividerTheme: DividerThemeData(
+        color: outlineVariant,
+        thickness: 1,
+        space: 1,
+      ),
+      listTileTheme: ListTileThemeData(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(14),
+        ),
+        contentPadding:
+            const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      ),
+      snackBarTheme: SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(14),
+        ),
+      ),
+      navigationBarTheme: NavigationBarThemeData(
+        height: 68,
+        backgroundColor: colorScheme.surfaceContainerLowest,
+        surfaceTintColor: Colors.transparent,
+        indicatorColor: colorScheme.primary.withValues(alpha: 0.14),
+        labelTextStyle: WidgetStateProperty.resolveWith((states) {
+          final selected = states.contains(WidgetState.selected);
+          return AppTypography.labelSm(
+            selected ? colorScheme.primary : outline,
+          ).copyWith(fontWeight: selected ? FontWeight.w700 : FontWeight.w500);
+        }),
       ),
     );
   }

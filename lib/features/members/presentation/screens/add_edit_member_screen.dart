@@ -28,7 +28,7 @@ class _AddEditMemberScreenState extends ConsumerState<AddEditMemberScreen> {
   @override
   void initState() {
     super.initState();
-    _nameCtrl = TextEditingController(text: widget.existing?.fullName ?? '');
+    _nameCtrl = TextEditingController(text: widget.existing?.name ?? '');
     _phoneCtrl = TextEditingController(text: widget.existing?.phone ?? '');
     _emailCtrl = TextEditingController(text: widget.existing?.email ?? '');
   }
@@ -44,84 +44,144 @@ class _AddEditMemberScreenState extends ConsumerState<AddEditMemberScreen> {
   Future<void> _save() async {
     if (!_formKey.currentState!.validate()) return;
     setState(() => _saving = true);
-    final tenantId = LocalCacheService.instance.activeTenantId ?? 'default';
-    final id = widget.existing?.id ??
-        DateTime.now().millisecondsSinceEpoch.toString();
-    final now = DateTime.now();
-
-    final member = MemberModel(
-      id: id,
-      tenantId: tenantId,
-      fullName: _nameCtrl.text.trim(),
-      phone: _phoneCtrl.text.trim(),
-      email: _emailCtrl.text.trim(),
-      planId: widget.existing?.planId ?? 'monthly_standard',
-      planName: widget.existing?.planName ?? 'Monthly Standard',
-      status: widget.existing?.status ?? 'active',
-      startDate: widget.existing?.startDate ?? now,
-      expiryDate:
-          widget.existing?.expiryDate ?? now.add(const Duration(days: 30)),
-      qrToken: widget.existing?.qrToken ?? 'GF-$tenantId-$id',
-    );
-
-    await ref.read(memberRepositoryProvider).upsertMember(member);
-    if (_sendWelcomeWhatsApp && widget.existing == null) {
-      await ref.read(whatsappServiceProvider).sendTemplateMessage(
+    try {
+      final tenantId = LocalCacheService.instance.getActiveTenantId() ?? 'demo';
+      final id = widget.existing?.id ??
+          'mem_${DateTime.now().millisecondsSinceEpoch}';
+      final member = MemberModel(
+        id: id,
         tenantId: tenantId,
-        recipientPhone: member.phone,
-        templateName: 'gymflow_member_welcome',
-        bodyParams: [member.fullName, member.planName, member.qrToken],
+        name: _nameCtrl.text.trim(),
+        phone: _phoneCtrl.text.trim(),
+        email: _emailCtrl.text.trim(),
+        planId: widget.existing?.planId ?? 'monthly_standard',
+        status: widget.existing?.status ?? 'active',
+        expiryDate: widget.existing?.expiryDate ??
+            DateTime.now().add(const Duration(days: 30)),
+        qrToken: widget.existing?.qrToken ?? 'GF-$tenantId-$id',
+        updatedAt: DateTime.now(),
       );
+
+      await ref.read(memberRepositoryProvider).upsertMember(member);
+
+      if (_sendWelcomeWhatsApp && widget.existing == null) {
+        await ref.read(whatsappServiceProvider).sendPaymentReceipt(
+              tenantId: tenantId,
+              phone: member.phone,
+              memberName: member.name,
+              amount: 0,
+              currency: 'AED',
+              invoiceId: 'WELCOME-$id',
+            );
+      }
+
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('${member.name} saved')),
+        );
+        context.pop();
+      }
+    } finally {
+      if (mounted) setState(() => _saving = false);
     }
-    if (!mounted) return;
-    context.pop();
   }
 
   @override
   Widget build(BuildContext context) {
     final isEdit = widget.existing != null;
+    final cs = Theme.of(context).colorScheme;
+    final tt = Theme.of(context).textTheme;
+
     return Scaffold(
-      appBar: AppBar(title: Text(isEdit ? 'Edit Member' : 'Add Member')),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(24),
-        child: Form(
-          key: _formKey,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              TextFormField(
-                controller: _nameCtrl,
-                decoration: const InputDecoration(labelText: 'Full Name'),
-                validator: (v) => (v == null || v.isEmpty) ? 'Required' : null,
-              ),
-              const SizedBox(height: 12),
-              TextFormField(
-                controller: _phoneCtrl,
-                decoration: const InputDecoration(
-                  labelText: 'WhatsApp Phone (E.164, e.g. +971501234567)',
+      appBar: AppBar(title: Text(isEdit ? 'Edit Member' : 'Add New Member')),
+      body: Form(
+        key: _formKey,
+        child: ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Icon(Icons.person_outline, color: cs.primary),
+                        const SizedBox(width: 8),
+                        Text('Member Details', style: tt.titleMedium),
+                      ],
+                    ),
+                    const SizedBox(height: 14),
+                    TextFormField(
+                      controller: _nameCtrl,
+                      decoration: const InputDecoration(
+                        labelText: 'Full Name',
+                        prefixIcon: Icon(Icons.badge_outlined),
+                      ),
+                      validator: (v) =>
+                          (v == null || v.isEmpty) ? 'Required' : null,
+                    ),
+                    const SizedBox(height: 12),
+                    TextFormField(
+                      controller: _phoneCtrl,
+                      keyboardType: TextInputType.phone,
+                      decoration: const InputDecoration(
+                        labelText: 'WhatsApp Phone (+971...)',
+                        prefixIcon: Icon(Icons.phone_outlined),
+                      ),
+                      validator: (v) =>
+                          (v == null || v.isEmpty) ? 'Required' : null,
+                    ),
+                    const SizedBox(height: 12),
+                    TextFormField(
+                      controller: _emailCtrl,
+                      keyboardType: TextInputType.emailAddress,
+                      decoration: const InputDecoration(
+                        labelText: 'Email (optional)',
+                        prefixIcon: Icon(Icons.email_outlined),
+                      ),
+                    ),
+                  ],
                 ),
-                validator: (v) => (v == null || v.isEmpty) ? 'Required' : null,
               ),
-              const SizedBox(height: 12),
-              TextFormField(
-                controller: _emailCtrl,
-                decoration: const InputDecoration(labelText: 'Email'),
-              ),
-              if (!isEdit) ...[
-                const SizedBox(height: 12),
-                SwitchListTile(
+            ),
+            const SizedBox(height: 12),
+            if (!isEdit)
+              Card(
+                child: SwitchListTile(
                   value: _sendWelcomeWhatsApp,
                   onChanged: (v) => setState(() => _sendWelcomeWhatsApp = v),
-                  title: const Text('Send Welcome & QR Pass via WhatsApp'),
+                  secondary: Icon(Icons.chat_outlined, color: cs.primary),
+                  title: const Text('Send WhatsApp Welcome'),
+                  subtitle: const Text(
+                    'Delivers digital QR pass & gym hours automatically',
+                  ),
                 ),
-              ],
-              const SizedBox(height: 20),
-              FilledButton(
-                onPressed: _saving ? null : _save,
-                child: Text(_saving ? 'Saving...' : 'Save Member'),
               ),
-            ],
-          ),
+            const SizedBox(height: 20),
+            FilledButton.icon(
+              onPressed: _saving ? null : _save,
+              icon: _saving
+                  ? const SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: Colors.white,
+                      ),
+                    )
+                  : Icon(
+                      isEdit ? Icons.save_outlined : Icons.person_add_outlined,
+                      size: 18,
+                    ),
+              label: Text(
+                _saving
+                    ? 'Saving...'
+                    : (isEdit ? 'Save Changes' : 'Create Member'),
+              ),
+            ),
+          ],
         ),
       ),
     );

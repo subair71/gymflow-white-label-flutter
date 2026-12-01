@@ -34,6 +34,18 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     navigatorKey: _rootNavigatorKey,
     initialLocation: '/overview',
     routes: [
+      GoRoute(
+        path: '/login',
+        builder: (_, __) => const LoginScreen(),
+      ),
+      GoRoute(
+        path: '/onboarding',
+        builder: (_, __) => const TenantOnboardingScreen(),
+      ),
+      GoRoute(
+        path: '/member-portal',
+        builder: (_, __) => const MemberPortalScreen(),
+      ),
       ShellRoute(
         navigatorKey: _shellNavigatorKey,
         builder: (context, state, child) => AppShell(
@@ -80,12 +92,6 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (_, __) => const AddEditMemberScreen(),
       ),
       GoRoute(
-        path: '/members/:id/edit',
-        builder: (_, state) => AddEditMemberScreen(
-          existing: state.extra is MemberModel ? state.extra as MemberModel : null,
-        ),
-      ),
-      GoRoute(
         path: '/members/:id',
         builder: (_, state) => MemberProfileScreen(
           memberId: state.pathParameters['id'] ?? 'UF-1042',
@@ -96,35 +102,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (_, __) => const MemberDigitalPassScreen(),
       ),
       GoRoute(
-        path: '/digital-pass',
-        builder: (_, __) => const MemberDigitalPassScreen(),
-      ),
-      GoRoute(
-        path: '/member-portal',
-        builder: (_, state) {
-          final extra = state.extra is Map<String, dynamic>
-              ? state.extra as Map<String, dynamic>
-              : const <String, dynamic>{};
-          return MemberPortalScreen(
-            memberName: extra['memberName'] as String? ?? 'Member',
-            planName: extra['planName'] as String? ?? 'Monthly Standard',
-            daysRemaining: extra['daysRemaining'] as int? ?? 24,
-          );
-        },
-      ),
-      GoRoute(
         path: '/payments/new',
         builder: (_, state) {
-          final extra = state.extra is Map<String, dynamic>
-              ? state.extra as Map<String, dynamic>
-              : const <String, dynamic>{};
           final qp = state.uri.queryParameters;
           return RecordPaymentScreen(
-            memberId: extra['memberId'] as String? ?? qp['memberId'] ?? '',
-            memberName:
-                extra['memberName'] as String? ?? qp['memberName'] ?? '',
-            memberPhone:
-                extra['memberPhone'] as String? ?? qp['memberPhone'] ?? '',
+            memberId: qp['memberId'] ?? 'UF-1042',
+            memberName: qp['memberName'] ?? 'Member',
+            memberPhone: qp['memberPhone'] ?? '+971500000000',
           );
         },
       ),
