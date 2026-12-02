@@ -75,7 +75,7 @@ class LocalCacheService {
   Future<void> clearAll() async {
     await _brandBox.clear();
     await _membersBox.clear();
-    await _syncQueueBox.clear();
+    // Preserve pending check-ins for this operator when they sign back in.
     await _prefs.remove(_activeTenantKey);
   }
 }

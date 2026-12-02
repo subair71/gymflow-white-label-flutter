@@ -11,6 +11,7 @@ class MemberModel {
     required this.startDate,
     required this.expiryDate,
     required this.qrToken,
+    this.whatsappReminders = false,
   });
 
   final String id;
@@ -24,9 +25,11 @@ class MemberModel {
   final DateTime startDate;
   final DateTime expiryDate;
   final String qrToken;
+  final bool whatsappReminders;
 
   bool get isAccessAllowed =>
-      status == 'active' && expiryDate.isAfter(DateTime.now());
+      (status == 'active' || status == 'expiring') &&
+      expiryDate.isAfter(DateTime.now());
 
   Map<String, dynamic> toJson() => {
         'id': id,
@@ -40,6 +43,7 @@ class MemberModel {
         'startDate': startDate.toIso8601String(),
         'expiryDate': expiryDate.toIso8601String(),
         'qrToken': qrToken,
+        'whatsappReminders': whatsappReminders,
       };
 
   factory MemberModel.fromJson(Map<String, dynamic> json) => MemberModel(
@@ -53,6 +57,7 @@ class MemberModel {
         status: json['status'] as String? ?? 'active',
         startDate: DateTime.parse(json['startDate'] as String),
         expiryDate: DateTime.parse(json['expiryDate'] as String),
+        whatsappReminders: json['whatsappReminders'] == true,
         qrToken: json['qrToken'] as String? ?? '',
       );
 }

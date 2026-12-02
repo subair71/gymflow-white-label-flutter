@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -48,6 +49,7 @@ class AttendanceRepository {
       await _cache.enqueueOfflineMutation({
         'id': recordId,
         'type': 'attendance_checkin',
+        'uid': FirebaseAuth.instance.currentUser!.uid,
         'tenantId': tenantId,
         'payload': payload,
       });

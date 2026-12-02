@@ -1,56 +1,76 @@
-name: Build Android APK & App Bundle
-
+name: Android verification and signed bundle
 on:
   push:
-    branches: [ main ]
+    branches: [main]
+  pull_request:
   workflow_dispatch:
-
+permissions:
+  contents: read
 jobs:
-  build-apk:
+  verify:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Java 17
-        uses: actions/setup-java@v4
+      - uses: actions/checkout@v4
+      - name: Configure Maven Central mirror for hosted runner
+        run: install -Dm644 .github/gradle/central-mirror.gradle "$HOME/.gradle/init.d/central-mirror.gradle"
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-
-      - name: Set up Flutter
-        uses: subosito/flutter-action@v2
+      - uses: subosito/flutter-action@v2
         with:
-          channel: stable
+          flutter-version: '3.38.5'
           cache: true
-
-      - name: Bootstrap Android runner if missing
+      - run: flutter pub get --enforce-lockfile
+      - run: flutter analyze --no-fatal-infos
+      - run: flutter test
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci && npm test
+        working-directory: functions
+      - name: Verify tenant access and onboarding in Firestore emulator
         run: |
-          if [ ! -d "android" ]; then
-            flutter create . --org com.gymflow --project-name gymflow_white_label --platforms=android
-          fi
-
-      - name: Install dependencies
-        run: flutter pub get
-
-      - name: Run static analysis
-        run: flutter analyze --no-fatal-infos
-
-      - name: Build release APK
-        run: flutter build apk --release
-
-      - name: Build Play Store App Bundle (.aab)
-        run: flutter build appbundle --release
-
-      - name: Upload APK artifact
-        uses: actions/upload-artifact@v4
+          npm install --prefix "$RUNNER_TEMP/gym-tests" firebase-tools@14.27.0 firebase@13.4.0 @firebase/rules-unit-testing@6.0.0 --no-audit --no-fund
+          cp functions/test/rules.mjs "$RUNNER_TEMP/gym-tests/rules.mjs"
+          "$RUNNER_TEMP/gym-tests/node_modules/.bin/firebase" emulators:exec --project demo-gymflow --only firestore 'GCLOUD_PROJECT=demo-gymflow node functions/test/workspaces.cjs && node "$RUNNER_TEMP/gym-tests/rules.mjs"'
+      - run: flutter build apk --debug
+  release:
+    if: github.event_name == 'workflow_dispatch'
+    needs: verify
+    runs-on: ubuntu-latest
+    environment: google-play
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure Maven Central mirror for hosted runner
+        run: install -Dm644 .github/gradle/central-mirror.gradle "$HOME/.gradle/init.d/central-mirror.gradle"
+      - uses: actions/setup-java@v4
         with:
-          name: gymflow-white-label-release-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
-
-      - name: Upload Play Store AAB artifact
-        uses: actions/upload-artifact@v4
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
         with:
-          name: gymflow-white-label-release-aab
+          flutter-version: '3.38.5'
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+      - name: Build signed Play bundle
+        env:
+          GYMFLOW_UPLOAD_KEY_BASE64: ${{ secrets.GYMFLOW_UPLOAD_KEY_BASE64 }}
+          GYMFLOW_STORE_PASSWORD: ${{ secrets.GYMFLOW_STORE_PASSWORD }}
+          GYMFLOW_KEY_ALIAS: ${{ secrets.GYMFLOW_KEY_ALIAS }}
+          GYMFLOW_KEY_PASSWORD: ${{ secrets.GYMFLOW_KEY_PASSWORD }}
+          REVENUECAT_ANDROID_KEY: ${{ secrets.REVENUECAT_ANDROID_KEY }}
+        run: |
+          set -eu
+          : "${GYMFLOW_UPLOAD_KEY_BASE64:?Missing upload key}"
+          [[ "$REVENUECAT_ANDROID_KEY" == goog_* ]]
+          export GYMFLOW_UPLOAD_STORE="$RUNNER_TEMP/gymflow-upload.jks"
+          trap 'rm -f "$GYMFLOW_UPLOAD_STORE"' EXIT
+          printf '%s' "$GYMFLOW_UPLOAD_KEY_BASE64" | base64 --decode > "$GYMFLOW_UPLOAD_STORE"
+          flutter build appbundle --release --build-number="$GITHUB_RUN_NUMBER" --dart-define=REVENUECAT_ANDROID_KEY="$REVENUECAT_ANDROID_KEY"
+          jarsigner -verify build/app/outputs/bundle/release/app-release.aab
+          python scripts/check_bundle.py build/app/outputs/bundle/release/app-release.aab
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gymflow-play-bundle
           path: build/app/outputs/bundle/release/app-release.aab

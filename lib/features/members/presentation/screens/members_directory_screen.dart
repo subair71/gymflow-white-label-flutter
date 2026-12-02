@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../core/router/workspace_session.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -24,11 +25,15 @@ class MembersDirectoryScreen extends ConsumerWidget {
           padding: const EdgeInsets.all(16),
           children: [
             BrandHeader(
-              trailing: FilledButton.icon(
-                onPressed: () => context.push('/members/new'),
-                icon: const Icon(Icons.person_add, size: 18),
-                label: const Text('Add'),
-              ),
+              trailing: ref.watch(workspaceSessionProvider).role == 'trainer'
+                  ? IconButton(
+                      onPressed: () => context.push('/account'),
+                      icon: const Icon(Icons.account_circle))
+                  : FilledButton.icon(
+                      onPressed: () => context.push('/members/new'),
+                      icon: const Icon(Icons.person_add, size: 18),
+                      label: const Text('Add'),
+                    ),
             ),
             const SizedBox(height: 14),
             TextField(
@@ -79,6 +84,13 @@ class MembersDirectoryScreen extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: 14),
+            if (ref.watch(firestoreMembersStreamProvider).hasError)
+              const Text(
+                  'Unable to load members. Check your connection or access.')
+            else if (ref.watch(firestoreMembersStreamProvider).isLoading)
+              const LinearProgressIndicator()
+            else if (members.isEmpty)
+              const Text('No matching members.'),
             Card(
               child: Column(
                 children: [

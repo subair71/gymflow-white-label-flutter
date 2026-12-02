@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../core/cache/local_cache_service.dart';
+import 'dart:math';
+import 'dart:convert';
+import '../../../../core/router/workspace_session.dart';
 import '../../../../core/services/whatsapp_service.dart';
 import '../../../../data/models/member_model.dart';
 import '../../../../data/repositories/member_repository.dart';
@@ -22,12 +24,14 @@ class _AddEditMemberScreenState extends ConsumerState<AddEditMemberScreen> {
   late final TextEditingController _nameCtrl;
   late final TextEditingController _phoneCtrl;
   late final TextEditingController _emailCtrl;
-  bool _sendWelcomeWhatsApp = true;
+  bool _sendWelcomeWhatsApp = false;
   bool _saving = false;
+  late bool _reminders;
 
   @override
   void initState() {
     super.initState();
+    _reminders = widget.existing?.whatsappReminders ?? false;
     _nameCtrl = TextEditingController(text: widget.existing?.fullName ?? '');
     _phoneCtrl = TextEditingController(text: widget.existing?.phone ?? '');
     _emailCtrl = TextEditingController(text: widget.existing?.email ?? '');
@@ -45,9 +49,9 @@ class _AddEditMemberScreenState extends ConsumerState<AddEditMemberScreen> {
     if (!_formKey.currentState!.validate()) return;
     setState(() => _saving = true);
     try {
-      final tenantId = LocalCacheService.instance.activeTenantId ?? 'demo';
-      final id = widget.existing?.id ??
-          'mem_${DateTime.now().millisecondsSinceEpoch}';
+      final tenantId = ref.read(workspaceSessionProvider).tenantId!;
+      final id =
+          widget.existing?.id ?? 'mem_${DateTime.now().millisecondsSinceEpoch}';
       final now = DateTime.now();
       final member = MemberModel(
         id: id,
@@ -61,18 +65,29 @@ class _AddEditMemberScreenState extends ConsumerState<AddEditMemberScreen> {
         startDate: widget.existing?.startDate ?? now,
         expiryDate:
             widget.existing?.expiryDate ?? now.add(const Duration(days: 30)),
-        qrToken: widget.existing?.qrToken ?? 'GF-$tenantId-$id',
+        whatsappReminders: _reminders,
+        qrToken: widget.existing?.qrToken ??
+            base64UrlEncode(
+                List<int>.generate(24, (_) => Random.secure().nextInt(256))),
       );
 
       await ref.read(memberRepositoryProvider).upsertMember(member);
 
       if (_sendWelcomeWhatsApp && widget.existing == null) {
-        await ref.read(whatsappServiceProvider).sendTemplateMessage(
-          tenantId: tenantId,
-          recipientPhone: member.phone,
-          templateName: 'gym_welcome',
-          bodyParams: [member.fullName, member.planName],
-        );
+        try {
+          await ref.read(whatsappServiceProvider).sendTemplateMessage(
+            tenantId: tenantId,
+            recipientPhone: member.phone,
+            templateName: 'gym_welcome',
+            bodyParams: [member.fullName, member.planName],
+          );
+        } catch (_) {
+          if (mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+                content:
+                    Text('Member saved. WhatsApp welcome could not be sent.')));
+          }
+        }
       }
 
       if (mounted) {
@@ -80,6 +95,11 @@ class _AddEditMemberScreenState extends ConsumerState<AddEditMemberScreen> {
           SnackBar(content: Text('${member.fullName} saved')),
         );
         context.pop();
+      }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+            content: Text('Unable to save member. Please retry.')));
       }
     } finally {
       if (mounted) setState(() => _saving = false);
@@ -147,6 +167,11 @@ class _AddEditMemberScreenState extends ConsumerState<AddEditMemberScreen> {
               ),
             ),
             const SizedBox(height: 12),
+            SwitchListTile(
+                value: _reminders,
+                onChanged: (value) => setState(() => _reminders = value),
+                title:
+                    const Text('Member agreed to WhatsApp expiry reminders')),
             if (!isEdit)
               Card(
                 child: SwitchListTile(
@@ -155,7 +180,7 @@ class _AddEditMemberScreenState extends ConsumerState<AddEditMemberScreen> {
                   secondary: Icon(Icons.chat_outlined, color: cs.primary),
                   title: const Text('Send WhatsApp Welcome'),
                   subtitle: const Text(
-                    'Delivers digital QR pass & gym hours automatically',
+                    'Send a welcome message to this member',
                   ),
                 ),
               ),

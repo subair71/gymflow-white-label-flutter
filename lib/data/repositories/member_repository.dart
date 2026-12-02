@@ -40,10 +40,7 @@ class MemberRepository {
   }
 
   List<MemberModel> getCachedMembers(String tenantId) {
-    return _cache
-        .getCachedMembers(tenantId)
-        .map(MemberModel.fromJson)
-        .toList();
+    return _cache.getCachedMembers(tenantId).map(MemberModel.fromJson).toList();
   }
 
   Future<void> upsertMember(MemberModel member) async {
@@ -52,14 +49,25 @@ class MemberRepository {
         .set(member.toJson(), SetOptions(merge: true));
   }
 
+  Future<MemberModel?> findByIdOrPhone(String gym, String input) async {
+    final members = _firestore.collection(FirestorePaths.members(gym));
+    if (!input.contains('/')) {
+      final doc = await members.doc(input).get();
+      if (doc.exists) {
+        return MemberModel.fromJson({...doc.data()!, 'id': doc.id});
+      }
+    }
+    final matches =
+        await members.where('phone', isEqualTo: input).limit(2).get();
+    if (matches.docs.length != 1) return null;
+    final doc = matches.docs.single;
+    return MemberModel.fromJson({...doc.data(), 'id': doc.id});
+  }
+
   Future<MemberModel?> verifyQrOfflineFirst({
     required String tenantId,
     required String qrToken,
   }) async {
-    final cached = getCachedMembers(tenantId);
-    for (final m in cached) {
-      if (m.qrToken == qrToken) return m;
-    }
     final query = await _firestore
         .collection(FirestorePaths.members(tenantId))
         .where('qrToken', isEqualTo: qrToken)

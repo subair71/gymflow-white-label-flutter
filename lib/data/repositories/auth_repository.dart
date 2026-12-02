@@ -1,3 +1,4 @@
+import 'package:cloud_functions/cloud_functions.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -78,29 +79,25 @@ class AuthRepository {
     required String tenantId,
     required Map<String, dynamic> tenantConfig,
   }) async {
-    final cred = await _auth.createUserWithEmailAndPassword(
-      email: email.trim(),
-      password: password,
-    );
-    final uid = cred.user!.uid;
-
-    final batch = _firestore.batch();
-    batch.set(_firestore.doc(FirestorePaths.tenant(tenantId)), {
-      ...tenantConfig,
-      'ownerUid': uid,
-      'createdAt': FieldValue.serverTimestamp(),
-    });
-    batch.set(_firestore.doc(FirestorePaths.user(uid)), {
-      'uid': uid,
-      'email': email.trim(),
-      'displayName': displayName.trim(),
+    await authenticateForRegistration(email, password);
+    await FirebaseFunctions.instance.httpsCallable('createGym').call({
       'tenantId': tenantId,
-      'role': 'owner',
-      'createdAt': FieldValue.serverTimestamp(),
+      'displayName': displayName,
+      'brand': tenantConfig,
     });
-    await batch.commit();
-    await _cache.setActiveTenantId(tenantId);
-    await _cache.cacheTenantBrand(tenantId, tenantConfig);
+  }
+
+  Future<void> authenticateForRegistration(
+      String email, String password) async {
+    if (_auth.currentUser?.email == email.trim()) return;
+    try {
+      await _auth.createUserWithEmailAndPassword(
+          email: email.trim(), password: password);
+    } on FirebaseAuthException catch (e) {
+      if (e.code != 'email-already-in-use') rethrow;
+      await _auth.signInWithEmailAndPassword(
+          email: email.trim(), password: password);
+    }
   }
 
   Future<void> signOut() async {
@@ -109,10 +106,9 @@ class AuthRepository {
   }
 
   Future<void> deleteAccount() async {
-    final user = _auth.currentUser;
-    if (user == null) return;
-    await _firestore.doc(FirestorePaths.user(user.uid)).delete();
-    await _cache.clearAll();
-    await user.delete();
+    await FirebaseFunctions.instance
+        .httpsCallable('requestAccountDeletion')
+        .call();
+    await signOut();
   }
 }
