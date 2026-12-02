@@ -1,3 +1,4 @@
+import '../../../../core/widgets/privacy_policy_link.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -33,6 +34,7 @@ class WorkspaceAccount extends ConsumerWidget {
             TextButton(
                 onPressed: () => context.go('/overview'),
                 child: const Text('Open gym')),
+          const PrivacyPolicyLink(),
           TextButton(
               onPressed: () => ref.read(authRepositoryProvider).signOut(),
               child: const Text('Sign out')),

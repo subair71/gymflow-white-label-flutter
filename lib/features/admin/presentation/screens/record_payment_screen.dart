@@ -46,7 +46,7 @@ class _RecordPaymentScreenState extends ConsumerState<RecordPaymentScreen> {
     try {
       final tenantId = ref.read(workspaceSessionProvider).tenantId!;
       final brand = ref.read(tenantBrandProvider);
-      final invoiceId = await ref
+      final invoice = await ref
           .read(paymentRepositoryProvider)
           .recordPaymentAndExtendMember(
             tenantId: tenantId,
@@ -63,7 +63,10 @@ class _RecordPaymentScreenState extends ConsumerState<RecordPaymentScreen> {
           );
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Payment recorded · Invoice $invoiceId')),
+          SnackBar(
+              content: Text(invoice.pending
+                  ? 'Saved on this device. Invoice ${invoice.id} will sync when online.'
+                  : 'Payment recorded · Invoice ${invoice.id}')),
         );
         context.pop();
       }

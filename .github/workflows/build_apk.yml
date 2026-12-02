@@ -29,7 +29,7 @@ jobs:
         working-directory: functions
       - name: Verify tenant access and onboarding in Firestore emulator
         run: |
-          npm install --prefix "$RUNNER_TEMP/gym-tests" firebase-tools@14.27.0 firebase@12 @firebase/rules-unit-testing@5 --no-audit --no-fund
+          npm install --prefix "$RUNNER_TEMP/gym-tests" firebase-tools@14.27.0 firebase@13.4.0 @firebase/rules-unit-testing@6.0.0 --no-audit --no-fund
           cp functions/test/rules.mjs "$RUNNER_TEMP/gym-tests/rules.mjs"
           "$RUNNER_TEMP/gym-tests/node_modules/.bin/firebase" emulators:exec --project demo-gymflow --only firestore 'GCLOUD_PROJECT=demo-gymflow node functions/test/workspaces.cjs && node "$RUNNER_TEMP/gym-tests/rules.mjs"'
       - run: flutter build apk --debug

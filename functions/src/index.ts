@@ -96,23 +96,26 @@ export const onPaymentCreated = onDocumentCreated(
   },
   async (event) => {
     const data = event.data?.data();
-    if (!data || !data.sendWhatsAppReceipt || !data.memberPhone) return;
+    if (!data || !data.sendWhatsAppReceipt || typeof data.memberId !== "string" || data.memberId.includes("/")) return;
 
     const tenantId = event.params.tenantId;
+    const member = await db.doc(`tenants/${tenantId}/members/${data.memberId}`).get();
+    if (!member.exists || !member.get("phone")) return;
+    const phone = String(member.get("phone"));
     const params = [
-      String(data.memberName ?? "Member"),
+      String(member.get("fullName") ?? "Member"),
       `${data.currency ?? "AED"} ${data.amount ?? 0}`,
       String(data.planName ?? "Membership"),
     ];
 
     try {
       const response = await postToWhatsAppCloudApi(
-        String(data.memberPhone),
+        phone,
         "gymflow_payment_receipt",
         params
       );
       await db.collection(`tenants/${tenantId}/whatsapp_logs`).add({
-        to: data.memberPhone,
+        to: phone,
         templateName: "gymflow_payment_receipt",
         status: "sent",
         providerResponse: response,
@@ -120,7 +123,7 @@ export const onPaymentCreated = onDocumentCreated(
       });
     } catch (err) {
       await db.collection(`tenants/${tenantId}/whatsapp_logs`).add({
-        to: data.memberPhone,
+        to: phone,
         templateName: "gymflow_payment_receipt",
         status: "failed",
         error: String(err),

@@ -1,3 +1,4 @@
+import '../../../../core/widgets/privacy_policy_link.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -234,6 +235,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     icon: const Icon(Icons.add_business_outlined, size: 18),
                     label: const Text('Register a new gym (14-day free trial)'),
                   ),
+                  const PrivacyPolicyLink(),
                 ],
               ),
             ),

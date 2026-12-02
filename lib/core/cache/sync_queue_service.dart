@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../firebase/firestore_paths.dart';
 import 'local_cache_service.dart';
+import '../../data/repositories/payment_repository.dart';
 
 final syncQueueServiceProvider = Provider<SyncQueueService>((ref) {
   final service = SyncQueueService(
@@ -74,6 +75,15 @@ class SyncQueueService {
               .collection(FirestorePaths.attendance(tenantId))
               .doc(id)
               .set(payload, SetOptions(merge: true));
+        } else if (type == 'membership_payment') {
+          try {
+            await PaymentRepository(firestore: _firestore)
+                .commitPayment(payload);
+          } on StateError {
+            continue; // Retain this invoice for the gym to reconcile.
+          } on FirebaseException {
+            continue;
+          }
         } else if (type == 'payment_record') {
           await _firestore
               .collection(FirestorePaths.payments(tenantId))

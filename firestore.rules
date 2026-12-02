@@ -58,7 +58,11 @@ service cloud.firestore {
       match /payments/{paymentId} {
         allow read: if hasRole(tenantId, ['owner', 'staff'])
                     || (active(tenantId) && ownMember(resource.data.memberId));
-        allow create, update: if hasRole(tenantId, ['owner', 'staff']);
+        allow create: if hasRole(tenantId, ['owner', 'staff'])
+          && request.resource.data.tenantId == tenantId
+          && request.resource.data.amount is number && request.resource.data.amount > 0
+          && exists(/databases/$(database)/documents/tenants/$(tenantId)/members/$(request.resource.data.memberId));
+        allow update: if hasRole(tenantId, ['owner', 'staff']) && request.resource.data == resource.data;
       }
 
       match /enquiries/{enquiryId} {
