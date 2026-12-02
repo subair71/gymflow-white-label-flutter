@@ -37,6 +37,11 @@ class WorkspaceAccount extends ConsumerWidget {
           TextButton(
               onPressed: () => context.push('/designs'),
               child: const Text('Explore GymFlow designs')),
+          if (session.active &&
+              ['owner', 'staff', 'member'].contains(session.role))
+            TextButton(
+                onPressed: () => context.push('/agreements'),
+                child: const Text('Gym agreements and preferences')),
           const PrivacyPolicyLink(),
           TextButton(
               onPressed: () => ref.read(authRepositoryProvider).signOut(),

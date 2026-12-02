@@ -114,6 +114,9 @@ class WorkspaceSession extends ChangeNotifier {
       final dest = role == 'owner' ? '/subscribe' : '/account';
       return path == dest ? null : dest;
     }
+    if (path == '/agreements' && ['owner', 'staff', 'member'].contains(role)) {
+      return null;
+    }
     if (path == '/performance' && role == 'owner') return null;
     if (path == '/coaching' && ['trainer', 'member'].contains(role)) {
       return null;
@@ -122,6 +125,7 @@ class WorkspaceSession extends ChangeNotifier {
       return null;
     }
     if (role == 'member') {
+      if (path == '/workout') return null;
       return ['/member-portal', '/classes', '/training', '/rest'].contains(path)
           ? null
           : '/member-portal';
@@ -140,6 +144,7 @@ class WorkspaceSession extends ChangeNotifier {
       return '/account';
     }
     const deskRoutes = [
+      '/occupancy',
       '/membership-plans',
       '/facilities',
       '/classes',

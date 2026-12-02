@@ -45,11 +45,9 @@ MemberStatus _mapMemberStatus(String status) {
   }
 }
 
-final membersListProvider = Provider<List<GymMember>>((ref) {
-  final query = ref.watch(memberSearchQueryProvider).toLowerCase();
-  final filter = ref.watch(memberStatusFilterProvider);
+final gymMembersProvider = Provider<List<GymMember>>((ref) {
   final remote = ref.watch(firestoreMembersStreamProvider).valueOrNull;
-  final all = (remote ?? <MemberModel>[])
+  return (remote ?? <MemberModel>[])
       .map(
         (m) => GymMember(
           id: m.id,
@@ -63,8 +61,12 @@ final membersListProvider = Provider<List<GymMember>>((ref) {
         ),
       )
       .toList();
+});
 
-  return all.where((m) {
+final membersListProvider = Provider<List<GymMember>>((ref) {
+  final query = ref.watch(memberSearchQueryProvider).toLowerCase();
+  final filter = ref.watch(memberStatusFilterProvider);
+  return ref.watch(gymMembersProvider).where((m) {
     final matchesFilter = filter == null || m.status == filter;
     final matchesQuery = query.isEmpty ||
         m.name.toLowerCase().contains(query) ||

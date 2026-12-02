@@ -24,6 +24,7 @@ class FirestoreTrainingJournal implements TrainingJournal {
                 final d = doc.data();
                 return TrainingEntry(
                     id: doc.id,
+                    workoutId: d['workoutId'] as String?,
                     type: d['type'],
                     name: d['name'],
                     amount: (d['amount'] as num).toDouble(),
@@ -34,6 +35,7 @@ class FirestoreTrainingJournal implements TrainingJournal {
   @override
   Future<void> save(String gym, String member, TrainingEntry entry) =>
       _entries(gym, member).doc(entry.id).set({
+        if (entry.workoutId != null) 'workoutId': entry.workoutId,
         'type': entry.type,
         'name': entry.name,
         'amount': entry.amount,

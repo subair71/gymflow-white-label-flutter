@@ -2,9 +2,11 @@ class TrainingEntry {
   final String id, type, name, unit;
   final double amount;
   final int reps;
+  final String? workoutId;
   final DateTime recordedAt;
   const TrainingEntry(
-      {required this.id,
+      {this.workoutId,
+      required this.id,
       required this.type,
       required this.name,
       required this.amount,

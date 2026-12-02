@@ -40,7 +40,7 @@ class AttendanceRepository {
       'memberId': memberId,
       'memberName': memberName,
       'method': method,
-      'checkedInAt': DateTime.now().toIso8601String(),
+      'checkedInAt': DateTime.now().toUtc().toIso8601String(),
     };
 
     final results = await _connectivity.checkConnectivity();

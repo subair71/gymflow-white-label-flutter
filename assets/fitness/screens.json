@@ -46,7 +46,29 @@
       "loading",
       "setup",
       "join"
-    ]
+    ],
+    "companion": {
+      "title": "Account guide",
+      "rows": [
+        [
+          "Your workspace",
+          "Gym access and sign-in"
+        ],
+        [
+          "Your data",
+          "Privacy and requests"
+        ],
+        [
+          "Support",
+          "Contact your gym owner"
+        ]
+      ],
+      "image": 1
+    },
+    "navigation": {
+      "Account": "privacy"
+    },
+    "selected": "Account"
   },
   {
     "id": "loading",
@@ -75,7 +97,29 @@
       "overview",
       "trainer",
       "memberpass"
-    ]
+    ],
+    "companion": {
+      "title": "Account guide",
+      "rows": [
+        [
+          "Your workspace",
+          "Gym access and sign-in"
+        ],
+        [
+          "Your data",
+          "Privacy and requests"
+        ],
+        [
+          "Support",
+          "Contact your gym owner"
+        ]
+      ],
+      "image": 1
+    },
+    "navigation": {
+      "Account": "privacy"
+    },
+    "selected": "Account"
   },
   {
     "id": "account",
@@ -119,7 +163,29 @@
       "setup",
       "join",
       "privacy"
-    ]
+    ],
+    "companion": {
+      "title": "Account guide",
+      "rows": [
+        [
+          "Your workspace",
+          "Gym access and sign-in"
+        ],
+        [
+          "Your data",
+          "Privacy and requests"
+        ],
+        [
+          "Support",
+          "Contact your gym owner"
+        ]
+      ],
+      "image": 1
+    },
+    "navigation": {
+      "Account": "privacy"
+    },
+    "selected": "Account"
   },
   {
     "id": "setup",
@@ -162,7 +228,29 @@
     "related": [
       "trial",
       "brand"
-    ]
+    ],
+    "companion": {
+      "title": "Workspace setup",
+      "rows": [
+        [
+          "Gym identity",
+          "Forte Athletics"
+        ],
+        [
+          "Location",
+          "Thrissur Main"
+        ],
+        [
+          "Workspace roles",
+          "Owner, staff, trainer, member"
+        ]
+      ],
+      "image": 0
+    },
+    "navigation": {
+      "Account": "privacy"
+    },
+    "selected": "Account"
   },
   {
     "id": "trial",
@@ -200,7 +288,29 @@
     "related": [
       "overview",
       "plans"
-    ]
+    ],
+    "companion": {
+      "title": "Workspace setup",
+      "rows": [
+        [
+          "Gym identity",
+          "Forte Athletics"
+        ],
+        [
+          "Location",
+          "Thrissur Main"
+        ],
+        [
+          "Workspace roles",
+          "Owner, staff, trainer, member"
+        ]
+      ],
+      "image": 0
+    },
+    "navigation": {
+      "Account": "privacy"
+    },
+    "selected": "Account"
   },
   {
     "id": "invite",
@@ -234,7 +344,29 @@
       "issued",
       "memberinvite",
       "trainer"
-    ]
+    ],
+    "companion": {
+      "title": "Workspace setup",
+      "rows": [
+        [
+          "Gym identity",
+          "Forte Athletics"
+        ],
+        [
+          "Location",
+          "Thrissur Main"
+        ],
+        [
+          "Workspace roles",
+          "Owner, staff, trainer, member"
+        ]
+      ],
+      "image": 0
+    },
+    "navigation": {
+      "Account": "privacy"
+    },
+    "selected": "Account"
   },
   {
     "id": "issued",
@@ -267,7 +399,29 @@
     "related": [
       "join",
       "invite"
-    ]
+    ],
+    "companion": {
+      "title": "Workspace setup",
+      "rows": [
+        [
+          "Gym identity",
+          "Forte Athletics"
+        ],
+        [
+          "Location",
+          "Thrissur Main"
+        ],
+        [
+          "Workspace roles",
+          "Owner, staff, trainer, member"
+        ]
+      ],
+      "image": 0
+    },
+    "navigation": {
+      "Account": "privacy"
+    },
+    "selected": "Account"
   },
   {
     "id": "join",
@@ -301,7 +455,29 @@
       "overview",
       "trainer",
       "memberpass"
-    ]
+    ],
+    "companion": {
+      "title": "Account guide",
+      "rows": [
+        [
+          "Your workspace",
+          "Gym access and sign-in"
+        ],
+        [
+          "Your data",
+          "Privacy and requests"
+        ],
+        [
+          "Support",
+          "Contact your gym owner"
+        ]
+      ],
+      "image": 1
+    },
+    "navigation": {
+      "Account": "privacy"
+    },
+    "selected": "Account"
   },
   {
     "id": "overview",
@@ -350,7 +526,32 @@
       "directory",
       "scan",
       "newmember"
-    ]
+    ],
+    "companion": {
+      "title": "Member directory",
+      "rows": [
+        [
+          "Riya Shah",
+          "Active · Monthly Standard"
+        ],
+        [
+          "Nisha Ali",
+          "Renewal due · 05 Dec"
+        ],
+        [
+          "Dev Roy",
+          "Expired · 28 Nov"
+        ]
+      ],
+      "image": 2
+    },
+    "navigation": {
+      "Overview": "overview",
+      "Members": "directory",
+      "Check-in": "scan",
+      "Payments": "ledger"
+    },
+    "selected": "Overview"
   },
   {
     "id": "directory",
@@ -389,7 +590,32 @@
       "profile",
       "newmember",
       "trainer"
-    ]
+    ],
+    "companion": {
+      "title": "Member directory",
+      "rows": [
+        [
+          "Riya Shah",
+          "Active · Monthly Standard"
+        ],
+        [
+          "Nisha Ali",
+          "Renewal due · 05 Dec"
+        ],
+        [
+          "Dev Roy",
+          "Expired · 28 Nov"
+        ]
+      ],
+      "image": 2
+    },
+    "navigation": {
+      "Overview": "overview",
+      "Members": "directory",
+      "Check-in": "scan",
+      "Payments": "ledger"
+    },
+    "selected": "Members"
   },
   {
     "id": "nomatch",
@@ -417,7 +643,32 @@
     "related": [
       "directory",
       "newmember"
-    ]
+    ],
+    "companion": {
+      "title": "Member directory",
+      "rows": [
+        [
+          "Riya Shah",
+          "Active · Monthly Standard"
+        ],
+        [
+          "Nisha Ali",
+          "Renewal due · 05 Dec"
+        ],
+        [
+          "Dev Roy",
+          "Expired · 28 Nov"
+        ]
+      ],
+      "image": 2
+    },
+    "navigation": {
+      "Overview": "overview",
+      "Members": "directory",
+      "Check-in": "scan",
+      "Payments": "ledger"
+    },
+    "selected": "Members"
   },
   {
     "id": "newmember",
@@ -460,7 +711,32 @@
     "related": [
       "profile",
       "consent"
-    ]
+    ],
+    "companion": {
+      "title": "Member directory",
+      "rows": [
+        [
+          "Riya Shah",
+          "Active · Monthly Standard"
+        ],
+        [
+          "Nisha Ali",
+          "Renewal due · 05 Dec"
+        ],
+        [
+          "Dev Roy",
+          "Expired · 28 Nov"
+        ]
+      ],
+      "image": 2
+    },
+    "navigation": {
+      "Overview": "overview",
+      "Members": "directory",
+      "Check-in": "scan",
+      "Payments": "ledger"
+    },
+    "selected": "Members"
   },
   {
     "id": "consent",
@@ -499,7 +775,32 @@
       "newmember",
       "payment",
       "reminders"
-    ]
+    ],
+    "companion": {
+      "title": "Member directory",
+      "rows": [
+        [
+          "Riya Shah",
+          "Active · Monthly Standard"
+        ],
+        [
+          "Nisha Ali",
+          "Renewal due · 05 Dec"
+        ],
+        [
+          "Dev Roy",
+          "Expired · 28 Nov"
+        ]
+      ],
+      "image": 2
+    },
+    "navigation": {
+      "Overview": "overview",
+      "Members": "directory",
+      "Check-in": "scan",
+      "Payments": "ledger"
+    },
+    "selected": "Members"
   },
   {
     "id": "profile",
@@ -548,7 +849,32 @@
       "payment",
       "memberinvite",
       "deskpass"
-    ]
+    ],
+    "companion": {
+      "title": "Member directory",
+      "rows": [
+        [
+          "Riya Shah",
+          "Active · Monthly Standard"
+        ],
+        [
+          "Nisha Ali",
+          "Renewal due · 05 Dec"
+        ],
+        [
+          "Dev Roy",
+          "Expired · 28 Nov"
+        ]
+      ],
+      "image": 2
+    },
+    "navigation": {
+      "Overview": "overview",
+      "Members": "directory",
+      "Check-in": "scan",
+      "Payments": "ledger"
+    },
+    "selected": "Members"
   },
   {
     "id": "memberinvite",
@@ -586,7 +912,32 @@
     "related": [
       "join",
       "memberpass"
-    ]
+    ],
+    "companion": {
+      "title": "Member directory",
+      "rows": [
+        [
+          "Riya Shah",
+          "Active · Monthly Standard"
+        ],
+        [
+          "Nisha Ali",
+          "Renewal due · 05 Dec"
+        ],
+        [
+          "Dev Roy",
+          "Expired · 28 Nov"
+        ]
+      ],
+      "image": 2
+    },
+    "navigation": {
+      "Overview": "overview",
+      "Members": "directory",
+      "Check-in": "scan",
+      "Payments": "ledger"
+    },
+    "selected": "Members"
   },
   {
     "id": "trainer",
@@ -619,7 +970,30 @@
     "related": [
       "trainerprofile",
       "deskpass"
-    ]
+    ],
+    "companion": {
+      "title": "Member directory",
+      "rows": [
+        [
+          "Riya Shah",
+          "Active · Monthly Standard"
+        ],
+        [
+          "Nisha Ali",
+          "Renewal due · 05 Dec"
+        ],
+        [
+          "Dev Roy",
+          "Expired · 28 Nov"
+        ]
+      ],
+      "image": 2
+    },
+    "navigation": {
+      "Members": "directory",
+      "Account": "privacy"
+    },
+    "selected": "Members"
   },
   {
     "id": "trainerprofile",
@@ -657,7 +1031,30 @@
     "related": [
       "deskpass",
       "account"
-    ]
+    ],
+    "companion": {
+      "title": "Member directory",
+      "rows": [
+        [
+          "Riya Shah",
+          "Active · Monthly Standard"
+        ],
+        [
+          "Nisha Ali",
+          "Renewal due · 05 Dec"
+        ],
+        [
+          "Dev Roy",
+          "Expired · 28 Nov"
+        ]
+      ],
+      "image": 2
+    },
+    "navigation": {
+      "Members": "directory",
+      "Account": "privacy"
+    },
+    "selected": "Members"
   },
   {
     "id": "memberpass",
@@ -691,7 +1088,30 @@
       "scan",
       "inactive",
       "privacy"
-    ]
+    ],
+    "companion": {
+      "title": "My membership",
+      "rows": [
+        [
+          "My gym",
+          "Forte Athletics"
+        ],
+        [
+          "My plan",
+          "Monthly Standard"
+        ],
+        [
+          "My account",
+          "Preferences and privacy"
+        ]
+      ],
+      "image": 0
+    },
+    "navigation": {
+      "Pass": "memberpass",
+      "Account": "privacy"
+    },
+    "selected": "Pass"
   },
   {
     "id": "deskpass",
@@ -725,7 +1145,32 @@
       "scan",
       "profile",
       "inactive"
-    ]
+    ],
+    "companion": {
+      "title": "Entrance activity",
+      "rows": [
+        [
+          "08:42   Riya Shah",
+          "QR · Main entrance"
+        ],
+        [
+          "08:36   Arun Paul",
+          "Manual · Front desk"
+        ],
+        [
+          "08:32   Nisha Ali",
+          "QR · Main entrance"
+        ]
+      ],
+      "image": 1
+    },
+    "navigation": {
+      "Overview": "overview",
+      "Members": "directory",
+      "Check-in": "scan",
+      "Payments": "ledger"
+    },
+    "selected": "Overview"
   },
   {
     "id": "inactive",
@@ -758,7 +1203,32 @@
     "related": [
       "profile",
       "payment"
-    ]
+    ],
+    "companion": {
+      "title": "My membership",
+      "rows": [
+        [
+          "My gym",
+          "Forte Athletics"
+        ],
+        [
+          "My plan",
+          "Monthly Standard"
+        ],
+        [
+          "My account",
+          "Preferences and privacy"
+        ]
+      ],
+      "image": 0
+    },
+    "navigation": {
+      "Overview": "overview",
+      "Members": "directory",
+      "Check-in": "scan",
+      "Payments": "ledger"
+    },
+    "selected": "Overview"
   },
   {
     "id": "scan",
@@ -787,7 +1257,32 @@
       "checked",
       "manual",
       "rejected"
-    ]
+    ],
+    "companion": {
+      "title": "Entrance activity",
+      "rows": [
+        [
+          "08:42   Riya Shah",
+          "QR · Main entrance"
+        ],
+        [
+          "08:36   Arun Paul",
+          "Manual · Front desk"
+        ],
+        [
+          "08:32   Nisha Ali",
+          "QR · Main entrance"
+        ]
+      ],
+      "image": 1
+    },
+    "navigation": {
+      "Overview": "overview",
+      "Members": "directory",
+      "Check-in": "scan",
+      "Payments": "ledger"
+    },
+    "selected": "Check-in"
   },
   {
     "id": "manual",
@@ -815,7 +1310,32 @@
     "related": [
       "checked",
       "rejected"
-    ]
+    ],
+    "companion": {
+      "title": "Entrance activity",
+      "rows": [
+        [
+          "08:42   Riya Shah",
+          "QR · Main entrance"
+        ],
+        [
+          "08:36   Arun Paul",
+          "Manual · Front desk"
+        ],
+        [
+          "08:32   Nisha Ali",
+          "QR · Main entrance"
+        ]
+      ],
+      "image": 1
+    },
+    "navigation": {
+      "Overview": "overview",
+      "Members": "directory",
+      "Check-in": "scan",
+      "Payments": "ledger"
+    },
+    "selected": "Check-in"
   },
   {
     "id": "checked",
@@ -848,7 +1368,32 @@
     "related": [
       "scan",
       "overview"
-    ]
+    ],
+    "companion": {
+      "title": "Entrance activity",
+      "rows": [
+        [
+          "08:42   Riya Shah",
+          "QR · Main entrance"
+        ],
+        [
+          "08:36   Arun Paul",
+          "Manual · Front desk"
+        ],
+        [
+          "08:32   Nisha Ali",
+          "QR · Main entrance"
+        ]
+      ],
+      "image": 1
+    },
+    "navigation": {
+      "Overview": "overview",
+      "Members": "directory",
+      "Check-in": "scan",
+      "Payments": "ledger"
+    },
+    "selected": "Check-in"
   },
   {
     "id": "rejected",
@@ -877,7 +1422,32 @@
       "directory",
       "manual",
       "scan"
-    ]
+    ],
+    "companion": {
+      "title": "Entrance activity",
+      "rows": [
+        [
+          "08:42   Riya Shah",
+          "QR · Main entrance"
+        ],
+        [
+          "08:36   Arun Paul",
+          "Manual · Front desk"
+        ],
+        [
+          "08:32   Nisha Ali",
+          "QR · Main entrance"
+        ]
+      ],
+      "image": 1
+    },
+    "navigation": {
+      "Overview": "overview",
+      "Members": "directory",
+      "Check-in": "scan",
+      "Payments": "ledger"
+    },
+    "selected": "Check-in"
   },
   {
     "id": "ledger",
@@ -910,7 +1480,32 @@
     "related": [
       "directory",
       "payment"
-    ]
+    ],
+    "companion": {
+      "title": "Payment records",
+      "rows": [
+        [
+          "Riya Shah",
+          "Monthly Standard · ₹999"
+        ],
+        [
+          "Dev Roy",
+          "Monthly Standard · ₹499"
+        ],
+        [
+          "Arun Paul",
+          "Monthly Standard · ₹299"
+        ]
+      ],
+      "image": 1
+    },
+    "navigation": {
+      "Overview": "overview",
+      "Members": "directory",
+      "Check-in": "scan",
+      "Payments": "ledger"
+    },
+    "selected": "Payments"
   },
   {
     "id": "payment",
@@ -954,7 +1549,32 @@
       "invoice",
       "offline",
       "ledger"
-    ]
+    ],
+    "companion": {
+      "title": "Payment records",
+      "rows": [
+        [
+          "Riya Shah",
+          "Monthly Standard · ₹999"
+        ],
+        [
+          "Dev Roy",
+          "Monthly Standard · ₹499"
+        ],
+        [
+          "Arun Paul",
+          "Monthly Standard · ₹299"
+        ]
+      ],
+      "image": 1
+    },
+    "navigation": {
+      "Overview": "overview",
+      "Members": "directory",
+      "Check-in": "scan",
+      "Payments": "ledger"
+    },
+    "selected": "Payments"
   },
   {
     "id": "invoice",
@@ -988,7 +1608,32 @@
       "profile",
       "ledger",
       "plans"
-    ]
+    ],
+    "companion": {
+      "title": "Payment records",
+      "rows": [
+        [
+          "Riya Shah",
+          "Monthly Standard · ₹999"
+        ],
+        [
+          "Dev Roy",
+          "Monthly Standard · ₹499"
+        ],
+        [
+          "Arun Paul",
+          "Monthly Standard · ₹299"
+        ]
+      ],
+      "image": 1
+    },
+    "navigation": {
+      "Overview": "overview",
+      "Members": "directory",
+      "Check-in": "scan",
+      "Payments": "ledger"
+    },
+    "selected": "Payments"
   },
   {
     "id": "offline",
@@ -1021,7 +1666,32 @@
     "related": [
       "ledger",
       "payment"
-    ]
+    ],
+    "companion": {
+      "title": "Payment records",
+      "rows": [
+        [
+          "Riya Shah",
+          "Monthly Standard · ₹999"
+        ],
+        [
+          "Dev Roy",
+          "Monthly Standard · ₹499"
+        ],
+        [
+          "Arun Paul",
+          "Monthly Standard · ₹299"
+        ]
+      ],
+      "image": 1
+    },
+    "navigation": {
+      "Overview": "overview",
+      "Members": "directory",
+      "Check-in": "scan",
+      "Payments": "ledger"
+    },
+    "selected": "Payments"
   },
   {
     "id": "plans",
@@ -1060,7 +1730,32 @@
       "active",
       "restore",
       "storefail"
-    ]
+    ],
+    "companion": {
+      "title": "Account guide",
+      "rows": [
+        [
+          "Your workspace",
+          "Gym access and sign-in"
+        ],
+        [
+          "Your data",
+          "Privacy and requests"
+        ],
+        [
+          "Support",
+          "Contact your gym owner"
+        ]
+      ],
+      "image": 1
+    },
+    "navigation": {
+      "Overview": "overview",
+      "Members": "directory",
+      "Check-in": "scan",
+      "Payments": "ledger"
+    },
+    "selected": "Overview"
   },
   {
     "id": "active",
@@ -1098,7 +1793,32 @@
     "related": [
       "overview",
       "restore"
-    ]
+    ],
+    "companion": {
+      "title": "Account guide",
+      "rows": [
+        [
+          "Your workspace",
+          "Gym access and sign-in"
+        ],
+        [
+          "Your data",
+          "Privacy and requests"
+        ],
+        [
+          "Support",
+          "Contact your gym owner"
+        ]
+      ],
+      "image": 1
+    },
+    "navigation": {
+      "Overview": "overview",
+      "Members": "directory",
+      "Check-in": "scan",
+      "Payments": "ledger"
+    },
+    "selected": "Overview"
   },
   {
     "id": "restore",
@@ -1131,7 +1851,32 @@
     "related": [
       "active",
       "storefail"
-    ]
+    ],
+    "companion": {
+      "title": "Account guide",
+      "rows": [
+        [
+          "Your workspace",
+          "Gym access and sign-in"
+        ],
+        [
+          "Your data",
+          "Privacy and requests"
+        ],
+        [
+          "Support",
+          "Contact your gym owner"
+        ]
+      ],
+      "image": 1
+    },
+    "navigation": {
+      "Overview": "overview",
+      "Members": "directory",
+      "Check-in": "scan",
+      "Payments": "ledger"
+    },
+    "selected": "Overview"
   },
   {
     "id": "storefail",
@@ -1159,7 +1904,32 @@
     "related": [
       "plans",
       "restore"
-    ]
+    ],
+    "companion": {
+      "title": "Account guide",
+      "rows": [
+        [
+          "Your workspace",
+          "Gym access and sign-in"
+        ],
+        [
+          "Your data",
+          "Privacy and requests"
+        ],
+        [
+          "Support",
+          "Contact your gym owner"
+        ]
+      ],
+      "image": 1
+    },
+    "navigation": {
+      "Overview": "overview",
+      "Members": "directory",
+      "Check-in": "scan",
+      "Payments": "ledger"
+    },
+    "selected": "Overview"
   },
   {
     "id": "paused",
@@ -1197,7 +1967,29 @@
     "related": [
       "plans",
       "account"
-    ]
+    ],
+    "companion": {
+      "title": "Account guide",
+      "rows": [
+        [
+          "Your workspace",
+          "Gym access and sign-in"
+        ],
+        [
+          "Your data",
+          "Privacy and requests"
+        ],
+        [
+          "Support",
+          "Contact your gym owner"
+        ]
+      ],
+      "image": 1
+    },
+    "navigation": {
+      "Account": "privacy"
+    },
+    "selected": "Account"
   },
   {
     "id": "brand",
@@ -1246,7 +2038,32 @@
       "plans",
       "invite",
       "overview"
-    ]
+    ],
+    "companion": {
+      "title": "Workspace settings",
+      "rows": [
+        [
+          "Gym identity",
+          "Forte Athletics · Thrissur"
+        ],
+        [
+          "GymFlow Pro",
+          "Plans and renewals"
+        ],
+        [
+          "Account",
+          "Access and privacy"
+        ]
+      ],
+      "image": 0
+    },
+    "navigation": {
+      "Overview": "overview",
+      "Members": "directory",
+      "Check-in": "scan",
+      "Payments": "ledger"
+    },
+    "selected": "Overview"
   },
   {
     "id": "privacy",
@@ -1285,7 +2102,29 @@
       "deletion",
       "policy",
       "login"
-    ]
+    ],
+    "companion": {
+      "title": "Account guide",
+      "rows": [
+        [
+          "Your workspace",
+          "Gym access and sign-in"
+        ],
+        [
+          "Your data",
+          "Privacy and requests"
+        ],
+        [
+          "Support",
+          "Contact your gym owner"
+        ]
+      ],
+      "image": 1
+    },
+    "navigation": {
+      "Account": "privacy"
+    },
+    "selected": "Account"
   },
   {
     "id": "deletion",
@@ -1323,7 +2162,29 @@
     "related": [
       "privacy",
       "plans"
-    ]
+    ],
+    "companion": {
+      "title": "Account guide",
+      "rows": [
+        [
+          "Your workspace",
+          "Gym access and sign-in"
+        ],
+        [
+          "Your data",
+          "Privacy and requests"
+        ],
+        [
+          "Support",
+          "Contact your gym owner"
+        ]
+      ],
+      "image": 1
+    },
+    "navigation": {
+      "Account": "privacy"
+    },
+    "selected": "Account"
   },
   {
     "id": "policy",
@@ -1366,7 +2227,27 @@
     "related": [
       "publicdelete",
       "privacy"
-    ]
+    ],
+    "companion": {
+      "title": "Account guide",
+      "rows": [
+        [
+          "Your workspace",
+          "Gym access and sign-in"
+        ],
+        [
+          "Your data",
+          "Privacy and requests"
+        ],
+        [
+          "Support",
+          "Contact your gym owner"
+        ]
+      ],
+      "image": 1
+    },
+    "navigation": {},
+    "selected": ""
   },
   {
     "id": "publicdelete",
@@ -1404,7 +2285,27 @@
     "related": [
       "deletion",
       "policy"
-    ]
+    ],
+    "companion": {
+      "title": "Account guide",
+      "rows": [
+        [
+          "Your workspace",
+          "Gym access and sign-in"
+        ],
+        [
+          "Your data",
+          "Privacy and requests"
+        ],
+        [
+          "Support",
+          "Contact your gym owner"
+        ]
+      ],
+      "image": 1
+    },
+    "navigation": {},
+    "selected": ""
   },
   {
     "id": "classes",
@@ -1447,7 +2348,32 @@
     "related": [
       "pt",
       "events"
-    ]
+    ],
+    "companion": {
+      "title": "Thursday classes",
+      "rows": [
+        [
+          "07:00   Strength circuit",
+          "Studio A · 8 of 12"
+        ],
+        [
+          "18:00   Strength circuit",
+          "Studio A · 9 of 12"
+        ],
+        [
+          "19:00   Mobility flow",
+          "Studio B · Full"
+        ]
+      ],
+      "image": 3
+    },
+    "navigation": {
+      "Overview": "overview",
+      "Members": "directory",
+      "Check-in": "scan",
+      "Payments": "ledger"
+    },
+    "selected": "Overview"
   },
   {
     "id": "reminders",
@@ -1480,7 +2406,32 @@
     "related": [
       "consent",
       "newmember"
-    ]
+    ],
+    "companion": {
+      "title": "Gym operations",
+      "rows": [
+        [
+          "Team",
+          "Assignments and payroll"
+        ],
+        [
+          "Programs",
+          "Classes, events and PT"
+        ],
+        [
+          "Performance",
+          "Leads, expenses and reporting"
+        ]
+      ],
+      "image": 3
+    },
+    "navigation": {
+      "Overview": "overview",
+      "Members": "directory",
+      "Check-in": "scan",
+      "Payments": "ledger"
+    },
+    "selected": "Overview"
   },
   {
     "id": "leads",
@@ -1513,7 +2464,32 @@
     "related": [
       "newmember",
       "presence"
-    ]
+    ],
+    "companion": {
+      "title": "Gym operations",
+      "rows": [
+        [
+          "Team",
+          "Assignments and payroll"
+        ],
+        [
+          "Programs",
+          "Classes, events and PT"
+        ],
+        [
+          "Performance",
+          "Leads, expenses and reporting"
+        ]
+      ],
+      "image": 3
+    },
+    "navigation": {
+      "Overview": "overview",
+      "Members": "directory",
+      "Check-in": "scan",
+      "Payments": "ledger"
+    },
+    "selected": "Overview"
   },
   {
     "id": "pt",
@@ -1546,7 +2522,32 @@
     "related": [
       "trainer",
       "classes"
-    ]
+    ],
+    "companion": {
+      "title": "Gym operations",
+      "rows": [
+        [
+          "Team",
+          "Assignments and payroll"
+        ],
+        [
+          "Programs",
+          "Classes, events and PT"
+        ],
+        [
+          "Performance",
+          "Leads, expenses and reporting"
+        ]
+      ],
+      "image": 3
+    },
+    "navigation": {
+      "Overview": "overview",
+      "Members": "directory",
+      "Check-in": "scan",
+      "Payments": "ledger"
+    },
+    "selected": "Overview"
   },
   {
     "id": "events",
@@ -1589,7 +2590,32 @@
     "related": [
       "classes",
       "presence"
-    ]
+    ],
+    "companion": {
+      "title": "Gym operations",
+      "rows": [
+        [
+          "Team",
+          "Assignments and payroll"
+        ],
+        [
+          "Programs",
+          "Classes, events and PT"
+        ],
+        [
+          "Performance",
+          "Leads, expenses and reporting"
+        ]
+      ],
+      "image": 3
+    },
+    "navigation": {
+      "Overview": "overview",
+      "Members": "directory",
+      "Check-in": "scan",
+      "Payments": "ledger"
+    },
+    "selected": "Overview"
   },
   {
     "id": "presence",
@@ -1622,7 +2648,32 @@
     "related": [
       "leads",
       "invite"
-    ]
+    ],
+    "companion": {
+      "title": "Gym operations",
+      "rows": [
+        [
+          "Team",
+          "Assignments and payroll"
+        ],
+        [
+          "Programs",
+          "Classes, events and PT"
+        ],
+        [
+          "Performance",
+          "Leads, expenses and reporting"
+        ]
+      ],
+      "image": 3
+    },
+    "navigation": {
+      "Overview": "overview",
+      "Members": "directory",
+      "Check-in": "scan",
+      "Payments": "ledger"
+    },
+    "selected": "Overview"
   },
   {
     "id": "expenses",
@@ -1660,7 +2711,32 @@
     "related": [
       "ledger",
       "analytics"
-    ]
+    ],
+    "companion": {
+      "title": "Gym operations",
+      "rows": [
+        [
+          "Team",
+          "Assignments and payroll"
+        ],
+        [
+          "Programs",
+          "Classes, events and PT"
+        ],
+        [
+          "Performance",
+          "Leads, expenses and reporting"
+        ]
+      ],
+      "image": 3
+    },
+    "navigation": {
+      "Overview": "overview",
+      "Members": "directory",
+      "Check-in": "scan",
+      "Payments": "ledger"
+    },
+    "selected": "Overview"
   },
   {
     "id": "analytics",
@@ -1698,7 +2774,32 @@
     "related": [
       "overview",
       "expenses"
-    ]
+    ],
+    "companion": {
+      "title": "Gym operations",
+      "rows": [
+        [
+          "Team",
+          "Assignments and payroll"
+        ],
+        [
+          "Programs",
+          "Classes, events and PT"
+        ],
+        [
+          "Performance",
+          "Leads, expenses and reporting"
+        ]
+      ],
+      "image": 3
+    },
+    "navigation": {
+      "Overview": "overview",
+      "Members": "directory",
+      "Check-in": "scan",
+      "Payments": "ledger"
+    },
+    "selected": "Overview"
   },
   {
     "id": "payroll",
@@ -1731,7 +2832,32 @@
     "related": [
       "invite",
       "pt"
-    ]
+    ],
+    "companion": {
+      "title": "Gym operations",
+      "rows": [
+        [
+          "Team",
+          "Assignments and payroll"
+        ],
+        [
+          "Programs",
+          "Classes, events and PT"
+        ],
+        [
+          "Performance",
+          "Leads, expenses and reporting"
+        ]
+      ],
+      "image": 3
+    },
+    "navigation": {
+      "Overview": "overview",
+      "Members": "directory",
+      "Check-in": "scan",
+      "Payments": "ledger"
+    },
+    "selected": "Overview"
   },
   {
     "id": "today",
@@ -1764,7 +2890,32 @@
     "related": [
       "workout",
       "booking"
-    ]
+    ],
+    "companion": {
+      "title": "This training week",
+      "rows": [
+        [
+          "Monday",
+          "Lower body A · Complete"
+        ],
+        [
+          "Wednesday",
+          "Upper body A · Today"
+        ],
+        [
+          "Friday",
+          "Lower body B · Planned"
+        ]
+      ],
+      "image": 0
+    },
+    "navigation": {
+      "Today": "today",
+      "Train": "workout",
+      "Classes": "booking",
+      "Me": "progress"
+    },
+    "selected": "Today"
   },
   {
     "id": "workout",
@@ -1802,7 +2953,32 @@
     "related": [
       "exercise",
       "setlog"
-    ]
+    ],
+    "companion": {
+      "title": "This training week",
+      "rows": [
+        [
+          "Monday",
+          "Lower body A · Complete"
+        ],
+        [
+          "Wednesday",
+          "Upper body A · Today"
+        ],
+        [
+          "Friday",
+          "Lower body B · Planned"
+        ]
+      ],
+      "image": 0
+    },
+    "navigation": {
+      "Today": "today",
+      "Train": "workout",
+      "Classes": "booking",
+      "Me": "progress"
+    },
+    "selected": "Train"
   },
   {
     "id": "library",
@@ -1840,7 +3016,32 @@
     "related": [
       "exercise",
       "builder"
-    ]
+    ],
+    "companion": {
+      "title": "This training week",
+      "rows": [
+        [
+          "Monday",
+          "Lower body A · Complete"
+        ],
+        [
+          "Wednesday",
+          "Upper body A · Today"
+        ],
+        [
+          "Friday",
+          "Lower body B · Planned"
+        ]
+      ],
+      "image": 0
+    },
+    "navigation": {
+      "Today": "today",
+      "Train": "workout",
+      "Classes": "booking",
+      "Me": "progress"
+    },
+    "selected": "Train"
   },
   {
     "id": "exercise",
@@ -1878,7 +3079,32 @@
     "related": [
       "setlog",
       "swap"
-    ]
+    ],
+    "companion": {
+      "title": "This training week",
+      "rows": [
+        [
+          "Monday",
+          "Lower body A · Complete"
+        ],
+        [
+          "Wednesday",
+          "Upper body A · Today"
+        ],
+        [
+          "Friday",
+          "Lower body B · Planned"
+        ]
+      ],
+      "image": 0
+    },
+    "navigation": {
+      "Today": "today",
+      "Train": "workout",
+      "Classes": "booking",
+      "Me": "progress"
+    },
+    "selected": "Train"
   },
   {
     "id": "setlog",
@@ -1916,7 +3142,32 @@
     "related": [
       "rest",
       "summary"
-    ]
+    ],
+    "companion": {
+      "title": "This training week",
+      "rows": [
+        [
+          "Monday",
+          "Lower body A · Complete"
+        ],
+        [
+          "Wednesday",
+          "Upper body A · Today"
+        ],
+        [
+          "Friday",
+          "Lower body B · Planned"
+        ]
+      ],
+      "image": 0
+    },
+    "navigation": {
+      "Today": "today",
+      "Train": "workout",
+      "Classes": "booking",
+      "Me": "progress"
+    },
+    "selected": "Train"
   },
   {
     "id": "rest",
@@ -1949,7 +3200,32 @@
     "related": [
       "setlog",
       "summary"
-    ]
+    ],
+    "companion": {
+      "title": "This training week",
+      "rows": [
+        [
+          "Monday",
+          "Lower body A · Complete"
+        ],
+        [
+          "Wednesday",
+          "Upper body A · Today"
+        ],
+        [
+          "Friday",
+          "Lower body B · Planned"
+        ]
+      ],
+      "image": 0
+    },
+    "navigation": {
+      "Today": "today",
+      "Train": "workout",
+      "Classes": "booking",
+      "Me": "progress"
+    },
+    "selected": "Train"
   },
   {
     "id": "swap",
@@ -1987,7 +3263,32 @@
     "related": [
       "exercise",
       "workout"
-    ]
+    ],
+    "companion": {
+      "title": "This training week",
+      "rows": [
+        [
+          "Monday",
+          "Lower body A · Complete"
+        ],
+        [
+          "Wednesday",
+          "Upper body A · Today"
+        ],
+        [
+          "Friday",
+          "Lower body B · Planned"
+        ]
+      ],
+      "image": 0
+    },
+    "navigation": {
+      "Today": "today",
+      "Train": "workout",
+      "Classes": "booking",
+      "Me": "progress"
+    },
+    "selected": "Train"
   },
   {
     "id": "summary",
@@ -2025,7 +3326,32 @@
     "related": [
       "history",
       "progress"
-    ]
+    ],
+    "companion": {
+      "title": "This training week",
+      "rows": [
+        [
+          "Monday",
+          "Lower body A · Complete"
+        ],
+        [
+          "Wednesday",
+          "Upper body A · Today"
+        ],
+        [
+          "Friday",
+          "Lower body B · Planned"
+        ]
+      ],
+      "image": 0
+    },
+    "navigation": {
+      "Today": "today",
+      "Train": "workout",
+      "Classes": "booking",
+      "Me": "progress"
+    },
+    "selected": "Train"
   },
   {
     "id": "history",
@@ -2063,7 +3389,32 @@
     "related": [
       "summary",
       "progress"
-    ]
+    ],
+    "companion": {
+      "title": "This training week",
+      "rows": [
+        [
+          "Monday",
+          "Lower body A · Complete"
+        ],
+        [
+          "Wednesday",
+          "Upper body A · Today"
+        ],
+        [
+          "Friday",
+          "Lower body B · Planned"
+        ]
+      ],
+      "image": 0
+    },
+    "navigation": {
+      "Today": "today",
+      "Train": "workout",
+      "Classes": "booking",
+      "Me": "progress"
+    },
+    "selected": "Today"
   },
   {
     "id": "progress",
@@ -2101,7 +3452,32 @@
     "related": [
       "measure",
       "goals"
-    ]
+    ],
+    "companion": {
+      "title": "This training week",
+      "rows": [
+        [
+          "Monday",
+          "Lower body A · Complete"
+        ],
+        [
+          "Wednesday",
+          "Upper body A · Today"
+        ],
+        [
+          "Friday",
+          "Lower body B · Planned"
+        ]
+      ],
+      "image": 0
+    },
+    "navigation": {
+      "Today": "today",
+      "Train": "workout",
+      "Classes": "booking",
+      "Me": "progress"
+    },
+    "selected": "Today"
   },
   {
     "id": "measure",
@@ -2139,7 +3515,32 @@
     "related": [
       "progress",
       "goals"
-    ]
+    ],
+    "companion": {
+      "title": "This training week",
+      "rows": [
+        [
+          "Monday",
+          "Lower body A · Complete"
+        ],
+        [
+          "Wednesday",
+          "Upper body A · Today"
+        ],
+        [
+          "Friday",
+          "Lower body B · Planned"
+        ]
+      ],
+      "image": 0
+    },
+    "navigation": {
+      "Today": "today",
+      "Train": "workout",
+      "Classes": "booking",
+      "Me": "progress"
+    },
+    "selected": "Today"
   },
   {
     "id": "goals",
@@ -2172,7 +3573,32 @@
     "related": [
       "today",
       "habits"
-    ]
+    ],
+    "companion": {
+      "title": "This training week",
+      "rows": [
+        [
+          "Monday",
+          "Lower body A · Complete"
+        ],
+        [
+          "Wednesday",
+          "Upper body A · Today"
+        ],
+        [
+          "Friday",
+          "Lower body B · Planned"
+        ]
+      ],
+      "image": 0
+    },
+    "navigation": {
+      "Today": "today",
+      "Train": "workout",
+      "Classes": "booking",
+      "Me": "progress"
+    },
+    "selected": "Today"
   },
   {
     "id": "habits",
@@ -2210,7 +3636,32 @@
     "related": [
       "goals",
       "today"
-    ]
+    ],
+    "companion": {
+      "title": "This training week",
+      "rows": [
+        [
+          "Monday",
+          "Lower body A · Complete"
+        ],
+        [
+          "Wednesday",
+          "Upper body A · Today"
+        ],
+        [
+          "Friday",
+          "Lower body B · Planned"
+        ]
+      ],
+      "image": 0
+    },
+    "navigation": {
+      "Today": "today",
+      "Train": "workout",
+      "Classes": "booking",
+      "Me": "progress"
+    },
+    "selected": "Today"
   },
   {
     "id": "coachhome",
@@ -2248,7 +3699,32 @@
     "related": [
       "client",
       "builder"
-    ]
+    ],
+    "companion": {
+      "title": "Sessions today",
+      "rows": [
+        [
+          "09:30   Riya Shah",
+          "Program review"
+        ],
+        [
+          "11:00   Dev Roy",
+          "Personal training"
+        ],
+        [
+          "18:00   Strength circuit",
+          "Studio A · 9 booked"
+        ]
+      ],
+      "image": 2
+    },
+    "navigation": {
+      "Today": "today",
+      "Train": "workout",
+      "Classes": "booking",
+      "Me": "progress"
+    },
+    "selected": "Today"
   },
   {
     "id": "client",
@@ -2286,7 +3762,32 @@
     "related": [
       "builder",
       "assessment"
-    ]
+    ],
+    "companion": {
+      "title": "Sessions today",
+      "rows": [
+        [
+          "09:30   Riya Shah",
+          "Program review"
+        ],
+        [
+          "11:00   Dev Roy",
+          "Personal training"
+        ],
+        [
+          "18:00   Strength circuit",
+          "Studio A · 9 booked"
+        ]
+      ],
+      "image": 2
+    },
+    "navigation": {
+      "Today": "today",
+      "Train": "workout",
+      "Classes": "booking",
+      "Me": "progress"
+    },
+    "selected": "Today"
   },
   {
     "id": "builder",
@@ -2324,7 +3825,32 @@
     "related": [
       "library",
       "workout"
-    ]
+    ],
+    "companion": {
+      "title": "Sessions today",
+      "rows": [
+        [
+          "09:30   Riya Shah",
+          "Program review"
+        ],
+        [
+          "11:00   Dev Roy",
+          "Personal training"
+        ],
+        [
+          "18:00   Strength circuit",
+          "Studio A · 9 booked"
+        ]
+      ],
+      "image": 2
+    },
+    "navigation": {
+      "Today": "today",
+      "Train": "workout",
+      "Classes": "booking",
+      "Me": "progress"
+    },
+    "selected": "Train"
   },
   {
     "id": "assessment",
@@ -2362,7 +3888,32 @@
     "related": [
       "client",
       "builder"
-    ]
+    ],
+    "companion": {
+      "title": "Sessions today",
+      "rows": [
+        [
+          "09:30   Riya Shah",
+          "Program review"
+        ],
+        [
+          "11:00   Dev Roy",
+          "Personal training"
+        ],
+        [
+          "18:00   Strength circuit",
+          "Studio A · 9 booked"
+        ]
+      ],
+      "image": 2
+    },
+    "navigation": {
+      "Today": "today",
+      "Train": "workout",
+      "Classes": "booking",
+      "Me": "progress"
+    },
+    "selected": "Today"
   },
   {
     "id": "booking",
@@ -2400,7 +3951,32 @@
     "related": [
       "reserved",
       "waitlist"
-    ]
+    ],
+    "companion": {
+      "title": "Thursday classes",
+      "rows": [
+        [
+          "07:00   Strength circuit",
+          "Studio A · 8 of 12"
+        ],
+        [
+          "18:00   Strength circuit",
+          "Studio A · 9 of 12"
+        ],
+        [
+          "19:00   Mobility flow",
+          "Studio B · Full"
+        ]
+      ],
+      "image": 3
+    },
+    "navigation": {
+      "Today": "today",
+      "Train": "workout",
+      "Classes": "booking",
+      "Me": "progress"
+    },
+    "selected": "Classes"
   },
   {
     "id": "reserved",
@@ -2438,7 +4014,32 @@
     "related": [
       "waitlist",
       "classdesk"
-    ]
+    ],
+    "companion": {
+      "title": "Thursday classes",
+      "rows": [
+        [
+          "07:00   Strength circuit",
+          "Studio A · 8 of 12"
+        ],
+        [
+          "18:00   Strength circuit",
+          "Studio A · 9 of 12"
+        ],
+        [
+          "19:00   Mobility flow",
+          "Studio B · Full"
+        ]
+      ],
+      "image": 3
+    },
+    "navigation": {
+      "Today": "today",
+      "Train": "workout",
+      "Classes": "booking",
+      "Me": "progress"
+    },
+    "selected": "Classes"
   },
   {
     "id": "waitlist",
@@ -2471,7 +4072,32 @@
     "related": [
       "reserved",
       "booking"
-    ]
+    ],
+    "companion": {
+      "title": "Thursday classes",
+      "rows": [
+        [
+          "07:00   Strength circuit",
+          "Studio A · 8 of 12"
+        ],
+        [
+          "18:00   Strength circuit",
+          "Studio A · 9 of 12"
+        ],
+        [
+          "19:00   Mobility flow",
+          "Studio B · Full"
+        ]
+      ],
+      "image": 3
+    },
+    "navigation": {
+      "Today": "today",
+      "Train": "workout",
+      "Classes": "booking",
+      "Me": "progress"
+    },
+    "selected": "Classes"
   },
   {
     "id": "classdesk",
@@ -2509,7 +4135,32 @@
     "related": [
       "scan",
       "booking"
-    ]
+    ],
+    "companion": {
+      "title": "Thursday classes",
+      "rows": [
+        [
+          "07:00   Strength circuit",
+          "Studio A · 8 of 12"
+        ],
+        [
+          "18:00   Strength circuit",
+          "Studio A · 9 of 12"
+        ],
+        [
+          "19:00   Mobility flow",
+          "Studio B · Full"
+        ]
+      ],
+      "image": 3
+    },
+    "navigation": {
+      "Today": "today",
+      "Train": "workout",
+      "Classes": "booking",
+      "Me": "progress"
+    },
+    "selected": "Classes"
   },
   {
     "id": "ptbook",
@@ -2547,7 +4198,32 @@
     "related": [
       "coachhome",
       "ptcredit"
-    ]
+    ],
+    "companion": {
+      "title": "My appointments",
+      "rows": [
+        [
+          "Wednesday 09:30",
+          "Program review"
+        ],
+        [
+          "Thursday 11:30",
+          "Personal training"
+        ],
+        [
+          "Friday 07:00",
+          "Strength session"
+        ]
+      ],
+      "image": 2
+    },
+    "navigation": {
+      "Today": "today",
+      "Train": "workout",
+      "Classes": "booking",
+      "Me": "progress"
+    },
+    "selected": "Today"
   },
   {
     "id": "ptcredit",
@@ -2585,7 +4261,32 @@
     "related": [
       "ptbook",
       "client"
-    ]
+    ],
+    "companion": {
+      "title": "My appointments",
+      "rows": [
+        [
+          "Wednesday 09:30",
+          "Program review"
+        ],
+        [
+          "Thursday 11:30",
+          "Personal training"
+        ],
+        [
+          "Friday 07:00",
+          "Strength session"
+        ]
+      ],
+      "image": 2
+    },
+    "navigation": {
+      "Today": "today",
+      "Train": "workout",
+      "Classes": "booking",
+      "Me": "progress"
+    },
+    "selected": "Today"
   },
   {
     "id": "kiosk",
@@ -2613,7 +4314,32 @@
     "related": [
       "checked",
       "manual"
-    ]
+    ],
+    "companion": {
+      "title": "Branch operations",
+      "rows": [
+        [
+          "Main entrance",
+          "Staffed · 32 on floor"
+        ],
+        [
+          "Training floor",
+          "1 asset under maintenance"
+        ],
+        [
+          "Front desk",
+          "3 trial follow-ups today"
+        ]
+      ],
+      "image": 1
+    },
+    "navigation": {
+      "Overview": "overview",
+      "Members": "directory",
+      "Check-in": "scan",
+      "Payments": "ledger"
+    },
+    "selected": "Check-in"
   },
   {
     "id": "occupancy",
@@ -2646,7 +4372,32 @@
     "related": [
       "kiosk",
       "branch"
-    ]
+    ],
+    "companion": {
+      "title": "Branch operations",
+      "rows": [
+        [
+          "Main entrance",
+          "Staffed · 32 on floor"
+        ],
+        [
+          "Training floor",
+          "1 asset under maintenance"
+        ],
+        [
+          "Front desk",
+          "3 trial follow-ups today"
+        ]
+      ],
+      "image": 1
+    },
+    "navigation": {
+      "Overview": "overview",
+      "Members": "directory",
+      "Check-in": "scan",
+      "Payments": "ledger"
+    },
+    "selected": "Overview"
   },
   {
     "id": "freeze",
@@ -2684,7 +4435,32 @@
     "related": [
       "inactive",
       "profile"
-    ]
+    ],
+    "companion": {
+      "title": "Branch operations",
+      "rows": [
+        [
+          "Main entrance",
+          "Staffed · 32 on floor"
+        ],
+        [
+          "Training floor",
+          "1 asset under maintenance"
+        ],
+        [
+          "Front desk",
+          "3 trial follow-ups today"
+        ]
+      ],
+      "image": 1
+    },
+    "navigation": {
+      "Overview": "overview",
+      "Members": "directory",
+      "Check-in": "scan",
+      "Payments": "ledger"
+    },
+    "selected": "Overview"
   },
   {
     "id": "contract",
@@ -2717,7 +4493,32 @@
     "related": [
       "payment",
       "freeze"
-    ]
+    ],
+    "companion": {
+      "title": "Branch operations",
+      "rows": [
+        [
+          "Main entrance",
+          "Staffed · 32 on floor"
+        ],
+        [
+          "Training floor",
+          "1 asset under maintenance"
+        ],
+        [
+          "Front desk",
+          "3 trial follow-ups today"
+        ]
+      ],
+      "image": 1
+    },
+    "navigation": {
+      "Overview": "overview",
+      "Members": "directory",
+      "Check-in": "scan",
+      "Payments": "ledger"
+    },
+    "selected": "Overview"
   },
   {
     "id": "family",
@@ -2750,7 +4551,32 @@
     "related": [
       "memberpass",
       "ledger"
-    ]
+    ],
+    "companion": {
+      "title": "Branch operations",
+      "rows": [
+        [
+          "Main entrance",
+          "Staffed · 32 on floor"
+        ],
+        [
+          "Training floor",
+          "1 asset under maintenance"
+        ],
+        [
+          "Front desk",
+          "3 trial follow-ups today"
+        ]
+      ],
+      "image": 1
+    },
+    "navigation": {
+      "Overview": "overview",
+      "Members": "directory",
+      "Check-in": "scan",
+      "Payments": "ledger"
+    },
+    "selected": "Overview"
   },
   {
     "id": "waiver",
@@ -2788,7 +4614,32 @@
     "related": [
       "profile",
       "docs"
-    ]
+    ],
+    "companion": {
+      "title": "Branch operations",
+      "rows": [
+        [
+          "Main entrance",
+          "Staffed · 32 on floor"
+        ],
+        [
+          "Training floor",
+          "1 asset under maintenance"
+        ],
+        [
+          "Front desk",
+          "3 trial follow-ups today"
+        ]
+      ],
+      "image": 1
+    },
+    "navigation": {
+      "Today": "today",
+      "Train": "workout",
+      "Classes": "booking",
+      "Me": "progress"
+    },
+    "selected": "Today"
   },
   {
     "id": "docs",
@@ -2821,7 +4672,32 @@
     "related": [
       "waiver",
       "profile"
-    ]
+    ],
+    "companion": {
+      "title": "Branch operations",
+      "rows": [
+        [
+          "Main entrance",
+          "Staffed · 32 on floor"
+        ],
+        [
+          "Training floor",
+          "1 asset under maintenance"
+        ],
+        [
+          "Front desk",
+          "3 trial follow-ups today"
+        ]
+      ],
+      "image": 1
+    },
+    "navigation": {
+      "Overview": "overview",
+      "Members": "directory",
+      "Check-in": "scan",
+      "Payments": "ledger"
+    },
+    "selected": "Overview"
   },
   {
     "id": "branch",
@@ -2859,7 +4735,32 @@
     "related": [
       "occupancy",
       "permissions"
-    ]
+    ],
+    "companion": {
+      "title": "Branch operations",
+      "rows": [
+        [
+          "Main entrance",
+          "Staffed · 32 on floor"
+        ],
+        [
+          "Training floor",
+          "1 asset under maintenance"
+        ],
+        [
+          "Front desk",
+          "3 trial follow-ups today"
+        ]
+      ],
+      "image": 1
+    },
+    "navigation": {
+      "Overview": "overview",
+      "Members": "directory",
+      "Check-in": "scan",
+      "Payments": "ledger"
+    },
+    "selected": "Overview"
   },
   {
     "id": "permissions",
@@ -2892,7 +4793,32 @@
     "related": [
       "audit",
       "invite"
-    ]
+    ],
+    "companion": {
+      "title": "Branch operations",
+      "rows": [
+        [
+          "Main entrance",
+          "Staffed · 32 on floor"
+        ],
+        [
+          "Training floor",
+          "1 asset under maintenance"
+        ],
+        [
+          "Front desk",
+          "3 trial follow-ups today"
+        ]
+      ],
+      "image": 1
+    },
+    "navigation": {
+      "Overview": "overview",
+      "Members": "directory",
+      "Check-in": "scan",
+      "Payments": "ledger"
+    },
+    "selected": "Overview"
   },
   {
     "id": "audit",
@@ -2930,7 +4856,32 @@
     "related": [
       "permissions",
       "report"
-    ]
+    ],
+    "companion": {
+      "title": "Branch operations",
+      "rows": [
+        [
+          "Main entrance",
+          "Staffed · 32 on floor"
+        ],
+        [
+          "Training floor",
+          "1 asset under maintenance"
+        ],
+        [
+          "Front desk",
+          "3 trial follow-ups today"
+        ]
+      ],
+      "image": 1
+    },
+    "navigation": {
+      "Overview": "overview",
+      "Members": "directory",
+      "Check-in": "scan",
+      "Payments": "ledger"
+    },
+    "selected": "Overview"
   },
   {
     "id": "equipment",
@@ -2968,7 +4919,32 @@
     "related": [
       "workorder",
       "inventory"
-    ]
+    ],
+    "companion": {
+      "title": "Facility register",
+      "rows": [
+        [
+          "Equipment",
+          "Cable station 02 · Inspection due"
+        ],
+        [
+          "Inventory",
+          "Towels · Below minimum"
+        ],
+        [
+          "Lockers",
+          "L-018 · Available"
+        ]
+      ],
+      "image": 1
+    },
+    "navigation": {
+      "Overview": "overview",
+      "Members": "directory",
+      "Check-in": "scan",
+      "Payments": "ledger"
+    },
+    "selected": "Overview"
   },
   {
     "id": "workorder",
@@ -3006,7 +4982,32 @@
     "related": [
       "equipment",
       "inventory"
-    ]
+    ],
+    "companion": {
+      "title": "Facility register",
+      "rows": [
+        [
+          "Equipment",
+          "Cable station 02 · Inspection due"
+        ],
+        [
+          "Inventory",
+          "Towels · Below minimum"
+        ],
+        [
+          "Lockers",
+          "L-018 · Available"
+        ]
+      ],
+      "image": 1
+    },
+    "navigation": {
+      "Overview": "overview",
+      "Members": "directory",
+      "Check-in": "scan",
+      "Payments": "ledger"
+    },
+    "selected": "Overview"
   },
   {
     "id": "inventory",
@@ -3044,7 +5045,32 @@
     "related": [
       "shop",
       "equipment"
-    ]
+    ],
+    "companion": {
+      "title": "Facility register",
+      "rows": [
+        [
+          "Equipment",
+          "Cable station 02 · Inspection due"
+        ],
+        [
+          "Inventory",
+          "Towels · Below minimum"
+        ],
+        [
+          "Lockers",
+          "L-018 · Available"
+        ]
+      ],
+      "image": 1
+    },
+    "navigation": {
+      "Overview": "overview",
+      "Members": "directory",
+      "Check-in": "scan",
+      "Payments": "ledger"
+    },
+    "selected": "Overview"
   },
   {
     "id": "shop",
@@ -3082,7 +5108,32 @@
     "related": [
       "inventory",
       "ledger"
-    ]
+    ],
+    "companion": {
+      "title": "Facility register",
+      "rows": [
+        [
+          "Equipment",
+          "Cable station 02 · Inspection due"
+        ],
+        [
+          "Inventory",
+          "Towels · Below minimum"
+        ],
+        [
+          "Lockers",
+          "L-018 · Available"
+        ]
+      ],
+      "image": 1
+    },
+    "navigation": {
+      "Overview": "overview",
+      "Members": "directory",
+      "Check-in": "scan",
+      "Payments": "ledger"
+    },
+    "selected": "Overview"
   },
   {
     "id": "crm",
@@ -3120,7 +5171,32 @@
     "related": [
       "newmember",
       "referral"
-    ]
+    ],
+    "companion": {
+      "title": "Branch operations",
+      "rows": [
+        [
+          "Main entrance",
+          "Staffed · 32 on floor"
+        ],
+        [
+          "Training floor",
+          "1 asset under maintenance"
+        ],
+        [
+          "Front desk",
+          "3 trial follow-ups today"
+        ]
+      ],
+      "image": 1
+    },
+    "navigation": {
+      "Overview": "overview",
+      "Members": "directory",
+      "Check-in": "scan",
+      "Payments": "ledger"
+    },
+    "selected": "Overview"
   },
   {
     "id": "referral",
@@ -3153,7 +5229,32 @@
     "related": [
       "crm",
       "kiosk"
-    ]
+    ],
+    "companion": {
+      "title": "Branch operations",
+      "rows": [
+        [
+          "Main entrance",
+          "Staffed · 32 on floor"
+        ],
+        [
+          "Training floor",
+          "1 asset under maintenance"
+        ],
+        [
+          "Front desk",
+          "3 trial follow-ups today"
+        ]
+      ],
+      "image": 1
+    },
+    "navigation": {
+      "Today": "today",
+      "Train": "workout",
+      "Classes": "booking",
+      "Me": "progress"
+    },
+    "selected": "Today"
   },
   {
     "id": "messages",
@@ -3186,7 +5287,32 @@
     "related": [
       "client",
       "preferences"
-    ]
+    ],
+    "companion": {
+      "title": "My appointments",
+      "rows": [
+        [
+          "Wednesday 09:30",
+          "Program review"
+        ],
+        [
+          "Thursday 11:30",
+          "Personal training"
+        ],
+        [
+          "Friday 07:00",
+          "Strength session"
+        ]
+      ],
+      "image": 2
+    },
+    "navigation": {
+      "Today": "today",
+      "Train": "workout",
+      "Classes": "booking",
+      "Me": "progress"
+    },
+    "selected": "Today"
   },
   {
     "id": "preferences",
@@ -3224,7 +5350,32 @@
     "related": [
       "messages",
       "consent"
-    ]
+    ],
+    "companion": {
+      "title": "My membership",
+      "rows": [
+        [
+          "My gym",
+          "Forte Athletics"
+        ],
+        [
+          "My plan",
+          "Monthly Standard"
+        ],
+        [
+          "My account",
+          "Preferences and privacy"
+        ]
+      ],
+      "image": 0
+    },
+    "navigation": {
+      "Today": "today",
+      "Train": "workout",
+      "Classes": "booking",
+      "Me": "progress"
+    },
+    "selected": "Today"
   },
   {
     "id": "report",
@@ -3262,7 +5413,32 @@
     "related": [
       "analytics",
       "branch"
-    ]
+    ],
+    "companion": {
+      "title": "Branch operations",
+      "rows": [
+        [
+          "Main entrance",
+          "Staffed · 32 on floor"
+        ],
+        [
+          "Training floor",
+          "1 asset under maintenance"
+        ],
+        [
+          "Front desk",
+          "3 trial follow-ups today"
+        ]
+      ],
+      "image": 1
+    },
+    "navigation": {
+      "Overview": "overview",
+      "Members": "directory",
+      "Check-in": "scan",
+      "Payments": "ledger"
+    },
+    "selected": "Overview"
   },
   {
     "id": "locker",
@@ -3300,7 +5476,32 @@
     "related": [
       "profile",
       "equipment"
-    ]
+    ],
+    "companion": {
+      "title": "Facility register",
+      "rows": [
+        [
+          "Equipment",
+          "Cable station 02 · Inspection due"
+        ],
+        [
+          "Inventory",
+          "Towels · Below minimum"
+        ],
+        [
+          "Lockers",
+          "L-018 · Available"
+        ]
+      ],
+      "image": 1
+    },
+    "navigation": {
+      "Overview": "overview",
+      "Members": "directory",
+      "Check-in": "scan",
+      "Payments": "ledger"
+    },
+    "selected": "Overview"
   },
   {
     "id": "challenge",
@@ -3333,6 +5534,31 @@
     "related": [
       "goals",
       "history"
-    ]
+    ],
+    "companion": {
+      "title": "My membership",
+      "rows": [
+        [
+          "My gym",
+          "Forte Athletics"
+        ],
+        [
+          "My plan",
+          "Monthly Standard"
+        ],
+        [
+          "My account",
+          "Preferences and privacy"
+        ]
+      ],
+      "image": 0
+    },
+    "navigation": {
+      "Today": "today",
+      "Train": "workout",
+      "Classes": "booking",
+      "Me": "progress"
+    },
+    "selected": "Today"
   }
 ]

@@ -14,7 +14,7 @@ class MemberProfileScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final members = ref.watch(membersListProvider);
+    final members = ref.watch(gymMembersProvider);
     final member = members.where((m) => m.id == memberId).firstOrNull;
     if (member == null) {
       return Scaffold(
@@ -56,6 +56,13 @@ class MemberProfileScreen extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 14),
+          if (['owner', 'staff']
+              .contains(ref.watch(workspaceSessionProvider).role))
+            OutlinedButton(
+                onPressed: () => context.push(Uri(
+                    path: '/agreements',
+                    queryParameters: {'member': member.id}).toString()),
+                child: const Text('Member documents')),
           if (ref.watch(workspaceSessionProvider).role != 'trainer')
             FilledButton(
                 onPressed: () => context.push(Uri(

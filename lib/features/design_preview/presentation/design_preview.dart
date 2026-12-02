@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import '../../../core/widgets/fitness_layout.dart';
 import '../data/asset_design_catalogue.dart';
+import 'design_navigation.dart';
 import '../domain/design_screen.dart';
 
 class DesignPreview extends ConsumerWidget {
@@ -51,34 +52,49 @@ class DesignPreview extends ConsumerWidget {
                         onPressed: () => context.go('/account'),
                         child: const Text('Exit'))
                   ]),
+              bottomNavigationBar: current != null && width < compactWidth
+                  ? DesignNavigation(current, vertical: false)
+                  : null,
               body: current == null
                   ? index
-                  : FitnessPanes(
-                      availableWidth: width,
-                      contextPane: index,
-                      detail: ListView(
-                          key: ValueKey(current.id),
-                          padding: const EdgeInsets.all(18),
-                          children: [
-                            Text('${current.status} · Sample data',
-                                style: Theme.of(context).textTheme.labelMedium),
-                            Text(current.title,
-                                style:
-                                    Theme.of(context).textTheme.headlineMedium),
-                            const SizedBox(height: 16),
-                            for (final block in current.blocks)
-                              Padding(
-                                  padding: const EdgeInsets.only(bottom: 8),
-                                  child: DesignBlockView(block)),
-                            const Divider(),
-                            for (final next in current.related)
-                              ListTile(
-                                  trailing: const Icon(Icons.chevron_right),
-                                  title: Text(screens
-                                      .firstWhere((s) => s.id == next)
-                                      .title),
-                                  onTap: () => context.go('/designs/$next')),
-                          ])));
+                  : Row(children: [
+                      if (width >= compactWidth)
+                        DesignNavigation(current, vertical: true),
+                      Expanded(
+                          child: FitnessPanes(
+                              availableWidth: width,
+                              contextPane:
+                                  DesignCompanionPane(current.companion),
+                              detail: ListView(
+                                  key: ValueKey(current.id),
+                                  padding: const EdgeInsets.all(18),
+                                  children: [
+                                    Text('${current.status} · Sample data',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .labelMedium),
+                                    Text(current.title,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .headlineMedium),
+                                    const SizedBox(height: 16),
+                                    for (final block in current.blocks)
+                                      Padding(
+                                          padding:
+                                              const EdgeInsets.only(bottom: 8),
+                                          child: DesignBlockView(block)),
+                                    const Divider(),
+                                    for (final next in current.related)
+                                      ListTile(
+                                          trailing:
+                                              const Icon(Icons.chevron_right),
+                                          title: Text(screens
+                                              .firstWhere((s) => s.id == next)
+                                              .title),
+                                          onTap: () =>
+                                              context.go('/designs/$next')),
+                                  ])))
+                    ]));
         });
   }
 }

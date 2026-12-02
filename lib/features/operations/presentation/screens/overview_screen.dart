@@ -22,6 +22,10 @@ class OverviewScreen extends ConsumerWidget {
               icon: const Icon(Icons.account_circle_outlined))),
       const SizedBox(height: 16),
       const FitnessPhoto(1, 'Training floor'),
+      ListTile(
+          title: const Text('Live occupancy'),
+          leading: const Icon(Icons.meeting_room_outlined),
+          onTap: () => context.push('/occupancy')),
       if (ref.watch(workspaceSessionProvider).role == 'owner')
         ListTile(
             title: const Text('Gym performance'),

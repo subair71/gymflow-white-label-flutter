@@ -1,3 +1,6 @@
+import '../../features/member_services/presentation/member_services_screen.dart';
+import '../../features/training/presentation/workout_screen.dart';
+import '../../features/operations/presentation/screens/occupancy_screen.dart';
 import '../../features/memberships/presentation/manage_plans.dart';
 import '../../features/insights/presentation/gym_report_screen.dart';
 import '../../features/coaching/presentation/coaching_screen.dart';
@@ -80,9 +83,16 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           child: child,
         ),
         routes: [
+          GoRoute(path: '/workout', builder: (_, __) => const WorkoutScreen()),
+          GoRoute(
+              path: '/occupancy', builder: (_, __) => const OccupancyScreen()),
           GoRoute(
               path: '/membership-plans',
               builder: (_, __) => const ManagePlans()),
+          GoRoute(
+              path: '/agreements',
+              builder: (_, s) => MemberServicesScreen(
+                  member: s.uri.queryParameters['member'])),
           GoRoute(
             path: '/member-portal',
             builder: (_, __) => const MemberDigitalPassScreen(),

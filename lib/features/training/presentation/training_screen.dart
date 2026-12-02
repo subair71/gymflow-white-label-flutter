@@ -1,3 +1,4 @@
+import 'widgets/progress_panel.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -54,6 +55,9 @@ class TrainingScreen extends ConsumerWidget {
         ]),
         body: ListView(padding: const EdgeInsets.all(16), children: [
           const FitnessPhoto(0, 'Today on the training floor'),
+          FilledButton(
+              onPressed: () => context.push('/workout'),
+              child: const Text('Open my workout')),
           ListTile(
               title: const Text('My coaching program'),
               onTap: () => context.push('/coaching')),
@@ -73,6 +77,7 @@ class TrainingScreen extends ConsumerWidget {
               title: const Text('Rest timer'),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => context.push('/rest')),
+          if (entries.hasValue) ProgressPanel(entries.requireValue),
           Text('My history', style: Theme.of(context).textTheme.titleLarge),
           journal
         ]));
@@ -81,7 +86,9 @@ class TrainingScreen extends ConsumerWidget {
 
 class TrainingEntrySheet extends ConsumerStatefulWidget {
   final JournalKind kind;
-  const TrainingEntrySheet(this.kind, {super.key});
+  final String? exercise, workoutId;
+  const TrainingEntrySheet(this.kind,
+      {this.exercise, this.workoutId, super.key});
   @override
   ConsumerState<TrainingEntrySheet> createState() => _EntryState();
 }
@@ -97,6 +104,7 @@ class _EntryState extends ConsumerState<TrainingEntrySheet> {
   @override
   void initState() {
     super.initState();
+    name.text = widget.exercise ?? '';
     id = ref.read(trainingJournalProvider).nextId();
   }
 
@@ -126,6 +134,7 @@ class _EntryState extends ConsumerState<TrainingEntrySheet> {
           session.memberId!,
           TrainingEntry(
               id: id,
+              workoutId: widget.workoutId,
               type: widget.kind.name,
               name: name.text.trim(),
               amount: double.parse(amount.text),
