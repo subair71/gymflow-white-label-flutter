@@ -1,0 +1,19 @@
+// Hosted runners can share rate-limited Maven Central egress. Resolve Central
+// artifacts from Google's public mirror before falling back to plugin repositories.
+def centralMirror = 'https://maven-central.storage-download.googleapis.com/maven2/'
+beforeSettings { settings ->
+    settings.pluginManagement.repositories.maven { url = uri(centralMirror) }
+    settings.pluginManagement.repositories.google()
+    settings.pluginManagement.repositories.gradlePluginPortal()
+    settings.dependencyResolutionManagement.repositories.maven { url = uri(centralMirror) }
+}
+settingsEvaluated { settings ->
+    gradle.ext.useProjectCentral = settings.dependencyResolutionManagement.repositoriesMode.get() ==
+        org.gradle.api.initialization.resolve.RepositoriesMode.PREFER_PROJECT
+}
+beforeProject { project ->
+    project.buildscript.repositories.maven { url = uri(centralMirror) }
+    if (gradle.ext.useProjectCentral) {
+        project.repositories.maven { url = uri(centralMirror) }
+    }
+}
