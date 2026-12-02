@@ -44,6 +44,11 @@ class OverviewScreen extends ConsumerWidget {
           leading: const Icon(Icons.confirmation_number_outlined),
           title: const Text('Redeem a guest pass'),
           onTap: () => context.push('/guests')),
+      if (ref.watch(workspaceSessionProvider).role == 'owner')
+        ListTile(
+            title: const Text('Team permissions'),
+            leading: const Icon(Icons.manage_accounts),
+            onTap: () => context.push('/team-access')),
       const SizedBox(height: 20),
       members.when(
           loading: () => const LinearProgressIndicator(),

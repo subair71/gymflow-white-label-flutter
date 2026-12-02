@@ -26,6 +26,7 @@ class ActivityScreen extends ConsumerWidget {
           Wrap(spacing: 8, children: [
             for (final v in [
               'All',
+              'Team access',
               'Membership payment',
               'Retail sale',
               'Membership pause',

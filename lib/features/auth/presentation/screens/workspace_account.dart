@@ -19,9 +19,11 @@ class WorkspaceAccount extends ConsumerWidget {
               ? 'Unable to load your gym. Check your connection and sign in again.'
               : session.tenantId == null
                   ? 'Create a gym or accept an invitation from your gym owner.'
-                  : session.active
-                      ? 'Your gym account'
-                      : 'Gym access is paused. Contact the gym owner.'),
+                  : session.role == 'suspended'
+                      ? 'Your branch access is suspended. Contact your gym owner.'
+                      : session.active
+                          ? 'Your gym account'
+                          : 'Gym access is paused. Contact the gym owner.'),
           if (session.role == 'owner')
             ListTile(
                 title: const Text('My branches'),
@@ -36,7 +38,9 @@ class WorkspaceAccount extends ConsumerWidget {
                 onPressed: () => context.go('/join'),
                 child: const Text('Accept invitation')),
           ],
-          if (session.tenantId != null && session.active)
+          if (session.tenantId != null &&
+              session.active &&
+              session.role != 'suspended')
             TextButton(
                 onPressed: () => context.go('/overview'),
                 child: const Text('Open gym')),

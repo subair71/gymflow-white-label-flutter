@@ -61,6 +61,7 @@ main()
   .then(() => require("./retail.cjs")())
   .then(() => require("./pause.cjs")())
   .then(() => require("./branches.cjs")())
+  .then(() => require("./family-challenge.cjs")())
   .catch((e) => {
     console.error(e);
     process.exitCode = 1;

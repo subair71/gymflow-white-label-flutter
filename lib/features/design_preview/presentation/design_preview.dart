@@ -82,7 +82,15 @@ class DesignPreview extends ConsumerWidget {
                                       Padding(
                                           padding:
                                               const EdgeInsets.only(bottom: 8),
-                                          child: DesignBlockView(block)),
+                                          child: block.target == null
+                                              ? DesignBlockView(block)
+                                              : Semantics(
+                                                  button: true,
+                                                  child: InkWell(
+                                                      onTap: () => context.go(
+                                                          '/designs/${block.target}'),
+                                                      child: DesignBlockView(
+                                                          block)))),
                                     const Divider(),
                                     for (final next in current.related)
                                       ListTile(

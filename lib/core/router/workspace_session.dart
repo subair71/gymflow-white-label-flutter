@@ -117,6 +117,7 @@ class WorkspaceSession extends ChangeNotifier {
           : '/account';
     }
     if (path == '/account') return null;
+    if (role == 'suspended') return '/account';
     if (!active) {
       final dest = role == 'owner' ? '/subscribe' : '/account';
       return path == dest ? null : dest;
@@ -138,6 +139,10 @@ class WorkspaceSession extends ChangeNotifier {
             (role == 'member' && path == '/membership-pause/$memberId'))) {
       return null;
     }
+    if (path.startsWith('/families/') && ['owner', 'staff'].contains(role)) {
+      return null;
+    }
+    if (path == '/team-access' && role == 'owner') return null;
     if (path == '/performance' && role == 'owner') return null;
     if (path == '/coaching' && ['trainer', 'member'].contains(role)) {
       return null;
@@ -146,7 +151,7 @@ class WorkspaceSession extends ChangeNotifier {
       return null;
     }
     if (role == 'member') {
-      if (path == '/workout') return null;
+      if (path == '/workout' || path == '/challenge') return null;
       return ['/member-portal', '/classes', '/training', '/rest'].contains(path)
           ? null
           : '/member-portal';
@@ -166,9 +171,11 @@ class WorkspaceSession extends ChangeNotifier {
     }
     const deskRoutes = [
       '/retail',
+      '/entry-kiosk',
       '/occupancy',
       '/membership-plans',
       '/facilities',
+      '/maintenance',
       '/classes',
       '/overview',
       '/members',

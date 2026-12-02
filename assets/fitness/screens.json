@@ -24,22 +24,26 @@
       {
         "kind": "b",
         "label": "Sign in",
-        "value": ""
+        "value": "",
+        "target": "loading"
       },
       {
         "kind": "s",
         "label": "Join with an invitation",
-        "value": ""
+        "value": "",
+        "target": "join"
       },
       {
         "kind": "s",
         "label": "Register a new gym",
-        "value": ""
+        "value": "",
+        "target": "setup"
       },
       {
         "kind": "t",
         "label": "Privacy policy",
-        "value": ""
+        "value": "",
+        "target": "policy"
       }
     ],
     "related": [
@@ -136,27 +140,32 @@
       {
         "kind": "b",
         "label": "Create gym",
-        "value": ""
+        "value": "",
+        "target": "setup"
       },
       {
         "kind": "s",
         "label": "Accept invitation",
-        "value": ""
+        "value": "",
+        "target": "join"
       },
       {
         "kind": "t",
         "label": "Privacy policy",
-        "value": ""
+        "value": "",
+        "target": "policy"
       },
       {
         "kind": "t",
         "label": "Sign out",
-        "value": ""
+        "value": "",
+        "target": "login"
       },
       {
         "kind": "t",
         "label": "Request account deletion",
-        "value": ""
+        "value": "",
+        "target": "deletion"
       }
     ],
     "related": [
@@ -282,7 +291,8 @@
       {
         "kind": "b",
         "label": "Start 14-day free trial",
-        "value": ""
+        "value": "",
+        "target": "overview"
       }
     ],
     "related": [
@@ -337,7 +347,8 @@
       {
         "kind": "b",
         "label": "Create single-use invitation",
-        "value": ""
+        "value": "",
+        "target": "issued"
       }
     ],
     "related": [
@@ -448,7 +459,8 @@
       {
         "kind": "b",
         "label": "Accept invitation",
-        "value": ""
+        "value": "",
+        "target": "overview"
       }
     ],
     "related": [
@@ -519,7 +531,8 @@
       {
         "kind": "b",
         "label": "Add member",
-        "value": ""
+        "value": "",
+        "target": "newmember"
       }
     ],
     "related": [
@@ -705,7 +718,8 @@
       {
         "kind": "b",
         "label": "Create member",
-        "value": ""
+        "value": "",
+        "target": "profile"
       }
     ],
     "related": [
@@ -768,7 +782,8 @@
       {
         "kind": "b",
         "label": "Create member",
-        "value": ""
+        "value": "",
+        "target": "profile"
       }
     ],
     "related": [
@@ -837,12 +852,14 @@
       {
         "kind": "b",
         "label": "Record membership payment",
-        "value": ""
+        "value": "",
+        "target": "payment"
       },
       {
         "kind": "s",
         "label": "Digital pass",
-        "value": ""
+        "value": "",
+        "target": "deskpass"
       }
     ],
     "related": [
@@ -901,7 +918,8 @@
       {
         "kind": "b",
         "label": "Create single-use invitation",
-        "value": ""
+        "value": "",
+        "target": "issued"
       },
       {
         "kind": "s",
@@ -1025,7 +1043,8 @@
       {
         "kind": "b",
         "label": "Digital pass",
-        "value": ""
+        "value": "",
+        "target": "deskpass"
       }
     ],
     "related": [
@@ -1250,7 +1269,8 @@
       {
         "kind": "b",
         "label": "Check in manually",
-        "value": ""
+        "value": "",
+        "target": "manual"
       }
     ],
     "related": [
@@ -1299,7 +1319,8 @@
       {
         "kind": "b",
         "label": "Check in manually",
-        "value": ""
+        "value": "",
+        "target": "checked"
       },
       {
         "kind": "m",
@@ -1362,7 +1383,8 @@
       {
         "kind": "b",
         "label": "Next member",
-        "value": ""
+        "value": "",
+        "target": "scan"
       }
     ],
     "related": [
@@ -1415,7 +1437,8 @@
       {
         "kind": "b",
         "label": "Next member",
-        "value": ""
+        "value": "",
+        "target": "scan"
       }
     ],
     "related": [
@@ -1459,7 +1482,8 @@
       {
         "kind": "s",
         "label": "Record a payment",
-        "value": ""
+        "value": "",
+        "target": "payment"
       },
       {
         "kind": "r",
@@ -1542,7 +1566,8 @@
       {
         "kind": "b",
         "label": "Confirm & extend (+30d)",
-        "value": ""
+        "value": "",
+        "target": "invoice"
       }
     ],
     "related": [
@@ -1708,17 +1733,20 @@
       {
         "kind": "offer",
         "label": "Monthly",
-        "value": "Google Play price"
+        "value": "Google Play price",
+        "target": "active"
       },
       {
         "kind": "offer",
         "label": "Annual",
-        "value": "Google Play price"
+        "value": "Google Play price",
+        "target": "active"
       },
       {
         "kind": "s",
         "label": "Restore Google Play purchase",
-        "value": ""
+        "value": "",
+        "target": "restore"
       },
       {
         "kind": "t",
@@ -1787,7 +1815,8 @@
       {
         "kind": "b",
         "label": "Open gym",
-        "value": ""
+        "value": "",
+        "target": "overview"
       }
     ],
     "related": [
@@ -1835,7 +1864,8 @@
       {
         "kind": "s",
         "label": "Restore Google Play purchase",
-        "value": ""
+        "value": "",
+        "target": "active"
       },
       {
         "kind": "m",
@@ -1893,7 +1923,8 @@
       {
         "kind": "s",
         "label": "Retry loading plans",
-        "value": ""
+        "value": "",
+        "target": "plans"
       },
       {
         "kind": "t",
@@ -1951,17 +1982,20 @@
       {
         "kind": "t",
         "label": "Privacy policy",
-        "value": ""
+        "value": "",
+        "target": "policy"
       },
       {
         "kind": "s",
         "label": "Sign out",
-        "value": ""
+        "value": "",
+        "target": "login"
       },
       {
         "kind": "s",
         "label": "Request account deletion",
-        "value": ""
+        "value": "",
+        "target": "deletion"
       }
     ],
     "related": [
@@ -2031,7 +2065,8 @@
       {
         "kind": "b",
         "label": "Save",
-        "value": ""
+        "value": "",
+        "target": "overview"
       }
     ],
     "related": [
@@ -2080,22 +2115,26 @@
       {
         "kind": "s",
         "label": "Open gym",
-        "value": ""
+        "value": "",
+        "target": "overview"
       },
       {
         "kind": "t",
         "label": "Privacy policy",
-        "value": ""
+        "value": "",
+        "target": "policy"
       },
       {
         "kind": "s",
         "label": "Sign out",
-        "value": ""
+        "value": "",
+        "target": "login"
       },
       {
         "kind": "s",
         "label": "Request account deletion",
-        "value": ""
+        "value": "",
+        "target": "deletion"
       }
     ],
     "related": [
@@ -2151,12 +2190,14 @@
       {
         "kind": "s",
         "label": "Cancel",
-        "value": ""
+        "value": "",
+        "target": "privacy"
       },
       {
         "kind": "b",
         "label": "Submit request",
-        "value": ""
+        "value": "",
+        "target": "publicdelete"
       }
     ],
     "related": [
@@ -2221,7 +2262,8 @@
       {
         "kind": "s",
         "label": "Deletion request form",
-        "value": ""
+        "value": "",
+        "target": "publicdelete"
       }
     ],
     "related": [
@@ -2269,7 +2311,8 @@
       {
         "kind": "b",
         "label": "Submit deletion request",
-        "value": ""
+        "value": "",
+        "target": "deletion"
       },
       {
         "kind": "h",
@@ -2337,12 +2380,14 @@
       {
         "kind": "b",
         "label": "Book class",
-        "value": ""
+        "value": "",
+        "target": "reserved"
       },
       {
         "kind": "s",
         "label": "Cancel booking",
-        "value": ""
+        "value": "",
+        "target": "booking"
       }
     ],
     "related": [
@@ -2458,7 +2503,8 @@
       {
         "kind": "b",
         "label": "Convert",
-        "value": ""
+        "value": "",
+        "target": "newmember"
       }
     ],
     "related": [
@@ -2516,7 +2562,8 @@
       {
         "kind": "b",
         "label": "Assign PT client",
-        "value": ""
+        "value": "",
+        "target": "client"
       }
     ],
     "related": [
@@ -2884,7 +2931,8 @@
       {
         "kind": "btn",
         "label": "Start today’s session",
-        "value": ""
+        "value": "",
+        "target": "workout"
       }
     ],
     "related": [
@@ -2947,7 +2995,8 @@
       {
         "kind": "btn",
         "label": "Start first exercise",
-        "value": ""
+        "value": "",
+        "target": "exercise"
       }
     ],
     "related": [
@@ -3073,7 +3122,8 @@
       {
         "kind": "btn",
         "label": "Log working set",
-        "value": ""
+        "value": "",
+        "target": "setlog"
       }
     ],
     "related": [
@@ -3136,7 +3186,8 @@
       {
         "kind": "btn",
         "label": "Save set",
-        "value": ""
+        "value": "",
+        "target": "rest"
       }
     ],
     "related": [
@@ -3194,7 +3245,8 @@
       {
         "kind": "btn",
         "label": "Resume lifting",
-        "value": ""
+        "value": "",
+        "target": "setlog"
       }
     ],
     "related": [
@@ -3257,7 +3309,8 @@
       {
         "kind": "btn",
         "label": "Use this movement",
-        "value": ""
+        "value": "",
+        "target": "workout"
       }
     ],
     "related": [
@@ -3320,7 +3373,8 @@
       {
         "kind": "btn",
         "label": "View training history",
-        "value": ""
+        "value": "",
+        "target": "history"
       }
     ],
     "related": [
@@ -3383,7 +3437,8 @@
       {
         "kind": "btn",
         "label": "Open session summary",
-        "value": ""
+        "value": "",
+        "target": "summary"
       }
     ],
     "related": [
@@ -3446,7 +3501,8 @@
       {
         "kind": "btn",
         "label": "Add measurement",
-        "value": ""
+        "value": "",
+        "target": "measure"
       }
     ],
     "related": [
@@ -3509,7 +3565,8 @@
       {
         "kind": "btn",
         "label": "Save measurement",
-        "value": ""
+        "value": "",
+        "target": "progress"
       }
     ],
     "related": [
@@ -3567,7 +3624,8 @@
       {
         "kind": "btn",
         "label": "Edit weekly target",
-        "value": ""
+        "value": "",
+        "target": "today"
       }
     ],
     "related": [
@@ -3630,7 +3688,8 @@
       {
         "kind": "btn",
         "label": "Save today’s check-in",
-        "value": ""
+        "value": "",
+        "target": "today"
       }
     ],
     "related": [
@@ -3693,7 +3752,8 @@
       {
         "kind": "btn",
         "label": "Open coaching roster",
-        "value": ""
+        "value": "",
+        "target": "client"
       }
     ],
     "related": [
@@ -3756,7 +3816,8 @@
       {
         "kind": "btn",
         "label": "Update program",
-        "value": ""
+        "value": "",
+        "target": "builder"
       }
     ],
     "related": [
@@ -3819,7 +3880,8 @@
       {
         "kind": "btn",
         "label": "Publish to Riya",
-        "value": ""
+        "value": "",
+        "target": "workout"
       }
     ],
     "related": [
@@ -3882,7 +3944,8 @@
       {
         "kind": "btn",
         "label": "Save coaching notes",
-        "value": ""
+        "value": "",
+        "target": "client"
       }
     ],
     "related": [
@@ -3945,7 +4008,8 @@
       {
         "kind": "btn",
         "label": "View strength circuit",
-        "value": ""
+        "value": "",
+        "target": "reserved"
       }
     ],
     "related": [
@@ -4008,7 +4072,8 @@
       {
         "kind": "btn",
         "label": "Manage reservation",
-        "value": ""
+        "value": "",
+        "target": "booking"
       }
     ],
     "related": [
@@ -4066,7 +4131,8 @@
       {
         "kind": "btn",
         "label": "Leave waitlist",
-        "value": ""
+        "value": "",
+        "target": "booking"
       }
     ],
     "related": [
@@ -4129,7 +4195,8 @@
       {
         "kind": "btn",
         "label": "Check in participant",
-        "value": ""
+        "value": "",
+        "target": "checked"
       }
     ],
     "related": [
@@ -4192,7 +4259,8 @@
       {
         "kind": "btn",
         "label": "Reserve 11:30",
-        "value": ""
+        "value": "",
+        "target": "ptcredit"
       }
     ],
     "related": [
@@ -4255,7 +4323,8 @@
       {
         "kind": "btn",
         "label": "View appointment",
-        "value": ""
+        "value": "",
+        "target": "ptbook"
       }
     ],
     "related": [
@@ -4308,7 +4377,8 @@
       {
         "kind": "btn",
         "label": "Use manual check-in",
-        "value": ""
+        "value": "",
+        "target": "manual"
       }
     ],
     "related": [
@@ -4366,7 +4436,8 @@
       {
         "kind": "btn",
         "label": "Record exit",
-        "value": ""
+        "value": "",
+        "target": "kiosk"
       }
     ],
     "related": [
@@ -4429,7 +4500,8 @@
       {
         "kind": "btn",
         "label": "Confirm freeze",
-        "value": ""
+        "value": "",
+        "target": "inactive"
       }
     ],
     "related": [
@@ -4487,7 +4559,8 @@
       {
         "kind": "btn",
         "label": "Create membership plan",
-        "value": ""
+        "value": "",
+        "target": "payment"
       }
     ],
     "related": [
@@ -4545,7 +4618,8 @@
       {
         "kind": "btn",
         "label": "Review linked members",
-        "value": ""
+        "value": "",
+        "target": "profile"
       }
     ],
     "related": [
@@ -4608,7 +4682,8 @@
       {
         "kind": "btn",
         "label": "Continue to signature",
-        "value": ""
+        "value": "",
+        "target": "docs"
       }
     ],
     "related": [
@@ -4666,7 +4741,8 @@
       {
         "kind": "btn",
         "label": "Request document",
-        "value": ""
+        "value": "",
+        "target": "waiver"
       }
     ],
     "related": [
@@ -4729,7 +4805,8 @@
       {
         "kind": "btn",
         "label": "Open Thrissur Main",
-        "value": ""
+        "value": "",
+        "target": "occupancy"
       }
     ],
     "related": [
@@ -4787,7 +4864,8 @@
       {
         "kind": "btn",
         "label": "Review access changes",
-        "value": ""
+        "value": "",
+        "target": "audit"
       }
     ],
     "related": [
@@ -4850,7 +4928,8 @@
       {
         "kind": "btn",
         "label": "View change details",
-        "value": ""
+        "value": "",
+        "target": "permissions"
       }
     ],
     "related": [
@@ -4913,7 +4992,8 @@
       {
         "kind": "btn",
         "label": "Create work order",
-        "value": ""
+        "value": "",
+        "target": "workorder"
       }
     ],
     "related": [
@@ -4976,7 +5056,8 @@
       {
         "kind": "btn",
         "label": "Save ticket",
-        "value": ""
+        "value": "",
+        "target": "equipment"
       }
     ],
     "related": [
@@ -5039,7 +5120,8 @@
       {
         "kind": "btn",
         "label": "Receive stock",
-        "value": ""
+        "value": "",
+        "target": "shop"
       }
     ],
     "related": [
@@ -5102,7 +5184,8 @@
       {
         "kind": "btn",
         "label": "Record sale",
-        "value": ""
+        "value": "",
+        "target": "inventory"
       }
     ],
     "related": [
@@ -5165,7 +5248,8 @@
       {
         "kind": "btn",
         "label": "Schedule follow-up",
-        "value": ""
+        "value": "",
+        "target": "leads"
       }
     ],
     "related": [
@@ -5223,7 +5307,8 @@
       {
         "kind": "btn",
         "label": "Create guest pass",
-        "value": ""
+        "value": "",
+        "target": "kiosk"
       }
     ],
     "related": [
@@ -5281,7 +5366,8 @@
       {
         "kind": "btn",
         "label": "Send reply",
-        "value": ""
+        "value": "",
+        "target": "client"
       }
     ],
     "related": [
@@ -5344,7 +5430,8 @@
       {
         "kind": "btn",
         "label": "Save preferences",
-        "value": ""
+        "value": "",
+        "target": "privacy"
       }
     ],
     "related": [
@@ -5407,7 +5494,8 @@
       {
         "kind": "btn",
         "label": "Export selected period",
-        "value": ""
+        "value": "",
+        "target": "analytics"
       }
     ],
     "related": [
@@ -5470,7 +5558,8 @@
       {
         "kind": "btn",
         "label": "Assign available locker",
-        "value": ""
+        "value": "",
+        "target": "equipment"
       }
     ],
     "related": [
@@ -5528,7 +5617,8 @@
       {
         "kind": "btn",
         "label": "Join challenge",
-        "value": ""
+        "value": "",
+        "target": "goals"
       }
     ],
     "related": [

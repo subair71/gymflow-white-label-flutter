@@ -1,3 +1,5 @@
+import '../../training/presentation/training_providers.dart';
+import '../../training/domain/training_journal.dart';
 import '../data/firestore_assessment_repository.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -26,3 +28,7 @@ final assessmentRepositoryProvider = Provider<AssessmentRepository>(
 final clientAssessments = StreamProvider.autoDispose
     .family<List<CoachAssessment>, ClientRef>((ref, k) =>
         ref.watch(assessmentRepositoryProvider).watch(k.gym, k.member));
+
+final sharedClientJournal = StreamProvider.autoDispose
+    .family<List<TrainingEntry>, ClientRef>((ref, k) =>
+        ref.watch(trainingJournalProvider).sharedWithCoach(k.gym, k.member));

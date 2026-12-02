@@ -143,6 +143,25 @@ class _ClientProgramState extends ConsumerState<_ClientProgram> {
                     ListTile(
                         leading: const Icon(Icons.fitness_center),
                         title: Text(e)),
+                if (widget.role == 'trainer' && p != null)
+                  ExpansionTile(
+                      title: const Text('Shared training journal'),
+                      children: [
+                        ref.watch(sharedClientJournal(widget.client)).when(
+                            loading: () => const LinearProgressIndicator(),
+                            error: (_, __) =>
+                                const Text('Journal unavailable.'),
+                            data: (rows) => Column(children: [
+                                  if (rows.isEmpty)
+                                    const ListTile(
+                                        title: Text('No entries shared.')),
+                                  for (final e in rows)
+                                    ListTile(
+                                        title: Text(e.name),
+                                        subtitle: Text(
+                                            '${e.amount} ${e.unit} · ${MaterialLocalizations.of(context).formatMediumDate(e.recordedAt)}'))
+                                ]))
+                      ]),
                 if (widget.role == 'owner')
                   OutlinedButton(
                       onPressed: () => compose(p, true),

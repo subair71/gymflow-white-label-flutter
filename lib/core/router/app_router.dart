@@ -1,3 +1,7 @@
+import '../../features/branches/presentation/team_screen.dart';
+import '../../features/facilities/presentation/work_orders_screen.dart';
+import '../../features/families/presentation/family_screen.dart';
+import '../../features/challenges/presentation/challenge_screen.dart';
 import 'workspace_companion.dart';
 import '../../features/branches/presentation/branches_screen.dart';
 import '../../features/insights/presentation/activity_screen.dart';
@@ -60,6 +64,9 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           path: '/loading',
           builder: (_, __) =>
               const Scaffold(body: Center(child: CircularProgressIndicator()))),
+      GoRoute(
+          path: '/entry-kiosk',
+          builder: (_, __) => const QrScannerScreen(kiosk: true)),
       GoRoute(path: '/branches', builder: (_, __) => const BranchesScreen()),
       GoRoute(path: '/account', builder: (_, __) => const WorkspaceAccount()),
       GoRoute(path: '/join', builder: (_, __) => const GymInvitationScreen()),
@@ -105,6 +112,15 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               path: '/membership-pause/:id',
               builder: (_, s) =>
                   MembershipPauseScreen(s.pathParameters['id']!)),
+          GoRoute(
+              path: '/challenge', builder: (_, __) => const ChallengeScreen()),
+          GoRoute(
+              path: '/families/:payer',
+              builder: (_, s) => FamilyScreen(s.pathParameters['payer']!)),
+          GoRoute(
+              path: '/maintenance',
+              builder: (_, __) => const WorkOrdersScreen()),
+          GoRoute(path: '/team-access', builder: (_, __) => const TeamScreen()),
           GoRoute(path: '/workout', builder: (_, __) => const WorkoutScreen()),
           GoRoute(
               path: '/occupancy', builder: (_, __) => const OccupancyScreen()),

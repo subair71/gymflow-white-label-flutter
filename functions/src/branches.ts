@@ -98,3 +98,68 @@ export const changeGymBranch = onCall(async ({ auth, data }) => {
     tx.update(actor, { billingHome: first, branchCount: slot, tenantId: id });
   });
 });
+
+export const branchTeam = onCall(async ({ auth, data }) => {
+  if (!auth) throw new HttpsError("unauthenticated", "Sign in to continue.");
+  const db = getFirestore(),
+    owner = db.doc("users/" + auth.uid),
+    id = branchId(data.branch);
+  const gym = db.doc("tenants/" + id);
+  return db.runTransaction(async (tx) => {
+    const [profile, branch] = await tx.getAll(owner, gym);
+    if (
+      profile.get("role") !== "owner" ||
+      profile.get("tenantId") !== id ||
+      branch.get("ownerUid") !== auth.uid ||
+      !(branch.get("accessUntil")?.toMillis() > Date.now())
+    )
+      throw new HttpsError(
+        "permission-denied",
+        "Active branch owner required.",
+      );
+    if (data.action === "list") {
+      const users = await tx.get(
+        db.collection("users").where("tenantId", "==", id),
+      );
+      return users.docs
+        .filter((u) =>
+          ["staff", "trainer", "suspended"].includes(u.get("role")),
+        )
+        .map((u) => ({
+          id: u.id,
+          name: u.get("displayName") || u.get("email") || u.id,
+          role: u.get("role"),
+        }));
+    }
+    if (
+      data.action !== "change" ||
+      !["staff", "trainer", "suspended"].includes(data.role) ||
+      !["staff", "trainer", "suspended"].includes(data.previous)
+    )
+      throw new HttpsError("invalid-argument", "Select a valid team role.");
+    const person = db.doc("users/" + branchId(data.user)),
+      current = await tx.get(person);
+    if (
+      !current.exists ||
+      current.get("tenantId") !== id ||
+      !["staff", "trainer", "suspended"].includes(current.get("role"))
+    )
+      throw new HttpsError("permission-denied", "Team member unavailable.");
+    if (current.get("role") === data.role) return null;
+    if (current.get("role") !== data.previous)
+      throw new HttpsError(
+        "failed-precondition",
+        "The role changed. Review it again.",
+      );
+    tx.update(person, { role: data.role });
+    tx.create(gym.collection("activityLog").doc(), {
+      action: "Updated",
+      category: "Team access",
+      record: "team/" + person.id,
+      fields: [data.previous + " → " + data.role],
+      actor: auth.uid,
+      at: Timestamp.now(),
+    });
+    return null;
+  });
+});

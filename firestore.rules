@@ -14,7 +14,7 @@ service cloud.firestore {
     }
 
     function active(tenantId) {
-      return belongsToTenant(tenantId)
+      return belongsToTenant(tenantId) && userDoc().role != 'suspended'
         && get(/databases/$(database)/documents/tenants/$(tenantId)).data.accessUntil > request.time;
     }
 
@@ -47,9 +47,11 @@ service cloud.firestore {
         function ownJournal() {
           return active(tenantId) && ownMember(memberId);
         }
-        allow read: if ownJournal();
+        allow read: if ownJournal() || (hasRole(tenantId,['trainer']) && resource.data.shared==true &&
+          get(/databases/$(database)/documents/tenants/$(tenantId)/coaching/$(memberId)).data.coachUid==request.auth.uid);
         allow create: if ownJournal()
-          && request.resource.data.keys().hasOnly(['type','name','amount','unit','reps','recordedAt','workoutId'])
+          && request.resource.data.keys().hasOnly(['type','name','amount','unit','reps','recordedAt','workoutId','shared'])
+          && request.resource.data.get('shared',false) is bool
           && request.resource.data.type in ['set','goal','measurement','habit']
           && request.resource.data.name is string && request.resource.data.name.size() > 0
           && request.resource.data.name.size() <= 96
@@ -58,7 +60,8 @@ service cloud.firestore {
           && request.resource.data.unit in ['kg','cm','times','sessions']
           && request.resource.data.reps is int && request.resource.data.reps >= 0 && request.resource.data.reps <= 1000
           && request.resource.data.recordedAt is timestamp;
-        allow update: if ownJournal() && request.resource.data == resource.data;
+        allow update: if ownJournal() && (request.resource.data == resource.data ||
+          (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['shared']) && request.resource.data.shared is bool));
       }
 
       match /agreements/{id} {
@@ -108,11 +111,25 @@ service cloud.firestore {
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['inside','changedAt']);
       }
 
+      match /workOrders/{id} {
+        function desk() {return hasRole(tenantId,['owner','staff']);}
+        allow read: if desk();
+        allow create: if desk() && request.resource.data.keys().hasOnly(['asset','label','issue','assigned','inspection','status','openedAt'])
+          && request.resource.data.issue is string && request.resource.data.issue.size()>0 && request.resource.data.issue.size()<=240
+          && request.resource.data.assigned is string && request.resource.data.assigned.size()>0 && request.resource.data.assigned.size()<=96
+          && request.resource.data.status=='Open' && request.resource.data.openedAt==request.time && request.resource.data.inspection is timestamp
+          && getAfter(/databases/$(database)/documents/tenants/$(tenantId)/facilityAssets/$(request.resource.data.asset)).data.workOrder==id;
+        allow update: if desk() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+          && ((resource.data.status=='Open' && request.resource.data.status=='In progress') ||
+          (resource.data.status=='In progress' && request.resource.data.status=='Resolved' &&
+          getAfter(/databases/$(database)/documents/tenants/$(tenantId)/facilityAssets/$(resource.data.asset)).data.status=='Ready'));
+      }
       match /facilityAssets/{asset} {
         function validAsset() {
           let d = request.resource.data;
-          return d.keys().hasOnly(['kind','label','status','note','quantity','reorder'])
+          return d.keys().hasOnly(['kind','label','status','note','quantity','reorder','workOrder'])
             && d.label is string && d.label.size()>0 && d.label.size()<=120
+            && (!('workOrder' in d) || (d.workOrder is string && d.kind=='equipment' && d.status=='Out of service'))
             && d.note is string && d.note.size()<=120 && d.quantity is int && d.quantity>=0
             && d.reorder is int && d.reorder>=0
             && ((d.kind=='equipment' && d.status in ['Ready','Inspection due','Out of service'])
@@ -219,6 +236,9 @@ service cloud.firestore {
         allow update: if hasRole(tenantId, ['owner', 'staff']) && request.resource.data == resource.data;
       }
 
+      match /members/{memberId}/challengeEntries/{week} {allow read: if active(tenantId) && ownMember(memberId);}
+      match /challengeWeeks/{week}/scores/{key} {allow read: if active(tenantId);}
+      match /families/{payer} {allow read: if hasRole(tenantId,['owner','staff']);}
       match /activityLog/{id} {allow read: if hasRole(tenantId,['owner']);}
       match /members/{memberId}/pauseHistory/{id} {
         allow read: if hasRole(tenantId,['owner','staff']) || (active(tenantId) && ownMember(memberId));

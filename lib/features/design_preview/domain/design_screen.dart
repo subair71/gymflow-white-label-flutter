@@ -1,8 +1,12 @@
 class DesignBlock {
   final String kind, label, value;
-  const DesignBlock(this.kind, this.label, this.value);
+  final String? target;
+  const DesignBlock(this.kind, this.label, this.value, [this.target]);
   factory DesignBlock.fromJson(Map<String, dynamic> j) => DesignBlock(
-      j['kind'] as String, j['label'] as String, j['value'] as String);
+      j['kind'] as String,
+      j['label'] as String,
+      j['value'] as String,
+      j['target'] as String?);
 }
 
 class DesignCompanion {

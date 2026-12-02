@@ -41,7 +41,7 @@ module.exports = async function branches() {
     branch: "alpha",
   });
   assert.equal((await db.doc("users/staff").get()).get("tenantId"), "alpha");
-  await legacy.update({trialUntil:Timestamp.fromMillis(0)});
+  await legacy.update({ trialUntil: Timestamp.fromMillis(0) });
   const original = global.fetch;
   process.env.REVENUECAT_SERVER_KEY = "emulator-fixture";
   let date = Date.now(),
@@ -81,6 +81,41 @@ module.exports = async function branches() {
     await call(api.refreshGymSubscription, "owner", { branch: "alpha" });
     assert.equal((await legacy.get()).get("subscriptionStatus"), "expired");
     assert.equal((await second.get()).get("subscriptionStatus"), "active");
+    await call(api.changeGymBranch, "owner", {
+      action: "switch",
+      branch: "riverside",
+    });
+    await db
+      .doc("users/east-staff")
+      .set({ role: "staff", tenantId: "riverside" });
+    const team = await call(api.branchTeam, "owner", {
+      action: "list",
+      branch: "riverside",
+    });
+    assert.deepEqual(
+      team.map((t) => t.id),
+      ["east-staff"],
+    );
+    await assert.rejects(
+      call(api.branchTeam, "owner", {
+        action: "change",
+        branch: "riverside",
+        user: "staff",
+        role: "suspended",
+        previous: "staff",
+      }),
+    );
+    await call(api.branchTeam, "owner", {
+      action: "change",
+      branch: "riverside",
+      user: "east-staff",
+      role: "suspended",
+      previous: "staff",
+    });
+    assert.equal(
+      (await db.doc("users/east-staff").get()).get("role"),
+      "suspended",
+    );
   } finally {
     global.fetch = original;
   }

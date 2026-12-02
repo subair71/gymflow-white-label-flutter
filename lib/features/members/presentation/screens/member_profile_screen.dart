@@ -75,6 +75,11 @@ class MemberProfileScreen extends ConsumerWidget {
             OutlinedButton(
                 onPressed: () => context.push('/membership-pause/${member.id}'),
                 child: const Text('Schedule membership pause')),
+          if (['owner', 'staff']
+              .contains(ref.watch(workspaceSessionProvider).role))
+            OutlinedButton(
+                onPressed: () => context.push('/families/${member.id}'),
+                child: const Text('Manage as family payer')),
           if (ref.watch(workspaceSessionProvider).role != 'trainer')
             FilledButton(
                 onPressed: () => context.push(Uri(

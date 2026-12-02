@@ -245,4 +245,6 @@ export {recordRetailSale} from "./retail";
 export {scheduleMembershipPause} from "./membership_pause";
 export {auditGymPayment,auditRetailReceipt,auditMembershipPause,auditFacilityChange} from "./audit";
 
-export {changeGymBranch,listGymBranches} from "./branches";
+export {changeGymBranch,listGymBranches,branchTeam} from "./branches";
+export {joinGymChallenge} from "./challenges";
+export {manageFamilyPlan} from "./families";

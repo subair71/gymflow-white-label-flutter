@@ -38,12 +38,48 @@ class TrainingScreen extends ConsumerWidget {
                         Text('Log a set or add your first training goal.')),
               for (final e in items)
                 ListTile(
+                    onLongPress: () async {
+                      final choice = await showDialog<bool>(
+                          context: context,
+                          builder: (c) => AlertDialog(
+                                  title: Text(e.shared
+                                      ? 'Stop sharing this entry?'
+                                      : 'Share this entry with your coach?'),
+                                  content: Text(e.name),
+                                  actions: [
+                                    TextButton(
+                                        onPressed: () =>
+                                            Navigator.pop(c, false),
+                                        child: const Text('Cancel')),
+                                    FilledButton(
+                                        onPressed: () => Navigator.pop(c, true),
+                                        child: Text(e.shared
+                                            ? 'Stop sharing'
+                                            : 'Share'))
+                                  ]));
+                      if (choice == true && context.mounted) {
+                        final s = ref.read(workspaceSessionProvider);
+                        if (s.tenantId == null || s.memberId == null) return;
+                        try {
+                          await ref
+                              .read(trainingJournalProvider)
+                              .share(s.tenantId!, s.memberId!, e.id, !e.shared);
+                        } catch (_) {
+                          if (context.mounted) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                    content: Text(
+                                        'Sharing preference could not be saved.')));
+                          }
+                        }
+                      }
+                    },
                     leading: Icon(e.type == 'set'
                         ? Icons.fitness_center
                         : Icons.timeline),
                     title: Text(e.name),
                     subtitle: Text(
-                        '${MaterialLocalizations.of(context).formatMediumDate(e.recordedAt)} · ${e.type}'),
+                        '${MaterialLocalizations.of(context).formatMediumDate(e.recordedAt)} · ${e.type} · ${e.shared ? 'Shared' : 'Private'}'),
                     trailing: Text(
                         '${e.amount.toStringAsFixed(e.amount % 1 == 0 ? 0 : 1)} ${e.unit}${e.reps > 0 ? ' × ${e.reps}' : ''}')),
             ]));
@@ -57,6 +93,10 @@ class TrainingScreen extends ConsumerWidget {
         body: ListView(padding: const EdgeInsets.all(16), children: [
           const WorkoutHero('Today on the training floor'),
           const WeeklyTraining(),
+          ListTile(
+              title: const Text('Weekly gym challenge'),
+              leading: const Icon(Icons.emoji_events_outlined),
+              onTap: () => context.push('/challenge')),
           FilledButton(
               onPressed: () => context.push('/workout'),
               child: const Text('Open my workout')),
@@ -80,6 +120,7 @@ class TrainingScreen extends ConsumerWidget {
               trailing: const Icon(Icons.chevron_right),
               onTap: () => context.push('/rest')),
           if (entries.hasValue) ProgressPanel(entries.requireValue),
+          const Text('Long-press a journal entry to change coach sharing.'),
           Text('My history', style: Theme.of(context).textTheme.titleLarge),
           journal
         ]));
@@ -100,7 +141,7 @@ class _EntryState extends ConsumerState<TrainingEntrySheet> {
   final name = TextEditingController(),
       amount = TextEditingController(),
       reps = TextEditingController(text: '10');
-  bool busy = false;
+  bool busy = false, share = false;
   String? failure;
   late final String id;
   @override
@@ -136,6 +177,7 @@ class _EntryState extends ConsumerState<TrainingEntrySheet> {
           session.memberId!,
           TrainingEntry(
               id: id,
+              shared: share,
               workoutId: widget.workoutId,
               type: widget.kind.name,
               name: name.text.trim(),
@@ -198,6 +240,11 @@ class _EntryState extends ConsumerState<TrainingEntrySheet> {
                             ? 'Enter 1–1,000 reps'
                             : null;
                       }),
+                SwitchListTile(
+                    title:
+                        const Text('Share this entry with my assigned coach'),
+                    value: share,
+                    onChanged: busy ? null : (v) => setState(() => share = v)),
                 if (failure != null) Text(failure!),
                 const SizedBox(height: 12),
                 FilledButton(

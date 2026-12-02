@@ -19,6 +19,10 @@ void main() {
     expect(ids, hasLength(91));
     for (final s in screens) {
       expect(s.related.every(ids.contains), isTrue, reason: s.id);
+      expect(
+          s.blocks.map((v) => v.target).whereType<String>().every(ids.contains),
+          isTrue,
+          reason: s.id);
       expect(s.navigation.values.every(ids.contains), isTrue, reason: s.id);
       expect(s.companion.rows, isNotEmpty, reason: s.id);
     }

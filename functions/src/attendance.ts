@@ -1,3 +1,4 @@
+import { countChallengeVisit } from "./challenges";
 import * as admin from "firebase-admin";
 import { onDocumentCreated } from "firebase-functions/v2/firestore";
 
@@ -29,5 +30,6 @@ export const trackGymEntry = onDocumentCreated(
         changedAt: admin.firestore.Timestamp.fromMillis(at),
       });
     });
+    await countChallengeVisit(event.params.gym, d.memberId, at);
   },
 );

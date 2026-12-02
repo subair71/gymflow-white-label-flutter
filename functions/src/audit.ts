@@ -30,7 +30,10 @@ function auditDocument(path: string, label: string) {
         record: parts.slice(2).join("/"),
         fields,
         actor: String(
-          after.actor || event.authId || event.authType || "System",
+          (event.authType === "service_account" ? after.actor : undefined) ||
+            event.authId ||
+            event.authType ||
+            "System",
         ),
         at: Timestamp.fromDate(new Date(event.time)),
       });

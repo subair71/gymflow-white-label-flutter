@@ -1,24 +1,11 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/router/workspace_session.dart';
 import '../../../core/widgets/fitness_layout.dart';
-import '../data/firestore_facility_repository.dart';
 import '../domain/facility_repository.dart';
 
-final facilitiesRepositoryProvider = Provider<FacilityRepository>(
-    (ref) => FirestoreFacilityRepository(FirebaseFirestore.instance));
-final facilityKindProvider =
-    StateProvider.autoDispose<FacilityKind>((ref) => FacilityKind.equipment);
-final facilitiesProvider =
-    StreamProvider.autoDispose<List<FacilityAsset>>((ref) {
-  final id = ref.watch(workspaceSessionProvider).tenantId;
-  if (id == null) return Stream.value([]);
-  return ref
-      .watch(facilitiesRepositoryProvider)
-      .watch(id, ref.watch(facilityKindProvider));
-});
+import 'facility_providers.dart';
 
 class FacilitiesScreen extends ConsumerWidget {
   const FacilitiesScreen({super.key});
@@ -34,6 +21,10 @@ class FacilitiesScreen extends ConsumerWidget {
         ]),
         body: ListView(padding: const EdgeInsets.all(16), children: [
           const FitnessPhoto(1, 'Equipment floor'),
+          ListTile(
+              title: const Text('Maintenance tickets'),
+              leading: const Icon(Icons.build_outlined),
+              onTap: () => context.push('/maintenance')),
           const SizedBox(height: 16),
           OutlinedButton.icon(
               onPressed: () => context.push('/retail'),
