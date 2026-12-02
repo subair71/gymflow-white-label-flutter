@@ -1,24 +1,12 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/router/workspace_session.dart';
 import '../../../core/widgets/fitness_layout.dart';
-import '../../coaching/presentation/coaching_screen.dart';
-import '../data/firestore_workouts.dart';
-import '../domain/workout_repository.dart';
+import '../../coaching/presentation/coaching_providers.dart';
 import 'training_screen.dart';
 import 'training_providers.dart';
 
-final workoutRepoProvider = Provider<WorkoutRepository>(
-    (ref) => FirestoreWorkouts(FirebaseFirestore.instance));
-final workoutsProvider = StreamProvider.autoDispose((ref) {
-  final s = ref.watch(workspaceSessionProvider);
-  if (s.memberId == null || s.tenantId == null) {
-    return Stream.value(<WorkoutSession>[]);
-  }
-  return ref.watch(workoutRepoProvider).history(s.tenantId!, s.memberId!);
-});
 const movements = [
   (name: 'Cable row', equipment: 'Cable machine', focus: 'Upper back'),
   (name: 'Dumbbell row', equipment: 'Dumbbells', focus: 'Upper back'),

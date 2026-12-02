@@ -240,3 +240,5 @@ export const esslAdmsPush = onRequest(async (req, res) => {
 
 export { changeClassBooking, releaseClassOffers } from "./classes";
 export {trackGymEntry} from "./attendance";
+export {managePersonalTraining} from "./personal_training";
+export {recordRetailSale} from "./retail";

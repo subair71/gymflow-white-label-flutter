@@ -89,6 +89,12 @@ class AppTheme {
         isDark ? AppColors.darkSurfaceLow : AppColors.lightSurfaceLowest;
     final buttonBg = isDark ? brand.primaryContainerColor : brand.primaryColor;
 
+    final actionColor =
+        !isDark && brand.primaryColor == forest ? volt : buttonBg;
+    final actionInk =
+        ThemeData.estimateBrightnessForColor(actionColor) == Brightness.light
+            ? forest
+            : Colors.white;
     final textTheme = TextTheme(
       displaySmall: AppTypography.displayLg(onSurface),
       headlineMedium: AppTypography.headlineMd(onSurface),
@@ -124,8 +130,8 @@ class AppTheme {
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: isDark ? buttonBg : volt,
-          foregroundColor: isDark ? Colors.white : forest,
+          backgroundColor: actionColor,
+          foregroundColor: actionInk,
           minimumSize: const Size(0, 48),
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
           shape: RoundedRectangleBorder(

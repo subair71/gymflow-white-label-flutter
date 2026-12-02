@@ -3,7 +3,14 @@ import {
   assertFails,
   assertSucceeds,
 } from "@firebase/rules-unit-testing";
-import { doc, setDoc, getDoc, Timestamp, updateDoc } from "firebase/firestore";
+import {
+  doc,
+  setDoc,
+  getDoc,
+  Timestamp,
+  updateDoc,
+  serverTimestamp,
+} from "firebase/firestore";
 import fs from "node:fs";
 const env = await initializeTestEnvironment({
   projectId: "demo-gymflow",
@@ -57,13 +64,120 @@ try {
   await assertFails(
     setDoc(doc(member, "tenants/a/attendance/r2"), { memberId: "m" }),
   );
-  const sample = {type:"set",name:"Cable row",amount:30,reps:10,unit:"kg",recordedAt:Timestamp.now()};
-  await assertSucceeds(setDoc(doc(member,"tenants/a/members/m/trainingJournal/set1"),sample));
-  await assertFails(getDoc(doc(staff,"tenants/a/members/m/trainingJournal/set1")));
-  await assertFails(setDoc(doc(member,"tenants/a/members/other/trainingJournal/set1"),sample));
-  await assertFails(setDoc(doc(member,"tenants/a/classes/test/roster/m"),{status:"booked"}));
-  await assertFails(setDoc(doc(member,"tenants/a/facilityAssets/a"),{kind:"stock"}));
-  console.log("Tenant, member privacy, roster and facility access checks passed.");
+  const sample = {
+    type: "set",
+    name: "Cable row",
+    amount: 30,
+    reps: 10,
+    unit: "kg",
+    recordedAt: Timestamp.now(),
+  };
+  await assertSucceeds(
+    setDoc(doc(member, "tenants/a/members/m/trainingJournal/set1"), sample),
+  );
+  await assertFails(
+    getDoc(doc(staff, "tenants/a/members/m/trainingJournal/set1")),
+  );
+  await assertFails(
+    setDoc(doc(member, "tenants/a/members/other/trainingJournal/set1"), sample),
+  );
+  await assertFails(
+    setDoc(doc(member, "tenants/a/classes/test/roster/m"), {
+      status: "booked",
+    }),
+  );
+  await assertFails(
+    setDoc(doc(member, "tenants/a/facilityAssets/a"), { kind: "stock" }),
+  );
+  const pass = {
+    member: "m",
+    name: "Guest",
+    used: false,
+    issued: serverTimestamp(),
+    expiry: Timestamp.fromMillis(Date.now() + 86400000),
+  };
+  await assertSucceeds(
+    setDoc(doc(member, "tenants/a/guestPasses/visit"), pass),
+  );
+  await assertFails(
+    setDoc(doc(member, "tenants/a/guestPasses/other"), {
+      ...pass,
+      member: "other",
+    }),
+  );
+  await assertFails(
+    updateDoc(doc(member, "tenants/a/guestPasses/visit"), { used: true }),
+  );
+  const redeemed = {
+    used: true,
+    redeemedBy: "s",
+    redeemedAt: serverTimestamp(),
+  };
+  await assertSucceeds(
+    updateDoc(doc(staff, "tenants/a/guestPasses/visit"), redeemed),
+  );
+  await assertFails(
+    updateDoc(doc(staff, "tenants/a/guestPasses/visit"), redeemed),
+  );
+  const agreement = {
+    title: "Gym rules",
+    version: "v1",
+    text: "Sample terms",
+    published: serverTimestamp(),
+  };
+  await assertFails(setDoc(doc(staff, "tenants/a/agreements/v2"), agreement));
+  await assertSucceeds(
+    setDoc(doc(owner, "tenants/a/agreements/v1"), agreement),
+  );
+  const signature = {
+    version: "v1",
+    signature: "Member",
+    acceptedAt: serverTimestamp(),
+  };
+  await assertFails(
+    setDoc(
+      doc(member, "tenants/a/members/other/signedAgreements/v1"),
+      signature,
+    ),
+  );
+  await assertSucceeds(
+    setDoc(doc(member, "tenants/a/members/m/signedAgreements/v1"), signature),
+  );
+  await assertFails(
+    updateDoc(doc(member, "tenants/a/members/m/signedAgreements/v1"), {
+      signature: "Different",
+    }),
+  );
+  const workout = {
+    name: "Upper body A",
+    exercises: ["Cable row"],
+    startedAt: serverTimestamp(),
+    finishedAt: null,
+  };
+  await assertSucceeds(
+    setDoc(doc(member, "tenants/a/members/m/workouts/one"), workout),
+  );
+  await assertFails(getDoc(doc(staff, "tenants/a/members/m/workouts/one")));
+  await assertSucceeds(
+    updateDoc(doc(member, "tenants/a/members/m/workouts/one"), {
+      finishedAt: serverTimestamp(),
+    }),
+  );
+  await assertFails(
+    updateDoc(doc(member, "tenants/a/members/m/workouts/one"), {
+      exercises: [],
+    }),
+  );
+  await assertFails(
+    setDoc(doc(member, "tenants/a/ptPackages/m"), { available: 20 }),
+  );
+  await assertFails(getDoc(doc(member, "tenants/a/ptPackages/other")));
+  await assertFails(
+    getDoc(doc(member, "tenants/a/ptSlots/slot/private/booking")),
+  );
+  console.log(
+    "Tenant, member privacy, roster and facility access checks passed.",
+  );
 } finally {
   await env.cleanup();
 }

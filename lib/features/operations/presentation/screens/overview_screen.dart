@@ -36,6 +36,14 @@ class OverviewScreen extends ConsumerWidget {
           title: const Text('Gym operations'),
           subtitle: const Text('Equipment, lockers and stock'),
           onTap: () => context.push('/facilities')),
+      ListTile(
+          leading: const Icon(Icons.event_note),
+          title: const Text('Trial follow-ups'),
+          onTap: () => context.push('/leads')),
+      ListTile(
+          leading: const Icon(Icons.confirmation_number_outlined),
+          title: const Text('Redeem a guest pass'),
+          onTap: () => context.push('/guests')),
       const SizedBox(height: 20),
       members.when(
           loading: () => const LinearProgressIndicator(),

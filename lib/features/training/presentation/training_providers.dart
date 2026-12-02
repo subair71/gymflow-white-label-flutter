@@ -1,3 +1,5 @@
+import '../data/firestore_workouts.dart';
+import '../domain/workout_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import '../../../core/router/workspace_session.dart';
@@ -33,3 +35,13 @@ class RestClock {
   void pause() => _elapsed.stop();
   void extend() => target += const Duration(seconds: 15);
 }
+
+final workoutRepoProvider = Provider<WorkoutRepository>(
+    (ref) => FirestoreWorkouts(FirebaseFirestore.instance));
+final workoutsProvider = StreamProvider.autoDispose((ref) {
+  final s = ref.watch(workspaceSessionProvider);
+  if (s.memberId == null || s.tenantId == null) {
+    return Stream.value(<WorkoutSession>[]);
+  }
+  return ref.watch(workoutRepoProvider).history(s.tenantId!, s.memberId!);
+});

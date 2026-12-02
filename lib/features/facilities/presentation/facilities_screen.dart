@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/router/workspace_session.dart';
 import '../../../core/widgets/fitness_layout.dart';
@@ -34,6 +35,10 @@ class FacilitiesScreen extends ConsumerWidget {
         body: ListView(padding: const EdgeInsets.all(16), children: [
           const FitnessPhoto(1, 'Equipment floor'),
           const SizedBox(height: 16),
+          OutlinedButton.icon(
+              onPressed: () => context.push('/retail'),
+              icon: const Icon(Icons.point_of_sale),
+              label: const Text('Front desk sale and receipts')),
           Wrap(spacing: 8, children: [
             for (final k in FacilityKind.values)
               ChoiceChip(

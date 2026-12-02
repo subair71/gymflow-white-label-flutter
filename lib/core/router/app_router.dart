@@ -1,3 +1,6 @@
+import '../../features/retail/presentation/retail_screen.dart';
+import '../../features/front_desk/presentation/desk_screen.dart';
+import '../../features/personal_training/presentation/pt_screen.dart';
 import '../../features/member_services/presentation/member_services_screen.dart';
 import '../../features/training/presentation/workout_screen.dart';
 import '../../features/operations/presentation/screens/occupancy_screen.dart';
@@ -27,7 +30,6 @@ import '../../features/growth/presentation/screens/membership_plans_screen.dart'
 import '../../features/growth/presentation/screens/online_presence_screen.dart';
 import '../../features/growth/presentation/screens/trainers_pt_screen.dart';
 import '../../features/members/presentation/screens/add_edit_member_screen.dart';
-import '../../features/members/presentation/screens/enquiries_leads_screen.dart';
 import '../../features/members/presentation/screens/member_digital_pass_screen.dart';
 
 import '../../features/members/presentation/screens/member_profile_screen.dart';
@@ -83,6 +85,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           child: child,
         ),
         routes: [
+          GoRoute(
+              path: '/personal-training',
+              builder: (_, s) =>
+                  PtScreen(member: s.uri.queryParameters['member'])),
+          GoRoute(path: '/retail', builder: (_, __) => const RetailScreen()),
           GoRoute(path: '/workout', builder: (_, __) => const WorkoutScreen()),
           GoRoute(
               path: '/occupancy', builder: (_, __) => const OccupancyScreen()),
@@ -166,8 +173,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         },
       ),
       GoRoute(
+          path: '/guests', builder: (_, __) => const DeskScreen(guests: true)),
+      GoRoute(
         path: '/leads',
-        builder: (_, __) => const EnquiriesLeadsScreen(),
+        builder: (_, __) => const DeskScreen(),
       ),
       GoRoute(
         path: '/trainers',

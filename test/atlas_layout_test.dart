@@ -19,6 +19,8 @@ void main() {
     expect(ids, hasLength(91));
     for (final s in screens) {
       expect(s.related.every(ids.contains), isTrue, reason: s.id);
+      expect(s.navigation.values.every(ids.contains), isTrue, reason: s.id);
+      expect(s.companion.rows, isNotEmpty, reason: s.id);
     }
   });
   testWidgets('adaptive detail retains a draft through resize', (tester) async {
@@ -53,5 +55,21 @@ void main() {
       expect(tester.takeException(), isNull);
     }
     await tester.binding.setSurfaceSize(null);
+  });
+  testWidgets(
+      'every atlas page lays out on compact, medium and expanded windows',
+      (tester) async {
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    for (final width in [360.0, 720.0, 1024.0]) {
+      await tester.binding.setSurfaceSize(Size(width, 800));
+      for (final screen in screens) {
+        await tester.pumpWidget(ProviderScope(overrides: [
+          designScreensProvider.overrideWith((ref) async => screens)
+        ], child: MaterialApp(home: DesignPreview(id: screen.id))));
+        await tester.pump();
+        expect(tester.takeException(), isNull,
+            reason: '${screen.id} at ${width}dp');
+      }
+    }
   });
 }

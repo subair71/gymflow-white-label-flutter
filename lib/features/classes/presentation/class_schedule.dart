@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
@@ -45,6 +46,10 @@ class ClassSchedule extends ConsumerWidget {
         ]),
         body: ListView(padding: const EdgeInsets.all(16), children: [
           const FitnessPhoto(3, 'Group training'),
+          OutlinedButton.icon(
+              onPressed: () => context.push('/personal-training'),
+              icon: const Icon(Icons.sports),
+              label: const Text('Personal training appointments')),
           const SizedBox(height: 14),
           ref.watch(timetableProvider).when(
               loading: () => const LinearProgressIndicator(),

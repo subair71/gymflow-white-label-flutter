@@ -162,6 +162,18 @@ service cloud.firestore {
         }
       }
 
+      match /ptSlots/{slot} {
+        allow read: if active(tenantId);
+        match /private/booking {
+          allow read: if hasRole(tenantId,['owner','staff']) || (hasRole(tenantId,['trainer']) &&
+            get(/databases/$(database)/documents/tenants/$(tenantId)/ptSlots/$(slot)).data.coachUid == request.auth.uid);
+        }
+      }
+      match /ptPackages/{memberId} {
+        function permitted() {return hasRole(tenantId,['staff','owner']) || (active(tenantId) && ownMember(memberId));}
+        allow read: if permitted();
+        match /appointments/{appointment} {allow read: if permitted();}
+      }
       match /classes/{classId} {
         allow read: if hasRole(tenantId, ['owner','staff','member','trainer']);
         allow create: if hasRole(tenantId,['owner','staff'])
@@ -197,6 +209,19 @@ service cloud.firestore {
         allow update: if hasRole(tenantId, ['owner', 'staff']) && request.resource.data == resource.data;
       }
 
+      match /shopReceipts/{receipt} {allow read: if hasRole(tenantId,['owner','staff']);}
+      match /guestPasses/{code} {
+        function desk() {return hasRole(tenantId,['owner','staff']);}
+        allow read: if desk() || (active(tenantId) && ownMember(resource.data.member));
+        allow create: if active(tenantId) && ownMember(request.resource.data.member)
+          && request.resource.data.keys().hasOnly(['member','name','expiry','issued','used'])
+          && request.resource.data.name is string && request.resource.data.name.size()>0 && request.resource.data.name.size()<=96
+          && request.resource.data.used==false && request.resource.data.issued==request.time
+          && request.resource.data.expiry>request.time && request.resource.data.expiry<=request.time+duration.value(169,'h');
+        allow update: if desk() && resource.data.used==false && resource.data.expiry>request.time && request.resource.data.used==true
+          && request.resource.data.redeemedBy==request.auth.uid && request.resource.data.redeemedAt==request.time
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['used','redeemedBy','redeemedAt']);
+      }
       match /enquiries/{enquiryId} {
         allow read, write: if hasRole(tenantId, ['owner', 'staff']);
       }

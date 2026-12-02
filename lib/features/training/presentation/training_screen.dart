@@ -242,11 +242,12 @@ class _RestState extends State<RestTimerScreen> {
                     Semantics(
                         label: '$s seconds remaining',
                         child: Stack(alignment: Alignment.center, children: [
-                          SizedBox.square(
-                              dimension: 170,
-                              child: CircularProgressIndicator(
-                                  value: s / clock.target.inSeconds,
-                                  strokeWidth: 8)),
+                          if (!MediaQuery.disableAnimationsOf(context))
+                            SizedBox.square(
+                                dimension: 170,
+                                child: CircularProgressIndicator(
+                                    value: s / clock.target.inSeconds,
+                                    strokeWidth: 8)),
                           Text(
                               '${s ~/ 60}:${(s % 60).toString().padLeft(2, '0')}',
                               style: Theme.of(context).textTheme.displaySmall)
