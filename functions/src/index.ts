@@ -1,4 +1,4 @@
-import { createHmac, timingSafeEqual } from "node:crypto";
+import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import * as admin from "firebase-admin";
 import { onCall, onRequest, HttpsError } from "firebase-functions/v2/https";
 import { onDocumentCreated } from "firebase-functions/v2/firestore";
@@ -200,7 +200,7 @@ export * from "./workspaces";
 
 export const esslAdmsPush = onRequest(async (req, res) => {
   const sn = String(req.query.SN ?? "");
-  if (!sn) {
+  if (!/^[a-zA-Z0-9_-]{1,128}$/.test(sn)) {
     res.status(400).send("Missing SN");
     return;
   }
@@ -215,19 +215,21 @@ export const esslAdmsPush = onRequest(async (req, res) => {
       res.status(404).send("Unregistered device");
       return;
     }
+    const gym = await db.doc(`tenants/${tenantId}`).get();
+    if ((gym.get("accessUntil")?.toMillis() ?? 0) <= Date.now()) { res.sendStatus(403); return; }
     const raw = typeof req.body === "string" ? req.body : String(req.body ?? "");
     const lines = raw.split(/\r?\n/).filter((l) => l.trim().length > 0);
     for (const line of lines) {
       const [biometricUserId, timestamp] = line.split("\t");
-      if (!biometricUserId) continue;
-      await db.collection(`tenants/${tenantId}/attendance`).add({
+      const time = Date.parse(timestamp);
+      if (!biometricUserId || !Number.isFinite(time)) continue;
+      const eventId = createHash("sha256").update(JSON.stringify([sn,biometricUserId,timestamp])).digest("hex");
+      await gym.ref.collection("attendance").doc(eventId).set({
         memberId: biometricUserId.trim(),
         memberName: `Biometric #${biometricUserId.trim()}`,
         method: "essl",
         deviceSn: sn,
-        checkedInAt: timestamp
-          ? new Date(timestamp).toISOString()
-          : new Date().toISOString(),
+        checkedInAt: new Date(time).toISOString(),
       });
     }
     res.status(200).send("OK");

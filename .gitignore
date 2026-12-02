@@ -13,3 +13,5 @@ functions/lib/
 *-debug.log
 
 *.iml
+
+android/.kotlin/

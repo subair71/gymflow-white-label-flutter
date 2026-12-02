@@ -65,6 +65,7 @@ jobs:
           printf '%s' "$GYMFLOW_UPLOAD_KEY_BASE64" | base64 --decode > "$GYMFLOW_UPLOAD_STORE"
           flutter build appbundle --release --build-number="$GITHUB_RUN_NUMBER" --dart-define=REVENUECAT_ANDROID_KEY="$REVENUECAT_ANDROID_KEY"
           jarsigner -verify build/app/outputs/bundle/release/app-release.aab
+          python scripts/check_bundle.py build/app/outputs/bundle/release/app-release.aab
       - uses: actions/upload-artifact@v4
         with:
           name: gymflow-play-bundle
