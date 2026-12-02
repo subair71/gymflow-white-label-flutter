@@ -4,6 +4,15 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      backend:
+        description: Firebase backend for this bundle
+        type: choice
+        required: true
+        default: production
+        options:
+          - production
+          - closed-test
 permissions:
   contents: read
 jobs:
@@ -24,6 +33,10 @@ jobs:
       - run: flutter pub get --enforce-lockfile
       - run: flutter analyze --no-fatal-infos
       - run: flutter test
+      - name: Verify isolated Firebase selection
+        run: |
+          flutter test --dart-define=GYMFLOW_CLOSED_TEST=true test/firebase_target_test.dart
+          flutter test --dart-define=GYMFLOW_CLOSED_TEST=true --dart-define=GYMFLOW_TEST_FIREBASE_API_KEY=test-fixture test/firebase_target_test.dart
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -59,18 +72,27 @@ jobs:
           GYMFLOW_STORE_PASSWORD: ${{ secrets.GYMFLOW_STORE_PASSWORD }}
           GYMFLOW_KEY_ALIAS: ${{ secrets.GYMFLOW_KEY_ALIAS }}
           GYMFLOW_KEY_PASSWORD: ${{ secrets.GYMFLOW_KEY_PASSWORD }}
-          REVENUECAT_ANDROID_KEY: ${{ secrets.REVENUECAT_ANDROID_KEY }}
+          RELEASE_BACKEND: ${{ inputs.backend }}
+          REVENUECAT_ANDROID_KEY: ${{ inputs.backend == 'production' && secrets.REVENUECAT_ANDROID_KEY || '' }}
+          CLOSED_TEST_RC_KEY: ${{ secrets.GYMFLOW_CLOSED_TEST_REVENUECAT_ANDROID_KEY }}
+          CLOSED_TEST_CONFIG: ${{ vars.GYMFLOW_CLOSED_TEST_GOOGLE_SERVICES_JSON }}
         run: |
           set -eu
           : "${GYMFLOW_UPLOAD_KEY_BASE64:?Missing upload key}"
+          build_args=()
+          if [[ "$RELEASE_BACKEND" == closed-test ]]; then
+            client_key=$(python scripts/closed_test_client_key.py <<< "$CLOSED_TEST_CONFIG")
+            build_args+=(--dart-define=GYMFLOW_CLOSED_TEST=true "--dart-define=GYMFLOW_TEST_FIREBASE_API_KEY=$client_key")
+            REVENUECAT_ANDROID_KEY="$CLOSED_TEST_RC_KEY"
+          fi
           [[ "$REVENUECAT_ANDROID_KEY" == goog_* ]]
           export GYMFLOW_UPLOAD_STORE="$RUNNER_TEMP/gymflow-upload.jks"
           trap 'rm -f "$GYMFLOW_UPLOAD_STORE"' EXIT
           printf '%s' "$GYMFLOW_UPLOAD_KEY_BASE64" | base64 --decode > "$GYMFLOW_UPLOAD_STORE"
-          flutter build appbundle --release --build-number="$GITHUB_RUN_NUMBER" --dart-define=REVENUECAT_ANDROID_KEY="$REVENUECAT_ANDROID_KEY"
+          flutter build appbundle --release --build-number="$GITHUB_RUN_NUMBER" --dart-define=REVENUECAT_ANDROID_KEY="$REVENUECAT_ANDROID_KEY" "${build_args[@]}"
           jarsigner -verify build/app/outputs/bundle/release/app-release.aab
           python scripts/check_bundle.py build/app/outputs/bundle/release/app-release.aab
       - uses: actions/upload-artifact@v4
         with:
-          name: gymflow-play-bundle
+          name: ${{ inputs.backend == 'closed-test' && 'gymflow-closed-test-bundle' || 'gymflow-play-bundle' }}
           path: build/app/outputs/bundle/release/app-release.aab

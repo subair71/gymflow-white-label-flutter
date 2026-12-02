@@ -1,5 +1,6 @@
 {
   "projects": {
-    "default": "gymflow-white-label-app"
+    "default": "gymflow-white-label-app",
+    "closed-test": "gymflow-closed-testing"
   }
 }
