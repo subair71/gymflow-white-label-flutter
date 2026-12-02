@@ -25,7 +25,7 @@ jobs:
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
-          channel: stable
+          flutter-version: '3.38.5'
           cache: true
 
       - name: Bootstrap Web runner if missing
@@ -42,6 +42,8 @@ jobs:
 
       - name: Build web release
         run: flutter build web --release --base-href /gymflow-white-label-flutter/
+
+      - run: cp public/*.html build/web/
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

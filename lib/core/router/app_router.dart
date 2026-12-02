@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../data/repositories/auth_repository.dart';
+import 'workspace_session.dart';
+import '../../features/auth/presentation/screens/workspace_account.dart';
 import '../../features/admin/presentation/screens/analytics_reports_screen.dart';
 import '../../features/admin/presentation/screens/expenses_ledger_screen.dart';
 import '../../features/admin/presentation/screens/gym_settings_screen.dart';
@@ -18,7 +19,7 @@ import '../../features/growth/presentation/screens/trainers_pt_screen.dart';
 import '../../features/members/presentation/screens/add_edit_member_screen.dart';
 import '../../features/members/presentation/screens/enquiries_leads_screen.dart';
 import '../../features/members/presentation/screens/member_digital_pass_screen.dart';
-import '../../features/members/presentation/screens/member_portal_screen.dart';
+
 import '../../features/members/presentation/screens/member_profile_screen.dart';
 import '../../features/members/presentation/screens/members_directory_screen.dart';
 import '../../features/operations/presentation/screens/notifications_screen.dart';
@@ -31,12 +32,24 @@ final _rootNavigatorKey = GlobalKey<NavigatorState>();
 final _shellNavigatorKey = GlobalKey<NavigatorState>();
 
 final appRouterProvider = Provider<GoRouter>((ref) {
-  final authUser = ref.watch(authStateProvider).valueOrNull;
+  final session = ref.read(workspaceSessionProvider);
 
-  return GoRouter(
+  final router = GoRouter(
     navigatorKey: _rootNavigatorKey,
-    initialLocation: authUser == null ? '/login' : '/overview',
+    initialLocation: '/overview',
+    refreshListenable: session,
+    redirect: (_, state) => session.redirect(state.uri.path),
     routes: [
+      GoRoute(
+          path: '/loading',
+          builder: (_, __) =>
+              const Scaffold(body: Center(child: CircularProgressIndicator()))),
+      GoRoute(path: '/account', builder: (_, __) => const WorkspaceAccount()),
+      GoRoute(path: '/join', builder: (_, __) => const GymInvitationScreen()),
+      GoRoute(
+          path: '/invite',
+          builder: (_, s) => GymInvitationScreen(
+              issue: true, memberId: s.uri.queryParameters['memberId'])),
       GoRoute(
         path: '/login',
         builder: (_, __) => const LoginScreen(),
@@ -51,7 +64,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/member-portal',
-        builder: (_, __) => const MemberPortalScreen(),
+        builder: (_, __) => const MemberDigitalPassScreen(),
       ),
       ShellRoute(
         navigatorKey: _shellNavigatorKey,
@@ -93,21 +106,22 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/members/:id',
         builder: (_, state) => MemberProfileScreen(
-          memberId: state.pathParameters['id'] ?? 'UF-1042',
+          memberId: state.pathParameters['id'] ?? '',
         ),
       ),
       GoRoute(
         path: '/member/pass',
-        builder: (_, __) => const MemberDigitalPassScreen(),
+        builder: (_, s) =>
+            MemberDigitalPassScreen(memberId: s.uri.queryParameters['id']),
       ),
       GoRoute(
         path: '/payments/new',
         builder: (_, state) {
           final qp = state.uri.queryParameters;
           return RecordPaymentScreen(
-            memberId: qp['memberId'] ?? 'UF-1042',
+            memberId: qp['memberId'] ?? '',
             memberName: qp['memberName'] ?? 'Member',
-            memberPhone: qp['memberPhone'] ?? '+971500000000',
+            memberPhone: qp['memberPhone'] ?? '',
           );
         },
       ),
@@ -145,4 +159,6 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       ),
     ],
   );
+  ref.onDispose(router.dispose);
+  return router;
 });

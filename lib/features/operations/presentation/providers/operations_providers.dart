@@ -22,11 +22,12 @@ final manualCheckInInputProvider = StateProvider<String>((ref) => '');
 final lastVerifiedMemberProvider =
     StateProvider<String>((ref) => 'Arjun Menon');
 
-final firestoreCheckInsStreamProvider = StreamProvider<List<CheckInRecord>>((ref) {
+final firestoreCheckInsStreamProvider =
+    StreamProvider<List<CheckInRecord>>((ref) {
   if (Firebase.apps.isEmpty) {
     return const Stream.empty();
   }
-  final tenantId = LocalCacheService.instance.activeTenantId ?? 'default';
+  final tenantId = ref.watch(tenantBrandProvider).tenantId;
   return FirebaseFirestore.instance
       .collection(FirestorePaths.attendance(tenantId))
       .orderBy('checkedInAt', descending: true)

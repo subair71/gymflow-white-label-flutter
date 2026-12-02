@@ -28,36 +28,43 @@ class PaymentRepository {
   }) async {
     final paymentRef =
         _firestore.collection(FirestorePaths.payments(tenantId)).doc();
-    final newExpiry = DateTime.now().add(Duration(days: durationDays));
+    final memberRef = _firestore.doc(FirestorePaths.member(tenantId, memberId));
+    await _firestore.runTransaction((batch) async {
+      final member = await batch.get(memberRef);
+      if (!member.exists) throw StateError('Member unavailable');
+      final now = DateTime.now();
+      final previous =
+          DateTime.tryParse(member.data()?['expiryDate'] as String? ?? '');
+      final newExpiry =
+          (previous != null && previous.isAfter(now) ? previous : now)
+              .add(Duration(days: durationDays));
 
-    final batch = _firestore.batch();
-    batch.set(paymentRef, {
-      'id': paymentRef.id,
-      'tenantId': tenantId,
-      'memberId': memberId,
-      'memberName': memberName,
-      'memberPhone': memberPhone,
-      'planId': planId,
-      'planName': planName,
-      'amount': amount,
-      'currency': currency,
-      'method': method,
-      'sendWhatsAppReceipt': sendWhatsAppReceipt,
-      'paidAt': DateTime.now().toIso8601String(),
-    });
-
-    batch.set(
-      _firestore.doc(FirestorePaths.member(tenantId, memberId)),
-      {
+      batch.set(paymentRef, {
+        'id': paymentRef.id,
+        'tenantId': tenantId,
+        'memberId': memberId,
+        'memberName': memberName,
+        'memberPhone': memberPhone,
         'planId': planId,
         'planName': planName,
-        'status': 'active',
-        'expiryDate': newExpiry.toIso8601String(),
-      },
-      SetOptions(merge: true),
-    );
+        'amount': amount,
+        'currency': currency,
+        'method': method,
+        'sendWhatsAppReceipt': sendWhatsAppReceipt,
+        'paidAt': DateTime.now().toIso8601String(),
+      });
 
-    await batch.commit();
+      batch.set(
+        _firestore.doc(FirestorePaths.member(tenantId, memberId)),
+        {
+          'planId': planId,
+          'planName': planName,
+          'status': 'active',
+          'expiryDate': newExpiry.toIso8601String(),
+        },
+        SetOptions(merge: true),
+      );
+    });
     return paymentRef.id;
   }
 }

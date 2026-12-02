@@ -1,3 +1,4 @@
+import { createHmac, timingSafeEqual } from "node:crypto";
 import * as admin from "firebase-admin";
 import { onCall, onRequest, HttpsError } from "firebase-functions/v2/https";
 import { onDocumentCreated } from "firebase-functions/v2/firestore";
@@ -9,6 +10,7 @@ const db = admin.firestore();
 
 const whatsappToken = defineSecret("WHATSAPP_TOKEN");
 const whatsappPhoneNumberId = defineSecret("WHATSAPP_PHONE_NUMBER_ID");
+const whatsappAppSecret = defineSecret("WHATSAPP_APP_SECRET");
 const whatsappVerifyToken = defineSecret("WHATSAPP_VERIFY_TOKEN");
 
 async function postToWhatsAppCloudApi(
@@ -59,12 +61,21 @@ export const sendWhatsAppTemplate = onCall(
     if (!request.auth) {
       throw new HttpsError("unauthenticated", "Authentication required.");
     }
-    const { tenantId, to, templateName, bodyParams } = request.data as {
+    const { tenantId, to, templateName } = request.data as {
       tenantId: string;
       to: string;
       templateName: string;
       bodyParams: string[];
     };
+    const profile = (await db.doc(`users/${request.auth.uid}`).get()).data();
+    if (profile?.tenantId !== tenantId || !["owner","staff"].includes(profile?.role) || !/^[a-zA-Z0-9_-]+$/.test(tenantId))
+      throw new HttpsError("permission-denied", "Gym staff access required.");
+    const gym = await db.doc(`tenants/${tenantId}`).get();
+    if ((gym.get("accessUntil")?.toMillis() ?? 0) <= Date.now() || templateName !== "gym_welcome")
+      throw new HttpsError("permission-denied", "Template is unavailable.");
+    const recipient = await gym.ref.collection("members").where("phone","==",to).limit(1).get();
+    if (recipient.empty) throw new HttpsError("invalid-argument", "Unknown member.");
+    const bodyParams = [String(recipient.docs[0].get("fullName")), String(recipient.docs[0].get("planName"))];
     const response = await postToWhatsAppCloudApi(to, templateName, bodyParams);
     await db.collection(`tenants/${tenantId}/whatsapp_logs`).add({
       to,
@@ -130,6 +141,7 @@ export const sendExpiryReminders = onSchedule(
     const tenantsSnap = await db.collection("tenants").get();
 
     for (const tenant of tenantsSnap.docs) {
+      if ((tenant.get("accessUntil")?.toMillis() ?? 0) <= now.getTime()) continue;
       const membersSnap = await db
         .collection(`tenants/${tenant.id}/members`)
         .where("status", "==", "active")
@@ -138,7 +150,7 @@ export const sendExpiryReminders = onSchedule(
       for (const mDoc of membersSnap.docs) {
         const member = mDoc.data();
         const expiry = new Date(member.expiryDate);
-        if (expiry > now && expiry <= threeDaysAhead && member.phone) {
+        if (expiry > now && expiry <= threeDaysAhead && member.whatsappReminders === true && member.phone) {
           await postToWhatsAppCloudApi(
             String(member.phone),
             "gymflow_expiry_reminder",
@@ -151,7 +163,7 @@ export const sendExpiryReminders = onSchedule(
 );
 
 export const whatsappWebhook = onRequest(
-  { secrets: [whatsappVerifyToken] },
+  { secrets: [whatsappVerifyToken, whatsappAppSecret] },
   async (req, res) => {
     if (req.method === "GET") {
       const mode = req.query["hub.mode"];
@@ -166,6 +178,9 @@ export const whatsappWebhook = onRequest(
     }
 
     if (req.method === "POST") {
+      const actual = Buffer.from(req.get("x-hub-signature-256") ?? "");
+      const signature = Buffer.from("sha256=" + createHmac("sha256", whatsappAppSecret.value()).update(req.rawBody).digest("hex"));
+      if (actual.length !== signature.length || !timingSafeEqual(actual,signature)) { res.sendStatus(403); return; }
       await db.collection("whatsapp_webhook_events").add({
         payload: req.body,
         receivedAt: admin.firestore.FieldValue.serverTimestamp(),
@@ -178,44 +193,7 @@ export const whatsappWebhook = onRequest(
   }
 );
 
-export const revenuecatWebhook = onRequest(async (req, res) => {
-  if (req.method !== "POST") {
-    res.sendStatus(405);
-    return;
-  }
-  const event = req.body?.event as
-    | { app_user_id?: string; type?: string }
-    | undefined;
-  const tenantId = event?.app_user_id;
-  const eventType = event?.type ?? "";
-  if (!tenantId) {
-    res.status(400).send("Missing app_user_id");
-    return;
-  }
-
-  const activeEvents = new Set([
-    "INITIAL_PURCHASE",
-    "RENEWAL",
-    "UNCANCELLATION",
-    "PRODUCT_CHANGE",
-  ]);
-  const expiredEvents = new Set(["EXPIRATION", "BILLING_ISSUE"]);
-
-  let subscriptionStatus: string | null = null;
-  if (activeEvents.has(eventType)) subscriptionStatus = "active";
-  if (expiredEvents.has(eventType)) subscriptionStatus = "expired";
-
-  if (subscriptionStatus) {
-    await db.doc(`tenants/${tenantId}`).set(
-      {
-        subscriptionStatus,
-        subscriptionUpdatedAt: admin.firestore.FieldValue.serverTimestamp(),
-      },
-      { merge: true }
-    );
-  }
-  res.status(200).send("OK");
-});
+export * from "./workspaces";
 
 export const esslAdmsPush = onRequest(async (req, res) => {
   const sn = String(req.query.SN ?? "");
@@ -230,7 +208,7 @@ export const esslAdmsPush = onRequest(async (req, res) => {
   if (req.method === "POST" && req.query.table === "ATTLOG") {
     const deviceSnap = await db.doc(`devices/${sn}`).get();
     const tenantId = deviceSnap.data()?.tenantId as string | undefined;
-    if (!tenantId) {
+    if (!tenantId || !deviceSnap.get("deviceToken") || req.get("authorization") !== `Bearer ${deviceSnap.get("deviceToken")}`) {
       res.status(404).send("Unregistered device");
       return;
     }

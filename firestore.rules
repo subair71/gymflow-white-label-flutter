@@ -13,44 +13,51 @@ service cloud.firestore {
       return isSignedIn() && userDoc().tenantId == tenantId;
     }
 
+    function active(tenantId) {
+      return belongsToTenant(tenantId)
+        && get(/databases/$(database)/documents/tenants/$(tenantId)).data.accessUntil > request.time;
+    }
+
+    function ownMember(memberId) {
+      return userDoc().role == 'member' && userDoc().get('memberId', request.auth.uid) == memberId;
+    }
+
     function hasRole(tenantId, roles) {
-      return belongsToTenant(tenantId) && userDoc().role in roles;
+      return active(tenantId) && userDoc().role in roles;
     }
 
     match /users/{uid} {
-      allow read, create, update, delete: if isSignedIn() && request.auth.uid == uid;
-    }
-
-    match /devices/{serialNumber} {
-      allow read: if isSignedIn() && belongsToTenant(resource.data.tenantId);
-      allow create, update, delete: if isSignedIn() && hasRole(request.resource.data.tenantId, ['owner']);
+      allow get: if isSignedIn() && request.auth.uid == uid;
     }
 
     match /tenants/{tenantId} {
-      allow read: if isSignedIn();
-      allow create: if isSignedIn();
-      allow update, delete: if hasRole(tenantId, ['owner']);
+      allow get: if belongsToTenant(tenantId);
+      allow update: if hasRole(tenantId, ['owner']) && resource.data.ownerUid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'gymName', 'branchName', 'memberIdPrefix', 'primaryColorHex', 'primaryContainerColorHex', 'logoUrl'
+        ]);
 
       match /members/{memberId} {
         allow read: if hasRole(tenantId, ['owner', 'staff', 'trainer'])
-                    || (belongsToTenant(tenantId) && request.auth.uid == memberId);
+                    || (active(tenantId) && ownMember(memberId));
         allow write: if hasRole(tenantId, ['owner', 'staff']);
       }
 
       match /plans/{planId} {
-        allow read: if belongsToTenant(tenantId);
+        allow read: if active(tenantId);
         allow write: if hasRole(tenantId, ['owner', 'staff']);
       }
 
       match /attendance/{recordId} {
         allow read: if hasRole(tenantId, ['owner', 'staff', 'trainer'])
-                    || (belongsToTenant(tenantId) && resource.data.memberId == request.auth.uid);
+                    || (active(tenantId) && ownMember(resource.data.memberId));
         allow create: if hasRole(tenantId, ['owner', 'staff']);
+        allow update: if hasRole(tenantId, ['owner', 'staff']) && request.resource.data == resource.data;
       }
 
       match /payments/{paymentId} {
         allow read: if hasRole(tenantId, ['owner', 'staff'])
-                    || (belongsToTenant(tenantId) && resource.data.memberId == request.auth.uid);
+                    || (active(tenantId) && ownMember(resource.data.memberId));
         allow create, update: if hasRole(tenantId, ['owner', 'staff']);
       }
 
@@ -68,7 +75,7 @@ service cloud.firestore {
       }
 
       match /trainers/{trainerId} {
-        allow read: if belongsToTenant(tenantId);
+        allow read: if active(tenantId);
         allow write: if hasRole(tenantId, ['owner', 'staff']);
       }
 

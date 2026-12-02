@@ -77,8 +77,6 @@ class _TenantOnboardingScreenState
         slug: tenantId,
         primaryColor: _brandColor,
         primaryContainerColor: _brandColor.withValues(alpha: 0.85),
-        subscriptionStatus: 'trial',
-        trialEndsAt: DateTime.now().add(const Duration(days: 14)),
       );
 
       await ref.read(authRepositoryProvider).createTenantOwner(
@@ -88,7 +86,6 @@ class _TenantOnboardingScreenState
             tenantId: tenantId,
             tenantConfig: brandConfig.toJson(),
           );
-      ref.read(tenantBrandProvider.notifier).switchTenant(brandConfig);
       if (mounted) context.go('/overview');
     } catch (e) {
       if (mounted) {
@@ -294,9 +291,7 @@ class _TenantOnboardingScreenState
                     )
                   : const Icon(Icons.rocket_launch_outlined, size: 18),
               label: Text(
-                _saving
-                    ? 'Creating workspace...'
-                    : 'Start 14-Day Free Trial',
+                _saving ? 'Creating workspace...' : 'Start 14-Day Free Trial',
               ),
             ),
           ],

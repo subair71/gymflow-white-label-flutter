@@ -10,7 +10,6 @@ import 'package:image_picker/image_picker.dart';
 import '../../../../core/config/tenant_brand_config.dart';
 import '../../../../data/repositories/auth_repository.dart';
 import '../../../../core/widgets/status_badge.dart';
-import '../providers/admin_providers.dart';
 
 class GymSettingsScreen extends ConsumerStatefulWidget {
   const GymSettingsScreen({super.key});
@@ -110,9 +109,9 @@ class _GymSettingsScreenState extends ConsumerState<GymSettingsScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Delete Account?'),
+        title: const Text('Request account deletion?'),
         content: const Text(
-          'This permanently deletes your login profile from this device and Firebase. Gym member records remain intact for your team.',
+          'Submit a deletion request for your account and associated personal data. You will be signed out. Manage your Play subscription separately.',
         ),
         actions: [
           TextButton(
@@ -121,7 +120,7 @@ class _GymSettingsScreenState extends ConsumerState<GymSettingsScreen> {
           ),
           FilledButton(
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text('Delete'),
+            child: const Text('Submit request'),
           ),
         ],
       ),
@@ -142,8 +141,6 @@ class _GymSettingsScreenState extends ConsumerState<GymSettingsScreen> {
   @override
   Widget build(BuildContext context) {
     final brand = ref.watch(tenantBrandProvider);
-    final qrSync = ref.watch(dynamicQrDoorSyncProvider);
-    final biometricLock = ref.watch(biometricTurnstileLockProvider);
     final tt = Theme.of(context).textTheme;
     final cs = Theme.of(context).colorScheme;
 
@@ -154,14 +151,16 @@ class _GymSettingsScreenState extends ConsumerState<GymSettingsScreen> {
         children: [
           Card(
             child: ListTile(
-              leading: Icon(Icons.workspace_premium_outlined,
-                  color: cs.primary),
+              leading:
+                  Icon(Icons.workspace_premium_outlined, color: cs.primary),
               title: const Text('GymFlow Pro Subscription'),
-              subtitle: Text('Status: ${brand.subscriptionStatus.toUpperCase()}'),
+              subtitle:
+                  Text('Status: ${brand.subscriptionStatus.toUpperCase()}'),
               trailing: StatusBadge(
                 label: brand.hasActiveAccess ? 'ACTIVE' : 'UPGRADE',
-                tone:
-                    brand.hasActiveAccess ? BadgeTone.success : BadgeTone.warning,
+                tone: brand.hasActiveAccess
+                    ? BadgeTone.success
+                    : BadgeTone.warning,
               ),
               onTap: () => context.push('/subscribe'),
             ),
@@ -247,78 +246,10 @@ class _GymSettingsScreenState extends ConsumerState<GymSettingsScreen> {
             ),
           ),
           const SizedBox(height: 16),
-          Text('Demo tenant presets (Live Preview)', style: tt.titleLarge),
-          const SizedBox(height: 8),
-          Card(
-            child: Column(
-              children: [
-                RadioListTile<String>(
-                  value: TenantBrandConfig.ultimateFitness.tenantId,
-                  groupValue: brand.tenantId,
-                  title: const Text('Ultimate Fitness Kunnamkulam'),
-                  subtitle: const Text('Signal Crimson (#A1000C) · INR (₹)'),
-                  onChanged: (_) => ref
-                      .read(tenantBrandProvider.notifier)
-                      .switchTenant(TenantBrandConfig.ultimateFitness),
-                ),
-                const Divider(height: 1),
-                RadioListTile<String>(
-                  value: TenantBrandConfig.ironPeakDubai.tenantId,
-                  groupValue: brand.tenantId,
-                  title: const Text('IronPeak Athletics Dubai'),
-                  subtitle: const Text('Cobalt Blue (#00508B) · AED'),
-                  onChanged: (_) => ref
-                      .read(tenantBrandProvider.notifier)
-                      .switchTenant(TenantBrandConfig.ironPeakDubai),
-                ),
-                const Divider(height: 1),
-                RadioListTile<String>(
-                  value: TenantBrandConfig.emeraldCore.tenantId,
-                  groupValue: brand.tenantId,
-                  title: const Text('Emerald Core Gym Kochi'),
-                  subtitle: const Text('Athletic Green (#15803D) · INR (₹)'),
-                  onChanged: (_) => ref
-                      .read(tenantBrandProvider.notifier)
-                      .switchTenant(TenantBrandConfig.emeraldCore),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 16),
-          Text('Appearance & access control', style: tt.titleLarge),
-          const SizedBox(height: 8),
-          Card(
-            child: Column(
-              children: [
-                SwitchListTile(
-                  title: const Text('Dark mode'),
-                  subtitle: const Text('Switch between light & dark surface'),
-                  value: brand.isDarkMode,
-                  onChanged: (v) =>
-                      ref.read(tenantBrandProvider.notifier).toggleDarkMode(v),
-                ),
-                const Divider(height: 1),
-                SwitchListTile(
-                  title: const Text('Dynamic QR door sync'),
-                  subtitle: const Text('Refresh pass every 5 minutes'),
-                  value: qrSync,
-                  onChanged: (v) => ref
-                      .read(dynamicQrDoorSyncProvider.notifier)
-                      .state = v,
-                ),
-                const Divider(height: 1),
-                SwitchListTile(
-                  title: const Text('Biometric turnstile lock'),
-                  subtitle: const Text('Block entry when dues > 3 days'),
-                  value: biometricLock,
-                  onChanged: (v) => ref
-                      .read(biometricTurnstileLockProvider.notifier)
-                      .state = v,
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 16),
+          ListTile(
+              leading: const Icon(Icons.person_add),
+              title: const Text('Invite staff or trainer'),
+              onTap: () => context.push('/invite')),
           Text('Account', style: tt.titleLarge),
           const SizedBox(height: 8),
           Card(
@@ -329,7 +260,7 @@ class _GymSettingsScreenState extends ConsumerState<GymSettingsScreen> {
                   title: const Text('Sign out'),
                   onTap: () async {
                     await ref.read(authRepositoryProvider).signOut();
-                    if (mounted) context.go('/login');
+                    if (context.mounted) context.go('/login');
                   },
                 ),
                 const Divider(height: 1),
@@ -339,7 +270,8 @@ class _GymSettingsScreenState extends ConsumerState<GymSettingsScreen> {
                     'Delete my account',
                     style: TextStyle(color: cs.error),
                   ),
-                  subtitle: const Text('Required for Google Play compliance'),
+                  subtitle: const Text(
+                      'Request deletion of your account and personal data'),
                   onTap: _confirmDeleteAccount,
                 ),
               ],

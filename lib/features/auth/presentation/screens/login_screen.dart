@@ -18,7 +18,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
   final _emailCtrl = TextEditingController();
   final _passwordCtrl = TextEditingController();
-  final _gymCodeCtrl = TextEditingController();
   bool _loading = false;
   bool _obscurePassword = true;
   String? _error;
@@ -27,7 +26,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   void dispose() {
     _emailCtrl.dispose();
     _passwordCtrl.dispose();
-    _gymCodeCtrl.dispose();
     super.dispose();
   }
 
@@ -38,45 +36,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       _error = null;
     });
     try {
-      final profile = await ref.read(authRepositoryProvider).signIn(
-            email: _emailCtrl.text.trim(),
-            password: _passwordCtrl.text,
-          );
-      if (!mounted) return;
-      if (profile == null) {
-        setState(() => _error = 'Account profile not found in Firestore.');
-        return;
-      }
-      if (profile.tenantId.isNotEmpty) {
-        await ref
-            .read(tenantBrandProvider.notifier)
-            .loadTenantFromFirestore(profile.tenantId);
-      }
-      if (!mounted) return;
-      final brand = ref.read(tenantBrandProvider);
-      if (profile.role == 'member') {
-        context.go('/member-portal');
-      } else if (!brand.hasActiveAccess) {
-        context.go('/subscribe');
-      } else {
-        context.go('/overview');
-      }
+      await ref
+          .read(authRepositoryProvider)
+          .signIn(email: _emailCtrl.text, password: _passwordCtrl.text);
     } catch (e) {
       if (mounted) setState(() => _error = e.toString());
     } finally {
       if (mounted) setState(() => _loading = false);
-    }
-  }
-
-  Future<void> _loadGymByCode() async {
-    final code = _gymCodeCtrl.text.trim().toLowerCase();
-    if (code.isEmpty) return;
-    await ref.read(tenantBrandProvider.notifier).loadTenantFromFirestore(code);
-    if (mounted) {
-      final brand = ref.read(tenantBrandProvider);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Loaded ${brand.gymName} branding')),
-      );
     }
   }
 
@@ -165,31 +131,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   const SizedBox(height: 14),
                   Card(
                     child: Padding(
-                      padding: const EdgeInsets.all(14),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: TextField(
-                              controller: _gymCodeCtrl,
-                              decoration: const InputDecoration(
-                                labelText: 'Join with Gym Code',
-                                hintText: 'e.g., ironpulse',
-                                prefixIcon: Icon(Icons.qr_code_2_outlined),
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          OutlinedButton(
-                            onPressed: _loadGymByCode,
-                            child: const Text('Apply'),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 14),
-                  Card(
-                    child: Padding(
                       padding: const EdgeInsets.all(20),
                       child: Form(
                         key: _formKey,
@@ -210,10 +151,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                 labelText: 'Email',
                                 prefixIcon: Icon(Icons.email_outlined),
                               ),
-                              validator: (v) =>
-                                  (v == null || !v.contains('@'))
-                                      ? 'Enter a valid email'
-                                      : null,
+                              validator: (v) => (v == null || !v.contains('@'))
+                                  ? 'Enter a valid email'
+                                  : null,
                             ),
                             const SizedBox(height: 14),
                             TextFormField(
@@ -277,7 +217,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                       ),
                                     )
                                   : const Icon(Icons.login_rounded, size: 18),
-                              label: Text(_loading ? 'Signing in...' : 'Sign In'),
+                              label:
+                                  Text(_loading ? 'Signing in...' : 'Sign In'),
                             ),
                           ],
                         ),
@@ -285,6 +226,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     ),
                   ),
                   const SizedBox(height: 14),
+                  TextButton(
+                      onPressed: () => context.push('/join'),
+                      child: const Text('Join with an invitation')),
                   OutlinedButton.icon(
                     onPressed: () => context.push('/onboarding'),
                     icon: const Icon(Icons.add_business_outlined, size: 18),

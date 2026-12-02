@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
@@ -32,13 +33,23 @@ class SyncQueueService {
   bool _isSyncing = false;
 
   void startListening() {
-    _sub?.cancel();
+    if (_sub != null) {
+      _tryFlush();
+      return;
+    }
+    _tryFlush();
     _sub = _connectivity.onConnectivityChanged.listen((results) {
       final hasNetwork = results.any((r) => r != ConnectivityResult.none);
       if (hasNetwork) {
-        flushQueue();
+        _tryFlush();
       }
     });
+  }
+
+  Future<void> _tryFlush() async {
+    try {
+      await flushQueue();
+    } on FirebaseException {/* Keep pending writes for the next connection. */}
   }
 
   Future<void> flushQueue() async {
@@ -50,6 +61,12 @@ class SyncQueueService {
         final id = op['id'] as String;
         final type = op['type'] as String;
         final tenantId = op['tenantId'] as String;
+        final uid = FirebaseAuth.instance.currentUser?.uid;
+        if (uid == null ||
+            _cache.activeTenantId != tenantId ||
+            (op['uid'] != null && op['uid'] != uid)) {
+          continue;
+        }
         final payload = Map<String, dynamic>.from(op['payload'] as Map);
 
         if (type == 'attendance_checkin') {

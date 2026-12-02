@@ -1,5 +1,10 @@
 include: package:flutter_lints/flutter.yaml
 
+analyzer:
+  exclude:
+    - gymflow_white_label_flutter/**
+    - build/**
+
 linter:
   rules:
     prefer_const_constructors: true

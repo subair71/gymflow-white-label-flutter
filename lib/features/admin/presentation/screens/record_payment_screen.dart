@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../core/cache/local_cache_service.dart';
+import '../../../../core/router/workspace_session.dart';
 import '../../../../core/config/tenant_brand_config.dart';
 import '../../../../data/repositories/payment_repository.dart';
 
@@ -24,9 +24,9 @@ class RecordPaymentScreen extends ConsumerStatefulWidget {
 }
 
 class _RecordPaymentScreenState extends ConsumerState<RecordPaymentScreen> {
-  final _amountCtrl = TextEditingController(text: '299');
+  final _amountCtrl = TextEditingController();
   String _method = 'card';
-  bool _sendReceipt = true;
+  bool _sendReceipt = false;
   bool _submitting = false;
 
   @override
@@ -37,30 +37,41 @@ class _RecordPaymentScreenState extends ConsumerState<RecordPaymentScreen> {
 
   Future<void> _submit() async {
     final amount = double.tryParse(_amountCtrl.text.trim()) ?? 0;
-    if (amount <= 0) return;
+    if (!amount.isFinite || amount <= 0) {
+      ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Enter a positive amount.')));
+      return;
+    }
     setState(() => _submitting = true);
     try {
-      final tenantId = LocalCacheService.instance.activeTenantId ?? 'demo';
+      final tenantId = ref.read(workspaceSessionProvider).tenantId!;
       final brand = ref.read(tenantBrandProvider);
-      final invoiceId =
-          await ref.read(paymentRepositoryProvider).recordPaymentAndExtendMember(
-                tenantId: tenantId,
-                memberId: widget.memberId,
-                memberName: widget.memberName,
-                memberPhone: widget.memberPhone,
-                planId: 'monthly_standard',
-                planName: 'Monthly Standard',
-                amount: amount,
-                currency: brand.currencySymbol.trim(),
-                method: _method,
-                durationDays: 30,
-                sendWhatsAppReceipt: _sendReceipt,
-              );
+      final invoiceId = await ref
+          .read(paymentRepositoryProvider)
+          .recordPaymentAndExtendMember(
+            tenantId: tenantId,
+            memberId: widget.memberId,
+            memberName: widget.memberName,
+            memberPhone: widget.memberPhone,
+            planId: 'monthly_standard',
+            planName: 'Monthly Standard',
+            amount: amount,
+            currency: brand.currencySymbol.trim(),
+            method: _method,
+            durationDays: 30,
+            sendWhatsAppReceipt: _sendReceipt,
+          );
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text('Payment recorded · Invoice $invoiceId')),
         );
         context.pop();
+      }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+            content: Text(
+                'Payment could not be recorded. Check the connection and retry.')));
       }
     } finally {
       if (mounted) setState(() => _submitting = false);
@@ -164,8 +175,7 @@ class _RecordPaymentScreenState extends ConsumerState<RecordPaymentScreen> {
                             avatar: Icon(m.$3, size: 16),
                             label: Text(m.$2),
                             selected: _method == m.$1,
-                            onSelected: (_) =>
-                                setState(() => _method = m.$1),
+                            onSelected: (_) => setState(() => _method = m.$1),
                           ),
                         )
                         .toList(),

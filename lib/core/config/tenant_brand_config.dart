@@ -42,7 +42,7 @@ class TenantBrandConfig {
   bool get hasActiveAccess {
     if (subscriptionStatus == 'active') return true;
     if (subscriptionStatus == 'trial') {
-      if (trialEndsAt == null) return true;
+      if (trialEndsAt == null) return false;
       return trialEndsAt!.isAfter(DateTime.now());
     }
     return false;
@@ -167,14 +167,8 @@ class TenantBrandConfig {
 class TenantBrandNotifier extends Notifier<TenantBrandConfig> {
   @override
   TenantBrandConfig build() {
-    final activeId = LocalCacheService.instance.activeTenantId;
-    if (activeId != null) {
-      final cached = LocalCacheService.instance.getCachedTenantBrand(activeId);
-      if (cached != null) {
-        return TenantBrandConfig.fromJson(cached);
-      }
-    }
-    return TenantBrandConfig.ultimateFitness;
+    return TenantBrandConfig.fromJson(
+        {'gymName': 'GymFlow', 'tenantId': '', 'memberIdPrefix': 'GF'});
   }
 
   void switchTenant(TenantBrandConfig config) {
@@ -215,13 +209,20 @@ class TenantBrandNotifier extends Notifier<TenantBrandConfig> {
   }
 
   Future<void> saveCustomBrand(TenantBrandConfig updated) async {
-    state = updated.copyWith(isDarkMode: state.isDarkMode);
-    await LocalCacheService.instance.setActiveTenantId(updated.tenantId);
-    await LocalCacheService.instance
-        .cacheTenantBrand(updated.tenantId, updated.toJson());
+    final values = updated.toJson();
     await FirebaseFirestore.instance
         .doc(FirestorePaths.tenant(updated.tenantId))
-        .set(updated.toJson(), SetOptions(merge: true));
+        .update({
+      for (final key in [
+        'gymName',
+        'branchName',
+        'memberIdPrefix',
+        'primaryColorHex',
+        'primaryContainerColorHex',
+        'logoUrl'
+      ])
+        key: values[key],
+    });
   }
 }
 
