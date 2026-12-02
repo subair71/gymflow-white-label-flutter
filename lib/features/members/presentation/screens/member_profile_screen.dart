@@ -66,6 +66,11 @@ class MemberProfileScreen extends ConsumerWidget {
                           'memberPhone': member.phone
                         }).toString()),
                 child: const Text('Record membership payment')),
+          if (['owner', 'trainer']
+              .contains(ref.watch(workspaceSessionProvider).role))
+            OutlinedButton(
+                onPressed: () => context.push('/coaching/${member.id}'),
+                child: const Text('Coaching program')),
           if (ref.watch(workspaceSessionProvider).role == 'owner')
             TextButton(
                 onPressed: () => context.push(Uri(

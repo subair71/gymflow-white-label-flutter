@@ -34,6 +34,9 @@ class WorkspaceAccount extends ConsumerWidget {
             TextButton(
                 onPressed: () => context.go('/overview'),
                 child: const Text('Open gym')),
+          TextButton(
+              onPressed: () => context.push('/designs'),
+              child: const Text('Explore GymFlow designs')),
           const PrivacyPolicyLink(),
           TextButton(
               onPressed: () => ref.read(authRepositoryProvider).signOut(),

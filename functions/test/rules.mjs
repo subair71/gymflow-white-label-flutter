@@ -57,7 +57,13 @@ try {
   await assertFails(
     setDoc(doc(member, "tenants/a/attendance/r2"), { memberId: "m" }),
   );
-  console.log("10 tenant access checks passed");
+  const sample = {type:"set",name:"Cable row",amount:30,reps:10,unit:"kg",recordedAt:Timestamp.now()};
+  await assertSucceeds(setDoc(doc(member,"tenants/a/members/m/trainingJournal/set1"),sample));
+  await assertFails(getDoc(doc(staff,"tenants/a/members/m/trainingJournal/set1")));
+  await assertFails(setDoc(doc(member,"tenants/a/members/other/trainingJournal/set1"),sample));
+  await assertFails(setDoc(doc(member,"tenants/a/classes/test/roster/m"),{status:"booked"}));
+  await assertFails(setDoc(doc(member,"tenants/a/facilityAssets/a"),{kind:"stock"}));
+  console.log("Tenant, member privacy, roster and facility access checks passed.");
 } finally {
   await env.cleanup();
 }

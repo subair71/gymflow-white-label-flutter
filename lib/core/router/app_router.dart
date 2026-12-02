@@ -1,3 +1,10 @@
+import '../../features/memberships/presentation/manage_plans.dart';
+import '../../features/insights/presentation/gym_report_screen.dart';
+import '../../features/coaching/presentation/coaching_screen.dart';
+import '../../features/facilities/presentation/facilities_screen.dart';
+import '../../features/design_preview/presentation/design_preview.dart';
+import '../../features/training/presentation/training_screen.dart';
+import '../../features/classes/presentation/class_schedule.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -62,10 +69,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: '/subscribe',
         builder: (_, __) => const SubscriptionPaywallScreen(),
       ),
+      GoRoute(path: '/designs', builder: (_, __) => const DesignPreview()),
       GoRoute(
-        path: '/member-portal',
-        builder: (_, __) => const MemberDigitalPassScreen(),
-      ),
+          path: '/designs/:id',
+          builder: (_, s) => DesignPreview(id: s.pathParameters['id'])),
       ShellRoute(
         navigatorKey: _shellNavigatorKey,
         builder: (context, state, child) => AppShell(
@@ -73,6 +80,39 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           child: child,
         ),
         routes: [
+          GoRoute(
+              path: '/membership-plans',
+              builder: (_, __) => const ManagePlans()),
+          GoRoute(
+            path: '/member-portal',
+            builder: (_, __) => const MemberDigitalPassScreen(),
+          ),
+          GoRoute(
+            path: '/members/new',
+            builder: (_, __) => const AddEditMemberScreen(),
+          ),
+          GoRoute(
+            path: '/members/:id',
+            builder: (_, state) => MemberProfileScreen(
+              memberId: state.pathParameters['id'] ?? '',
+            ),
+          ),
+          GoRoute(
+              path: '/coaching', builder: (_, __) => const CoachingScreen()),
+          GoRoute(
+              path: '/coaching/:member',
+              builder: (_, s) =>
+                  CoachingScreen(member: s.pathParameters['member'])),
+          GoRoute(
+              path: '/performance',
+              builder: (_, __) => const GymReportScreen()),
+          GoRoute(
+              path: '/facilities',
+              builder: (_, __) => const FacilitiesScreen()),
+          GoRoute(
+              path: '/training', builder: (_, __) => const TrainingScreen()),
+          GoRoute(path: '/rest', builder: (_, __) => const RestTimerScreen()),
+          GoRoute(path: '/classes', builder: (_, __) => const ClassSchedule()),
           GoRoute(
             path: '/overview',
             builder: (_, __) => const OverviewScreen(),
@@ -98,16 +138,6 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/notifications',
         builder: (_, __) => const NotificationsScreen(),
-      ),
-      GoRoute(
-        path: '/members/new',
-        builder: (_, __) => const AddEditMemberScreen(),
-      ),
-      GoRoute(
-        path: '/members/:id',
-        builder: (_, state) => MemberProfileScreen(
-          memberId: state.pathParameters['id'] ?? '',
-        ),
       ),
       GoRoute(
         path: '/member/pass',

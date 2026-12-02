@@ -1,3 +1,4 @@
+import '../widgets/fitness_layout.dart';
 import 'package:flutter/material.dart';
 import '../config/tenant_brand_config.dart';
 import 'app_colors.dart';
@@ -86,8 +87,7 @@ class AppTheme {
         isDark ? AppColors.darkSurfaceLow : AppColors.lightSurfaceLowest;
     final inputFill =
         isDark ? AppColors.darkSurfaceLow : AppColors.lightSurfaceLowest;
-    final buttonBg =
-        isDark ? brand.primaryContainerColor : brand.primaryColor;
+    final buttonBg = isDark ? brand.primaryContainerColor : brand.primaryColor;
 
     final textTheme = TextTheme(
       displaySmall: AppTypography.displayLg(onSurface),
@@ -124,8 +124,8 @@ class AppTheme {
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: buttonBg,
-          foregroundColor: Colors.white,
+          backgroundColor: isDark ? buttonBg : volt,
+          foregroundColor: isDark ? Colors.white : forest,
           minimumSize: const Size(0, 48),
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
           shape: RoundedRectangleBorder(
@@ -184,8 +184,7 @@ class AppTheme {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(14),
         ),
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,

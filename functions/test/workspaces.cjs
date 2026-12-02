@@ -55,7 +55,7 @@ async function main() {
     "Workspace onboarding, role invitations, retry, expiry and deletion request checks passed.",
   );
 }
-main().catch((e) => {
+main().then(() => require("./class-bookings.cjs")()).catch((e) => {
   console.error(e);
   process.exitCode = 1;
 });

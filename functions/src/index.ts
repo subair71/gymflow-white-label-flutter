@@ -237,3 +237,5 @@ export const esslAdmsPush = onRequest(async (req, res) => {
   }
   res.status(200).send("OK");
 });
+
+export { changeClassBooking, releaseClassOffers } from "./classes";

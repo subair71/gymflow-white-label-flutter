@@ -1,0 +1,3338 @@
+[
+  {
+    "id": "login",
+    "title": "Account sign in",
+    "role": "All roles",
+    "chapter": "Entry & invitations",
+    "status": "Current flow",
+    "blocks": [
+      {
+        "kind": "photo",
+        "label": "0",
+        "value": "Forte Athletics · Thrissur"
+      },
+      {
+        "kind": "f",
+        "label": "Email",
+        "value": "owner@example.test"
+      },
+      {
+        "kind": "f",
+        "label": "Password",
+        "value": "••••••••••"
+      },
+      {
+        "kind": "b",
+        "label": "Sign in",
+        "value": ""
+      },
+      {
+        "kind": "s",
+        "label": "Join with an invitation",
+        "value": ""
+      },
+      {
+        "kind": "s",
+        "label": "Register a new gym",
+        "value": ""
+      },
+      {
+        "kind": "t",
+        "label": "Privacy policy",
+        "value": ""
+      }
+    ],
+    "related": [
+      "loading",
+      "setup",
+      "join"
+    ]
+  },
+  {
+    "id": "loading",
+    "title": "Opening your gym",
+    "role": "All roles",
+    "chapter": "Entry & invitations",
+    "status": "Current flow",
+    "blocks": [
+      {
+        "kind": "load",
+        "label": "",
+        "value": ""
+      },
+      {
+        "kind": "h",
+        "label": "Loading workspace",
+        "value": ""
+      },
+      {
+        "kind": "m",
+        "label": "Checking account and gym access",
+        "value": ""
+      }
+    ],
+    "related": [
+      "overview",
+      "trainer",
+      "memberpass"
+    ]
+  },
+  {
+    "id": "account",
+    "title": "Your workspace",
+    "role": "Signed-in user",
+    "chapter": "Entry & invitations",
+    "status": "Current flow",
+    "blocks": [
+      {
+        "kind": "m",
+        "label": "Create a gym or accept an invitation from your gym owner.",
+        "value": ""
+      },
+      {
+        "kind": "b",
+        "label": "Create gym",
+        "value": ""
+      },
+      {
+        "kind": "s",
+        "label": "Accept invitation",
+        "value": ""
+      },
+      {
+        "kind": "t",
+        "label": "Privacy policy",
+        "value": ""
+      },
+      {
+        "kind": "t",
+        "label": "Sign out",
+        "value": ""
+      },
+      {
+        "kind": "t",
+        "label": "Request account deletion",
+        "value": ""
+      }
+    ],
+    "related": [
+      "setup",
+      "join",
+      "privacy"
+    ]
+  },
+  {
+    "id": "setup",
+    "title": "Gym branding",
+    "role": "New owner",
+    "chapter": "Entry & invitations",
+    "status": "Current flow",
+    "blocks": [
+      {
+        "kind": "f",
+        "label": "Gym brand name",
+        "value": "Forte Fitness"
+      },
+      {
+        "kind": "f",
+        "label": "Gym code",
+        "value": "forte-fitness"
+      },
+      {
+        "kind": "f",
+        "label": "Member ID prefix",
+        "value": "FF"
+      },
+      {
+        "kind": "f",
+        "label": "Primary branch",
+        "value": "Thrissur Main"
+      },
+      {
+        "kind": "color",
+        "label": "",
+        "value": ""
+      },
+      {
+        "kind": "chips",
+        "label": "INR / AED / USD / GBP / SAR",
+        "value": ""
+      }
+    ],
+    "related": [
+      "trial",
+      "brand"
+    ]
+  },
+  {
+    "id": "trial",
+    "title": "14-day free trial",
+    "role": "New owner",
+    "chapter": "Entry & invitations",
+    "status": "Current flow",
+    "blocks": [
+      {
+        "kind": "f",
+        "label": "Owner full name",
+        "value": "Maya Nair"
+      },
+      {
+        "kind": "f",
+        "label": "Owner email",
+        "value": "owner@example.test"
+      },
+      {
+        "kind": "f",
+        "label": "Password",
+        "value": "••••••••••"
+      },
+      {
+        "kind": "m",
+        "label": "One card-free trial for this gym.",
+        "value": ""
+      },
+      {
+        "kind": "b",
+        "label": "Start 14-day free trial",
+        "value": ""
+      }
+    ],
+    "related": [
+      "overview",
+      "plans"
+    ]
+  },
+  {
+    "id": "invite",
+    "title": "Invite to gym",
+    "role": "Owner",
+    "chapter": "Entry & invitations",
+    "status": "Current flow",
+    "blocks": [
+      {
+        "kind": "chips",
+        "label": "Staff / Trainer",
+        "value": ""
+      },
+      {
+        "kind": "h",
+        "label": "Access role",
+        "value": "Trainer"
+      },
+      {
+        "kind": "m",
+        "label": "This invitation assigns the recipient to this gym.",
+        "value": ""
+      },
+      {
+        "kind": "b",
+        "label": "Create single-use invitation",
+        "value": ""
+      }
+    ],
+    "related": [
+      "issued",
+      "memberinvite",
+      "trainer"
+    ]
+  },
+  {
+    "id": "issued",
+    "title": "Invitation ready",
+    "role": "Owner",
+    "chapter": "Entry & invitations",
+    "status": "Current flow",
+    "blocks": [
+      {
+        "kind": "h",
+        "label": "Trainer invitation",
+        "value": "Single use"
+      },
+      {
+        "kind": "code",
+        "label": "PREVIEW–CODE",
+        "value": ""
+      },
+      {
+        "kind": "m",
+        "label": "Share privately with the intended recipient. Valid for 24 hours.",
+        "value": ""
+      },
+      {
+        "kind": "b",
+        "label": "Copy invitation",
+        "value": ""
+      }
+    ],
+    "related": [
+      "join",
+      "invite"
+    ]
+  },
+  {
+    "id": "join",
+    "title": "Join your gym",
+    "role": "Staff · trainer · member",
+    "chapter": "Entry & invitations",
+    "status": "Current flow",
+    "blocks": [
+      {
+        "kind": "f",
+        "label": "Email",
+        "value": "guest@example.test"
+      },
+      {
+        "kind": "f",
+        "label": "Password",
+        "value": "••••••••••"
+      },
+      {
+        "kind": "f",
+        "label": "Invitation code",
+        "value": "PREVIEW–CODE"
+      },
+      {
+        "kind": "b",
+        "label": "Accept invitation",
+        "value": ""
+      }
+    ],
+    "related": [
+      "overview",
+      "trainer",
+      "memberpass"
+    ]
+  },
+  {
+    "id": "overview",
+    "title": "Overview",
+    "role": "Owner · staff",
+    "chapter": "Desk & member records",
+    "status": "Current flow",
+    "blocks": [
+      {
+        "kind": "photo",
+        "label": "0",
+        "value": "Forte Athletics · Thrissur"
+      },
+      {
+        "kind": "metric",
+        "label": "24",
+        "value": "members"
+      },
+      {
+        "kind": "r",
+        "label": "Nisha Ali",
+        "value": "Monthly Standard · due 05 Dec"
+      },
+      {
+        "kind": "r",
+        "label": "Dev Roy",
+        "value": "Monthly Standard · overdue"
+      },
+      {
+        "kind": "h",
+        "label": "Recent check-ins",
+        "value": ""
+      },
+      {
+        "kind": "r",
+        "label": "Riya Shah",
+        "value": "QR · 08:42"
+      },
+      {
+        "kind": "b",
+        "label": "Add member",
+        "value": ""
+      }
+    ],
+    "related": [
+      "directory",
+      "scan",
+      "newmember"
+    ]
+  },
+  {
+    "id": "directory",
+    "title": "Members",
+    "role": "Owner · staff · trainer",
+    "chapter": "Desk & member records",
+    "status": "Current flow",
+    "blocks": [
+      {
+        "kind": "f",
+        "label": "Search",
+        "value": "Name, ID or phone"
+      },
+      {
+        "kind": "chips",
+        "label": "All / Active / Expiring / Overdue",
+        "value": ""
+      },
+      {
+        "kind": "r",
+        "label": "Riya Shah",
+        "value": "Monthly Standard · Active"
+      },
+      {
+        "kind": "r",
+        "label": "Nisha Ali",
+        "value": "Monthly Standard · Expiring"
+      },
+      {
+        "kind": "r",
+        "label": "Dev Roy",
+        "value": "Monthly Standard · Overdue"
+      }
+    ],
+    "related": [
+      "profile",
+      "newmember",
+      "trainer"
+    ]
+  },
+  {
+    "id": "nomatch",
+    "title": "Members",
+    "role": "Owner · staff · trainer",
+    "chapter": "Desk & member records",
+    "status": "Current flow",
+    "blocks": [
+      {
+        "kind": "f",
+        "label": "Search",
+        "value": "Noah Example"
+      },
+      {
+        "kind": "chips",
+        "label": "All / Active / Expiring / Overdue",
+        "value": ""
+      },
+      {
+        "kind": "empty",
+        "label": "No matching members.",
+        "value": ""
+      }
+    ],
+    "related": [
+      "directory",
+      "newmember"
+    ]
+  },
+  {
+    "id": "newmember",
+    "title": "Add new member",
+    "role": "Owner · staff",
+    "chapter": "Desk & member records",
+    "status": "Current flow",
+    "blocks": [
+      {
+        "kind": "f",
+        "label": "Full name",
+        "value": "Riya Shah"
+      },
+      {
+        "kind": "f",
+        "label": "WhatsApp phone",
+        "value": "+91 ••••• ••014"
+      },
+      {
+        "kind": "f",
+        "label": "Email (optional)",
+        "value": "riya@example.test"
+      },
+      {
+        "kind": "toggle",
+        "label": "Expiry reminders",
+        "value": "Off"
+      },
+      {
+        "kind": "toggle",
+        "label": "Send WhatsApp welcome",
+        "value": "Off"
+      },
+      {
+        "kind": "b",
+        "label": "Create member",
+        "value": ""
+      }
+    ],
+    "related": [
+      "profile",
+      "consent"
+    ]
+  },
+  {
+    "id": "consent",
+    "title": "WhatsApp options",
+    "role": "Owner · staff",
+    "chapter": "Desk & member records",
+    "status": "Current flow",
+    "blocks": [
+      {
+        "kind": "r",
+        "label": "Riya Shah",
+        "value": "New member"
+      },
+      {
+        "kind": "toggle",
+        "label": "Agreed to expiry reminders",
+        "value": "On"
+      },
+      {
+        "kind": "toggle",
+        "label": "Send WhatsApp welcome",
+        "value": "On"
+      },
+      {
+        "kind": "m",
+        "label": "Welcome and expiry notices have separate controls.",
+        "value": ""
+      },
+      {
+        "kind": "b",
+        "label": "Create member",
+        "value": ""
+      }
+    ],
+    "related": [
+      "newmember",
+      "payment",
+      "reminders"
+    ]
+  },
+  {
+    "id": "profile",
+    "title": "Riya Shah",
+    "role": "Owner · staff",
+    "chapter": "Desk & member records",
+    "status": "Current flow",
+    "blocks": [
+      {
+        "kind": "photo",
+        "label": "0",
+        "value": "Forte Athletics · Thrissur"
+      },
+      {
+        "kind": "r",
+        "label": "Riya Shah",
+        "value": "Member ID · mem_…014"
+      },
+      {
+        "kind": "h",
+        "label": "Monthly Standard",
+        "value": "Active"
+      },
+      {
+        "kind": "r",
+        "label": "Contact",
+        "value": "+91 ••••• ••014"
+      },
+      {
+        "kind": "r",
+        "label": "Expiry",
+        "value": "01 Jan 2027"
+      },
+      {
+        "kind": "b",
+        "label": "Record membership payment",
+        "value": ""
+      },
+      {
+        "kind": "s",
+        "label": "Digital pass",
+        "value": ""
+      }
+    ],
+    "related": [
+      "payment",
+      "memberinvite",
+      "deskpass"
+    ]
+  },
+  {
+    "id": "memberinvite",
+    "title": "Invite Riya",
+    "role": "Owner",
+    "chapter": "Desk & member records",
+    "status": "Current flow",
+    "blocks": [
+      {
+        "kind": "r",
+        "label": "Riya Shah",
+        "value": "Monthly Standard"
+      },
+      {
+        "kind": "h",
+        "label": "Role",
+        "value": "Member"
+      },
+      {
+        "kind": "m",
+        "label": "This invitation is bound to the selected member record.",
+        "value": ""
+      },
+      {
+        "kind": "b",
+        "label": "Create single-use invitation",
+        "value": ""
+      },
+      {
+        "kind": "s",
+        "label": "Copy issued invitation",
+        "value": ""
+      }
+    ],
+    "related": [
+      "join",
+      "memberpass"
+    ]
+  },
+  {
+    "id": "trainer",
+    "title": "Member directory",
+    "role": "Trainer",
+    "chapter": "Desk & member records",
+    "status": "Current flow",
+    "blocks": [
+      {
+        "kind": "f",
+        "label": "Search",
+        "value": "Member name or phone"
+      },
+      {
+        "kind": "chips",
+        "label": "All / Active / Expiring / Overdue",
+        "value": ""
+      },
+      {
+        "kind": "r",
+        "label": "Riya Shah",
+        "value": "Monthly Standard · Active"
+      },
+      {
+        "kind": "r",
+        "label": "Nisha Ali",
+        "value": "Monthly Standard · Expiring"
+      }
+    ],
+    "related": [
+      "trainerprofile",
+      "deskpass"
+    ]
+  },
+  {
+    "id": "trainerprofile",
+    "title": "Riya Shah",
+    "role": "Trainer",
+    "chapter": "Desk & member records",
+    "status": "Current flow",
+    "blocks": [
+      {
+        "kind": "r",
+        "label": "Riya Shah",
+        "value": "Member ID · mem_…014"
+      },
+      {
+        "kind": "h",
+        "label": "Membership",
+        "value": "Active"
+      },
+      {
+        "kind": "r",
+        "label": "Plan",
+        "value": "Monthly Standard"
+      },
+      {
+        "kind": "r",
+        "label": "Expires",
+        "value": "01 Jan 2027"
+      },
+      {
+        "kind": "b",
+        "label": "Digital pass",
+        "value": ""
+      }
+    ],
+    "related": [
+      "deskpass",
+      "account"
+    ]
+  },
+  {
+    "id": "memberpass",
+    "title": "Member pass",
+    "role": "Member",
+    "chapter": "Passes & attendance",
+    "status": "Current flow",
+    "blocks": [
+      {
+        "kind": "r",
+        "label": "Riya Shah",
+        "value": "Monthly Standard"
+      },
+      {
+        "kind": "qr",
+        "label": "",
+        "value": ""
+      },
+      {
+        "kind": "r",
+        "label": "Valid until",
+        "value": "01 Jan 2027"
+      },
+      {
+        "kind": "t",
+        "label": "Member ID · mem_…014",
+        "value": ""
+      }
+    ],
+    "related": [
+      "scan",
+      "inactive",
+      "privacy"
+    ]
+  },
+  {
+    "id": "deskpass",
+    "title": "Digital pass",
+    "role": "Owner · staff · trainer",
+    "chapter": "Passes & attendance",
+    "status": "Current flow",
+    "blocks": [
+      {
+        "kind": "r",
+        "label": "Riya Shah",
+        "value": "Monthly Standard"
+      },
+      {
+        "kind": "qr",
+        "label": "",
+        "value": ""
+      },
+      {
+        "kind": "r",
+        "label": "Valid until",
+        "value": "01 Jan 2027"
+      },
+      {
+        "kind": "t",
+        "label": "Member ID · mem_…014",
+        "value": ""
+      }
+    ],
+    "related": [
+      "scan",
+      "profile",
+      "inactive"
+    ]
+  },
+  {
+    "id": "inactive",
+    "title": "Pass inactive",
+    "role": "Member · desk · trainer",
+    "chapter": "Passes & attendance",
+    "status": "Current flow",
+    "blocks": [
+      {
+        "kind": "r",
+        "label": "Dev Roy",
+        "value": "Monthly Standard"
+      },
+      {
+        "kind": "alert",
+        "label": "Pass inactive",
+        "value": ""
+      },
+      {
+        "kind": "r",
+        "label": "Valid until",
+        "value": "28 Nov 2026"
+      },
+      {
+        "kind": "t",
+        "label": "Member ID · mem_…082",
+        "value": ""
+      }
+    ],
+    "related": [
+      "profile",
+      "payment"
+    ]
+  },
+  {
+    "id": "scan",
+    "title": "Check in",
+    "role": "Owner · staff",
+    "chapter": "Passes & attendance",
+    "status": "Current flow",
+    "blocks": [
+      {
+        "kind": "scan",
+        "label": "",
+        "value": ""
+      },
+      {
+        "kind": "f",
+        "label": "Member ID or phone",
+        "value": "Enter ID or phone"
+      },
+      {
+        "kind": "b",
+        "label": "Check in manually",
+        "value": ""
+      }
+    ],
+    "related": [
+      "checked",
+      "manual",
+      "rejected"
+    ]
+  },
+  {
+    "id": "manual",
+    "title": "Manual check-in",
+    "role": "Owner · staff",
+    "chapter": "Passes & attendance",
+    "status": "Current flow",
+    "blocks": [
+      {
+        "kind": "f",
+        "label": "Member ID or phone",
+        "value": "mem_…014"
+      },
+      {
+        "kind": "b",
+        "label": "Check in manually",
+        "value": ""
+      },
+      {
+        "kind": "m",
+        "label": "Use the member ID or stored phone number to locate the record.",
+        "value": ""
+      }
+    ],
+    "related": [
+      "checked",
+      "rejected"
+    ]
+  },
+  {
+    "id": "checked",
+    "title": "Check-in recorded",
+    "role": "Owner · staff",
+    "chapter": "Passes & attendance",
+    "status": "Current flow",
+    "blocks": [
+      {
+        "kind": "good",
+        "label": "Check-in recorded for Riya Shah.",
+        "value": ""
+      },
+      {
+        "kind": "r",
+        "label": "Member",
+        "value": "Riya Shah"
+      },
+      {
+        "kind": "r",
+        "label": "Method",
+        "value": "QR"
+      },
+      {
+        "kind": "b",
+        "label": "Next member",
+        "value": ""
+      }
+    ],
+    "related": [
+      "scan",
+      "overview"
+    ]
+  },
+  {
+    "id": "rejected",
+    "title": "Check-in result",
+    "role": "Owner · staff",
+    "chapter": "Passes & attendance",
+    "status": "Current flow",
+    "blocks": [
+      {
+        "kind": "alert",
+        "label": "Unknown or inactive membership.",
+        "value": ""
+      },
+      {
+        "kind": "m",
+        "label": "Check the member’s identity and whether their plan is current.",
+        "value": ""
+      },
+      {
+        "kind": "b",
+        "label": "Next member",
+        "value": ""
+      }
+    ],
+    "related": [
+      "directory",
+      "manual",
+      "scan"
+    ]
+  },
+  {
+    "id": "ledger",
+    "title": "Membership payments",
+    "role": "Owner · staff",
+    "chapter": "Membership payments",
+    "status": "Current flow",
+    "blocks": [
+      {
+        "kind": "s",
+        "label": "Record a payment",
+        "value": ""
+      },
+      {
+        "kind": "r",
+        "label": "Riya Shah",
+        "value": "Monthly Standard · ₹999"
+      },
+      {
+        "kind": "r",
+        "label": "Dev Roy",
+        "value": "Monthly Standard · ₹499"
+      },
+      {
+        "kind": "r",
+        "label": "Arun Paul",
+        "value": "Monthly Standard · ₹299"
+      }
+    ],
+    "related": [
+      "directory",
+      "payment"
+    ]
+  },
+  {
+    "id": "payment",
+    "title": "Record payment",
+    "role": "Owner · staff",
+    "chapter": "Membership payments",
+    "status": "Current flow",
+    "blocks": [
+      {
+        "kind": "r",
+        "label": "Riya Shah",
+        "value": "Monthly Standard"
+      },
+      {
+        "kind": "f",
+        "label": "Amount (₹)",
+        "value": "999"
+      },
+      {
+        "kind": "chips",
+        "label": "199 / 299 / 499 / 999",
+        "value": ""
+      },
+      {
+        "kind": "chips",
+        "label": "Card / UPI / Cash / Bank",
+        "value": ""
+      },
+      {
+        "kind": "toggle",
+        "label": "WhatsApp receipt",
+        "value": "On"
+      },
+      {
+        "kind": "b",
+        "label": "Confirm & extend (+30d)",
+        "value": ""
+      }
+    ],
+    "related": [
+      "invoice",
+      "offline",
+      "ledger"
+    ]
+  },
+  {
+    "id": "invoice",
+    "title": "Payment recorded",
+    "role": "Owner · staff",
+    "chapter": "Membership payments",
+    "status": "Current flow",
+    "blocks": [
+      {
+        "kind": "good",
+        "label": "Payment recorded · Invoice GF-DEMO-01.",
+        "value": ""
+      },
+      {
+        "kind": "r",
+        "label": "Riya Shah",
+        "value": "Monthly Standard"
+      },
+      {
+        "kind": "r",
+        "label": "Collected at desk",
+        "value": "₹999 · UPI"
+      },
+      {
+        "kind": "r",
+        "label": "Membership extension",
+        "value": "30 days"
+      }
+    ],
+    "related": [
+      "profile",
+      "ledger",
+      "plans"
+    ]
+  },
+  {
+    "id": "offline",
+    "title": "Saved on this device",
+    "role": "Owner · staff",
+    "chapter": "Membership payments",
+    "status": "Current flow",
+    "blocks": [
+      {
+        "kind": "alert",
+        "label": "Invoice queued for sync.",
+        "value": ""
+      },
+      {
+        "kind": "r",
+        "label": "Invoice",
+        "value": "GF-DEMO-02"
+      },
+      {
+        "kind": "r",
+        "label": "Membership payment",
+        "value": "₹499"
+      },
+      {
+        "kind": "m",
+        "label": "This invoice will sync when online.",
+        "value": ""
+      }
+    ],
+    "related": [
+      "ledger",
+      "payment"
+    ]
+  },
+  {
+    "id": "plans",
+    "title": "GymFlow Pro",
+    "role": "Owner",
+    "chapter": "Owner billing & account",
+    "status": "Current flow",
+    "blocks": [
+      {
+        "kind": "h",
+        "label": "One gym workspace",
+        "value": "Auto-renewing"
+      },
+      {
+        "kind": "offer",
+        "label": "Monthly",
+        "value": "Google Play price"
+      },
+      {
+        "kind": "offer",
+        "label": "Annual",
+        "value": "Google Play price"
+      },
+      {
+        "kind": "s",
+        "label": "Restore Google Play purchase",
+        "value": ""
+      },
+      {
+        "kind": "t",
+        "label": "Manage subscriptions in Google Play",
+        "value": ""
+      }
+    ],
+    "related": [
+      "active",
+      "restore",
+      "storefail"
+    ]
+  },
+  {
+    "id": "active",
+    "title": "Gym access",
+    "role": "Owner",
+    "chapter": "Owner billing & account",
+    "status": "Current flow",
+    "blocks": [
+      {
+        "kind": "good",
+        "label": "Gym access until 02 Jan 2027.",
+        "value": ""
+      },
+      {
+        "kind": "r",
+        "label": "Workspace",
+        "value": "Forte Fitness"
+      },
+      {
+        "kind": "r",
+        "label": "Access",
+        "value": "Active"
+      },
+      {
+        "kind": "s",
+        "label": "Manage subscriptions in Google Play",
+        "value": ""
+      },
+      {
+        "kind": "b",
+        "label": "Open gym",
+        "value": ""
+      }
+    ],
+    "related": [
+      "overview",
+      "restore"
+    ]
+  },
+  {
+    "id": "restore",
+    "title": "Restore purchase",
+    "role": "Owner",
+    "chapter": "Owner billing & account",
+    "status": "Current flow",
+    "blocks": [
+      {
+        "kind": "r",
+        "label": "Workspace",
+        "value": "Forte Fitness"
+      },
+      {
+        "kind": "s",
+        "label": "Restore Google Play purchase",
+        "value": ""
+      },
+      {
+        "kind": "m",
+        "label": "Purchase status refreshed. Your gym access is shown above.",
+        "value": ""
+      },
+      {
+        "kind": "t",
+        "label": "Manage subscriptions in Google Play",
+        "value": ""
+      }
+    ],
+    "related": [
+      "active",
+      "storefail"
+    ]
+  },
+  {
+    "id": "storefail",
+    "title": "Plans unavailable",
+    "role": "Owner",
+    "chapter": "Owner billing & account",
+    "status": "Current flow",
+    "blocks": [
+      {
+        "kind": "alert",
+        "label": "Plans are currently unavailable.",
+        "value": ""
+      },
+      {
+        "kind": "s",
+        "label": "Retry loading plans",
+        "value": ""
+      },
+      {
+        "kind": "t",
+        "label": "Manage subscriptions in Google Play",
+        "value": ""
+      }
+    ],
+    "related": [
+      "plans",
+      "restore"
+    ]
+  },
+  {
+    "id": "paused",
+    "title": "Access paused",
+    "role": "Staff · trainer · member",
+    "chapter": "Owner billing & account",
+    "status": "Current flow",
+    "blocks": [
+      {
+        "kind": "alert",
+        "label": "Gym access is paused.",
+        "value": ""
+      },
+      {
+        "kind": "m",
+        "label": "Contact the gym owner.",
+        "value": ""
+      },
+      {
+        "kind": "t",
+        "label": "Privacy policy",
+        "value": ""
+      },
+      {
+        "kind": "s",
+        "label": "Sign out",
+        "value": ""
+      },
+      {
+        "kind": "s",
+        "label": "Request account deletion",
+        "value": ""
+      }
+    ],
+    "related": [
+      "plans",
+      "account"
+    ]
+  },
+  {
+    "id": "brand",
+    "title": "Gym identity",
+    "role": "Owner",
+    "chapter": "Owner billing & account",
+    "status": "Current flow",
+    "blocks": [
+      {
+        "kind": "photo",
+        "label": "3",
+        "value": "Forte Athletics · Thrissur"
+      },
+      {
+        "kind": "f",
+        "label": "Gym name",
+        "value": "Forte Fitness"
+      },
+      {
+        "kind": "f",
+        "label": "Branch name",
+        "value": "Thrissur Main"
+      },
+      {
+        "kind": "f",
+        "label": "Member ID prefix",
+        "value": "FF"
+      },
+      {
+        "kind": "color",
+        "label": "",
+        "value": ""
+      },
+      {
+        "kind": "s",
+        "label": "Upload logo",
+        "value": ""
+      },
+      {
+        "kind": "b",
+        "label": "Save",
+        "value": ""
+      }
+    ],
+    "related": [
+      "plans",
+      "invite",
+      "overview"
+    ]
+  },
+  {
+    "id": "privacy",
+    "title": "Your account",
+    "role": "All roles",
+    "chapter": "Owner billing & account",
+    "status": "Current flow",
+    "blocks": [
+      {
+        "kind": "good",
+        "label": "Your gym account.",
+        "value": ""
+      },
+      {
+        "kind": "s",
+        "label": "Open gym",
+        "value": ""
+      },
+      {
+        "kind": "t",
+        "label": "Privacy policy",
+        "value": ""
+      },
+      {
+        "kind": "s",
+        "label": "Sign out",
+        "value": ""
+      },
+      {
+        "kind": "s",
+        "label": "Request account deletion",
+        "value": ""
+      }
+    ],
+    "related": [
+      "deletion",
+      "policy",
+      "login"
+    ]
+  },
+  {
+    "id": "deletion",
+    "title": "Request deletion?",
+    "role": "All roles",
+    "chapter": "Owner billing & account",
+    "status": "Current flow",
+    "blocks": [
+      {
+        "kind": "alert",
+        "label": "Request account deletion?",
+        "value": ""
+      },
+      {
+        "kind": "m",
+        "label": "Your account and associated personal data will be submitted for deletion.",
+        "value": ""
+      },
+      {
+        "kind": "m",
+        "label": "Manage your Play subscription separately.",
+        "value": ""
+      },
+      {
+        "kind": "s",
+        "label": "Cancel",
+        "value": ""
+      },
+      {
+        "kind": "b",
+        "label": "Submit request",
+        "value": ""
+      }
+    ],
+    "related": [
+      "privacy",
+      "plans"
+    ]
+  },
+  {
+    "id": "policy",
+    "title": "Privacy policy",
+    "role": "All roles · web",
+    "chapter": "Owner billing & account",
+    "status": "Current flow",
+    "blocks": [
+      {
+        "kind": "h",
+        "label": "Gym data",
+        "value": ""
+      },
+      {
+        "kind": "r",
+        "label": "Records",
+        "value": "Contact, plan and membership dates"
+      },
+      {
+        "kind": "r",
+        "label": "Attendance",
+        "value": "Pass identifier and check-in time"
+      },
+      {
+        "kind": "r",
+        "label": "Providers",
+        "value": "Firebase, RevenueCat and Google Play"
+      },
+      {
+        "kind": "r",
+        "label": "Messages",
+        "value": "WhatsApp delivery"
+      },
+      {
+        "kind": "s",
+        "label": "Deletion request form",
+        "value": ""
+      }
+    ],
+    "related": [
+      "publicdelete",
+      "privacy"
+    ]
+  },
+  {
+    "id": "publicdelete",
+    "title": "Account deletion",
+    "role": "All roles · web",
+    "chapter": "Owner billing & account",
+    "status": "Current flow",
+    "blocks": [
+      {
+        "kind": "f",
+        "label": "Registered email",
+        "value": "riya@example.test"
+      },
+      {
+        "kind": "f",
+        "label": "Password",
+        "value": "••••••••••"
+      },
+      {
+        "kind": "b",
+        "label": "Submit deletion request",
+        "value": ""
+      },
+      {
+        "kind": "h",
+        "label": "Request by email",
+        "value": ""
+      },
+      {
+        "kind": "m",
+        "label": "Write from your registered address to admin@bilvok.com and include the gym name.",
+        "value": ""
+      }
+    ],
+    "related": [
+      "deletion",
+      "policy"
+    ]
+  },
+  {
+    "id": "classes",
+    "title": "Workout classes",
+    "role": "Demo only",
+    "chapter": "Prototype gallery",
+    "status": "Prototype",
+    "blocks": [
+      {
+        "kind": "photo",
+        "label": "3",
+        "value": "Forte Athletics · Thrissur"
+      },
+      {
+        "kind": "chips",
+        "label": "Mon / Tue / Wed / Thu / Fri",
+        "value": ""
+      },
+      {
+        "kind": "h",
+        "label": "Strength circuit",
+        "value": "07:00 · Studio A"
+      },
+      {
+        "kind": "r",
+        "label": "Coach",
+        "value": "Ravi · 8 of 12 spots"
+      },
+      {
+        "kind": "b",
+        "label": "Book class",
+        "value": ""
+      },
+      {
+        "kind": "s",
+        "label": "Cancel booking",
+        "value": ""
+      }
+    ],
+    "related": [
+      "pt",
+      "events"
+    ]
+  },
+  {
+    "id": "reminders",
+    "title": "Reminders",
+    "role": "Demo only",
+    "chapter": "Prototype gallery",
+    "status": "Prototype",
+    "blocks": [
+      {
+        "kind": "h",
+        "label": "Automated sender",
+        "value": "Forte Fitness"
+      },
+      {
+        "kind": "toggle",
+        "label": "Expiry reminders",
+        "value": "On"
+      },
+      {
+        "kind": "toggle",
+        "label": "Renewal follow-up",
+        "value": "Off"
+      },
+      {
+        "kind": "toggle",
+        "label": "Class reminder",
+        "value": "Off"
+      }
+    ],
+    "related": [
+      "consent",
+      "newmember"
+    ]
+  },
+  {
+    "id": "leads",
+    "title": "Membership enquiries",
+    "role": "Demo only",
+    "chapter": "Prototype gallery",
+    "status": "Prototype",
+    "blocks": [
+      {
+        "kind": "chips",
+        "label": "All / New / Trial / Follow-up / Converted",
+        "value": ""
+      },
+      {
+        "kind": "r",
+        "label": "Arun Paul",
+        "value": "Trial enquiry"
+      },
+      {
+        "kind": "r",
+        "label": "Nisha Ali",
+        "value": "Membership enquiry"
+      },
+      {
+        "kind": "b",
+        "label": "Convert",
+        "value": ""
+      }
+    ],
+    "related": [
+      "newmember",
+      "presence"
+    ]
+  },
+  {
+    "id": "pt",
+    "title": "Trainers & clients",
+    "role": "Demo only",
+    "chapter": "Prototype gallery",
+    "status": "Prototype",
+    "blocks": [
+      {
+        "kind": "photo",
+        "label": "3",
+        "value": "Forte Athletics · Thrissur"
+      },
+      {
+        "kind": "r",
+        "label": "Ravi K.",
+        "value": "Strength · 7 of 10 clients"
+      },
+      {
+        "kind": "r",
+        "label": "Mira P.",
+        "value": "Conditioning · 8 of 8 clients"
+      },
+      {
+        "kind": "b",
+        "label": "Assign PT client",
+        "value": ""
+      }
+    ],
+    "related": [
+      "trainer",
+      "classes"
+    ]
+  },
+  {
+    "id": "events",
+    "title": "Events & tickets",
+    "role": "Demo only",
+    "chapter": "Prototype gallery",
+    "status": "Prototype",
+    "blocks": [
+      {
+        "kind": "photo",
+        "label": "3",
+        "value": "Forte Athletics · Thrissur"
+      },
+      {
+        "kind": "h",
+        "label": "Community lift day",
+        "value": "12 Dec · 09:00"
+      },
+      {
+        "kind": "r",
+        "label": "Tickets sold",
+        "value": "18 of 30"
+      },
+      {
+        "kind": "r",
+        "label": "Entry",
+        "value": "₹299"
+      },
+      {
+        "kind": "s",
+        "label": "Share link",
+        "value": ""
+      },
+      {
+        "kind": "s",
+        "label": "Verify ticket",
+        "value": ""
+      }
+    ],
+    "related": [
+      "classes",
+      "presence"
+    ]
+  },
+  {
+    "id": "presence",
+    "title": "Online presence",
+    "role": "Demo only",
+    "chapter": "Prototype gallery",
+    "status": "Prototype",
+    "blocks": [
+      {
+        "kind": "h",
+        "label": "Public microsite",
+        "value": "forte-fitness"
+      },
+      {
+        "kind": "s",
+        "label": "Share gym signup link",
+        "value": ""
+      },
+      {
+        "kind": "r",
+        "label": "WhatsApp trial enquiry",
+        "value": "Gym enquiries"
+      },
+      {
+        "kind": "r",
+        "label": "Google Maps",
+        "value": "Branch pin"
+      }
+    ],
+    "related": [
+      "leads",
+      "invite"
+    ]
+  },
+  {
+    "id": "expenses",
+    "title": "Expenses",
+    "role": "Demo only",
+    "chapter": "Prototype gallery",
+    "status": "Prototype",
+    "blocks": [
+      {
+        "kind": "metric",
+        "label": "₹42,000",
+        "value": "monthly expenses"
+      },
+      {
+        "kind": "r",
+        "label": "Rent",
+        "value": "Facilities · ₹30,000"
+      },
+      {
+        "kind": "r",
+        "label": "Equipment",
+        "value": "Maintenance · ₹9,000"
+      },
+      {
+        "kind": "r",
+        "label": "Utilities",
+        "value": "Services · ₹3,000"
+      },
+      {
+        "kind": "s",
+        "label": "Add expense",
+        "value": ""
+      }
+    ],
+    "related": [
+      "ledger",
+      "analytics"
+    ]
+  },
+  {
+    "id": "analytics",
+    "title": "Analytics & reports",
+    "role": "Demo only",
+    "chapter": "Prototype gallery",
+    "status": "Prototype",
+    "blocks": [
+      {
+        "kind": "metric",
+        "label": "86%",
+        "value": "retention rate"
+      },
+      {
+        "kind": "chart",
+        "label": "",
+        "value": ""
+      },
+      {
+        "kind": "r",
+        "label": "Membership renewals",
+        "value": "₹118,000"
+      },
+      {
+        "kind": "r",
+        "label": "Personal training",
+        "value": "₹38,100"
+      },
+      {
+        "kind": "r",
+        "label": "Events & workshops",
+        "value": "₹28,400"
+      }
+    ],
+    "related": [
+      "overview",
+      "expenses"
+    ]
+  },
+  {
+    "id": "payroll",
+    "title": "Staff & payroll",
+    "role": "Demo only",
+    "chapter": "Prototype gallery",
+    "status": "Prototype",
+    "blocks": [
+      {
+        "kind": "r",
+        "label": "Ravi K.",
+        "value": "Trainer · ₹18,000"
+      },
+      {
+        "kind": "r",
+        "label": "Mira P.",
+        "value": "Desk staff · Paid"
+      },
+      {
+        "kind": "h",
+        "label": "Monthly payroll",
+        "value": "Outstanding balances"
+      },
+      {
+        "kind": "b",
+        "label": "Mark paid",
+        "value": ""
+      }
+    ],
+    "related": [
+      "invite",
+      "pt"
+    ]
+  },
+  {
+    "id": "today",
+    "title": "Today at Forte",
+    "role": "Member",
+    "chapter": "Member training",
+    "status": "Proposed",
+    "blocks": [
+      {
+        "kind": "photo",
+        "label": "0",
+        "value": "Upper body / Block A"
+      },
+      {
+        "kind": "bar",
+        "label": "Weekly training",
+        "value": "2/3 sessions"
+      },
+      {
+        "kind": "row",
+        "label": "Next class",
+        "value": "Strength circuit · Thu 18:00"
+      },
+      {
+        "kind": "btn",
+        "label": "Start today’s session",
+        "value": ""
+      }
+    ],
+    "related": [
+      "workout",
+      "booking"
+    ]
+  },
+  {
+    "id": "workout",
+    "title": "Upper body A",
+    "role": "Member",
+    "chapter": "Member training",
+    "status": "Proposed",
+    "blocks": [
+      {
+        "kind": "photo",
+        "label": "1",
+        "value": "Strength / Week 2"
+      },
+      {
+        "kind": "row",
+        "label": "Bench press",
+        "value": "3 sets × 8 reps"
+      },
+      {
+        "kind": "row",
+        "label": "Cable row",
+        "value": "3 sets × 10 reps"
+      },
+      {
+        "kind": "row",
+        "label": "Farmer’s carry",
+        "value": "3 × 30 metres"
+      },
+      {
+        "kind": "btn",
+        "label": "Start first exercise",
+        "value": ""
+      }
+    ],
+    "related": [
+      "exercise",
+      "setlog"
+    ]
+  },
+  {
+    "id": "library",
+    "title": "Exercise library",
+    "role": "Coach · member",
+    "chapter": "Member training",
+    "status": "Proposed",
+    "blocks": [
+      {
+        "kind": "f",
+        "label": "Search exercises",
+        "value": "Row"
+      },
+      {
+        "kind": "chips",
+        "label": "All / Strength / Mobility",
+        "value": ""
+      },
+      {
+        "kind": "photo",
+        "label": "2",
+        "value": "Technique library"
+      },
+      {
+        "kind": "row",
+        "label": "Cable row",
+        "value": "Cable · Upper back"
+      },
+      {
+        "kind": "row",
+        "label": "Dumbbell row",
+        "value": "Dumbbell · Upper back"
+      }
+    ],
+    "related": [
+      "exercise",
+      "builder"
+    ]
+  },
+  {
+    "id": "exercise",
+    "title": "Cable row",
+    "role": "Member · coach",
+    "chapter": "Member training",
+    "status": "Proposed",
+    "blocks": [
+      {
+        "kind": "photo",
+        "label": "2",
+        "value": "Technique demonstration"
+      },
+      {
+        "kind": "row",
+        "label": "Equipment",
+        "value": "Cable machine"
+      },
+      {
+        "kind": "row",
+        "label": "Coach cue",
+        "value": "Pause at the top of each rep"
+      },
+      {
+        "kind": "row",
+        "label": "Target",
+        "value": "3 sets × 10"
+      },
+      {
+        "kind": "btn",
+        "label": "Log working set",
+        "value": ""
+      }
+    ],
+    "related": [
+      "setlog",
+      "swap"
+    ]
+  },
+  {
+    "id": "setlog",
+    "title": "Log a working set",
+    "role": "Member",
+    "chapter": "Member training",
+    "status": "Proposed",
+    "blocks": [
+      {
+        "kind": "stat",
+        "label": "02 / 03",
+        "value": "Sets completed"
+      },
+      {
+        "kind": "row",
+        "label": "Set 1",
+        "value": "30 kg × 10"
+      },
+      {
+        "kind": "row",
+        "label": "Set 2",
+        "value": "30 kg × 10"
+      },
+      {
+        "kind": "f",
+        "label": "Set 3 · load and reps",
+        "value": "30 kg     ×     10 reps"
+      },
+      {
+        "kind": "btn",
+        "label": "Save set",
+        "value": ""
+      }
+    ],
+    "related": [
+      "rest",
+      "summary"
+    ]
+  },
+  {
+    "id": "rest",
+    "title": "Rest timer",
+    "role": "Member",
+    "chapter": "Member training",
+    "status": "Proposed",
+    "blocks": [
+      {
+        "kind": "timer",
+        "label": "00:45",
+        "value": "Rest remaining"
+      },
+      {
+        "kind": "row",
+        "label": "Up next",
+        "value": "Cable row · Set 3"
+      },
+      {
+        "kind": "chips",
+        "label": "+15 sec / Pause / Skip",
+        "value": ""
+      },
+      {
+        "kind": "btn",
+        "label": "Resume lifting",
+        "value": ""
+      }
+    ],
+    "related": [
+      "setlog",
+      "summary"
+    ]
+  },
+  {
+    "id": "swap",
+    "title": "Swap an exercise",
+    "role": "Member · coach",
+    "chapter": "Member training",
+    "status": "Proposed",
+    "blocks": [
+      {
+        "kind": "row",
+        "label": "Planned movement",
+        "value": "Cable row"
+      },
+      {
+        "kind": "row",
+        "label": "Reason",
+        "value": "Cable station occupied"
+      },
+      {
+        "kind": "chips",
+        "label": "Dumbbells / Machine / Bands",
+        "value": ""
+      },
+      {
+        "kind": "row",
+        "label": "Alternative",
+        "value": "Single-arm dumbbell row"
+      },
+      {
+        "kind": "btn",
+        "label": "Use this movement",
+        "value": ""
+      }
+    ],
+    "related": [
+      "exercise",
+      "workout"
+    ]
+  },
+  {
+    "id": "summary",
+    "title": "Session complete",
+    "role": "Member",
+    "chapter": "Member training",
+    "status": "Proposed",
+    "blocks": [
+      {
+        "kind": "stat",
+        "label": "42 min",
+        "value": "Training time"
+      },
+      {
+        "kind": "row",
+        "label": "Working sets",
+        "value": "14 completed"
+      },
+      {
+        "kind": "row",
+        "label": "New best",
+        "value": "Cable row · 30 kg × 10"
+      },
+      {
+        "kind": "row",
+        "label": "Next session",
+        "value": "Lower body A · Friday"
+      },
+      {
+        "kind": "btn",
+        "label": "View training history",
+        "value": ""
+      }
+    ],
+    "related": [
+      "history",
+      "progress"
+    ]
+  },
+  {
+    "id": "history",
+    "title": "Training history",
+    "role": "Member",
+    "chapter": "Member training",
+    "status": "Proposed",
+    "blocks": [
+      {
+        "kind": "chips",
+        "label": "Week / Month / All",
+        "value": ""
+      },
+      {
+        "kind": "chart",
+        "label": "Sessions per week",
+        "value": "2,3,2,3,4,3"
+      },
+      {
+        "kind": "row",
+        "label": "Wed 02 Dec",
+        "value": "Upper body A · 42 min"
+      },
+      {
+        "kind": "row",
+        "label": "Mon 30 Nov",
+        "value": "Lower body A · 38 min"
+      },
+      {
+        "kind": "btn",
+        "label": "Open session summary",
+        "value": ""
+      }
+    ],
+    "related": [
+      "summary",
+      "progress"
+    ]
+  },
+  {
+    "id": "progress",
+    "title": "Progress journal",
+    "role": "Member · authorized coach",
+    "chapter": "Member training",
+    "status": "Proposed",
+    "blocks": [
+      {
+        "kind": "chips",
+        "label": "Strength / Measures / Photos",
+        "value": ""
+      },
+      {
+        "kind": "chart",
+        "label": "Cable row · kg",
+        "value": "20,22,24,26,28,30"
+      },
+      {
+        "kind": "row",
+        "label": "Latest working set",
+        "value": "30 kg × 10"
+      },
+      {
+        "kind": "row",
+        "label": "Personal records",
+        "value": "3 this month"
+      },
+      {
+        "kind": "btn",
+        "label": "Add measurement",
+        "value": ""
+      }
+    ],
+    "related": [
+      "measure",
+      "goals"
+    ]
+  },
+  {
+    "id": "measure",
+    "title": "New measurement",
+    "role": "Member",
+    "chapter": "Member training",
+    "status": "Proposed",
+    "blocks": [
+      {
+        "kind": "f",
+        "label": "Measurement type",
+        "value": "Waist"
+      },
+      {
+        "kind": "f",
+        "label": "Value and unit",
+        "value": "82 cm"
+      },
+      {
+        "kind": "f",
+        "label": "Recorded on",
+        "value": "02 Dec 2026"
+      },
+      {
+        "kind": "toggle",
+        "label": "Share with assigned coach",
+        "value": "Off"
+      },
+      {
+        "kind": "btn",
+        "label": "Save measurement",
+        "value": ""
+      }
+    ],
+    "related": [
+      "progress",
+      "goals"
+    ]
+  },
+  {
+    "id": "goals",
+    "title": "Weekly goals",
+    "role": "Member",
+    "chapter": "Member training",
+    "status": "Proposed",
+    "blocks": [
+      {
+        "kind": "bar",
+        "label": "Training",
+        "value": "2/3 sessions"
+      },
+      {
+        "kind": "bar",
+        "label": "Walks",
+        "value": "3/4 walks"
+      },
+      {
+        "kind": "row",
+        "label": "Goal period",
+        "value": "Mon–Sun"
+      },
+      {
+        "kind": "btn",
+        "label": "Edit weekly target",
+        "value": ""
+      }
+    ],
+    "related": [
+      "today",
+      "habits"
+    ]
+  },
+  {
+    "id": "habits",
+    "title": "Daily habits",
+    "role": "Member",
+    "chapter": "Member training",
+    "status": "Proposed",
+    "blocks": [
+      {
+        "kind": "row",
+        "label": "Water log",
+        "value": "3 of 5 personal servings"
+      },
+      {
+        "kind": "row",
+        "label": "Meal journal",
+        "value": "Lunch recorded"
+      },
+      {
+        "kind": "row",
+        "label": "Recovery check-in",
+        "value": "Energy 4 of 5"
+      },
+      {
+        "kind": "chips",
+        "label": "Add water / Add meal / Add note",
+        "value": ""
+      },
+      {
+        "kind": "btn",
+        "label": "Save today’s check-in",
+        "value": ""
+      }
+    ],
+    "related": [
+      "goals",
+      "today"
+    ]
+  },
+  {
+    "id": "coachhome",
+    "title": "Coach workspace",
+    "role": "Trainer",
+    "chapter": "Coaching & classes",
+    "status": "Proposed",
+    "blocks": [
+      {
+        "kind": "photo",
+        "label": "2",
+        "value": "Today on the floor"
+      },
+      {
+        "kind": "stat",
+        "label": "06",
+        "value": "Assigned clients today"
+      },
+      {
+        "kind": "row",
+        "label": "09:30 · Riya",
+        "value": "Program review"
+      },
+      {
+        "kind": "row",
+        "label": "11:00 · Dev",
+        "value": "PT check-in"
+      },
+      {
+        "kind": "btn",
+        "label": "Open coaching roster",
+        "value": ""
+      }
+    ],
+    "related": [
+      "client",
+      "builder"
+    ]
+  },
+  {
+    "id": "client",
+    "title": "Riya’s coaching summary",
+    "role": "Trainer",
+    "chapter": "Coaching & classes",
+    "status": "Proposed",
+    "blocks": [
+      {
+        "kind": "bar",
+        "label": "Weekly plan",
+        "value": "2/3 workouts"
+      },
+      {
+        "kind": "row",
+        "label": "Last session",
+        "value": "Upper body A · 42 min"
+      },
+      {
+        "kind": "row",
+        "label": "Goal",
+        "value": "Three strength sessions weekly"
+      },
+      {
+        "kind": "row",
+        "label": "Coach note",
+        "value": "Review row technique"
+      },
+      {
+        "kind": "btn",
+        "label": "Update program",
+        "value": ""
+      }
+    ],
+    "related": [
+      "builder",
+      "assessment"
+    ]
+  },
+  {
+    "id": "builder",
+    "title": "Build a program",
+    "role": "Trainer",
+    "chapter": "Coaching & classes",
+    "status": "Proposed",
+    "blocks": [
+      {
+        "kind": "f",
+        "label": "Program name",
+        "value": "Foundation strength"
+      },
+      {
+        "kind": "chips",
+        "label": "Week 1 / Week 2 / Week 3",
+        "value": ""
+      },
+      {
+        "kind": "row",
+        "label": "Day A",
+        "value": "Bench press · Row · Carry"
+      },
+      {
+        "kind": "row",
+        "label": "Day B",
+        "value": "Squat · Hinge · Core"
+      },
+      {
+        "kind": "btn",
+        "label": "Publish to Riya",
+        "value": ""
+      }
+    ],
+    "related": [
+      "library",
+      "workout"
+    ]
+  },
+  {
+    "id": "assessment",
+    "title": "Training assessment",
+    "role": "Trainer",
+    "chapter": "Coaching & classes",
+    "status": "Proposed",
+    "blocks": [
+      {
+        "kind": "f",
+        "label": "Session date",
+        "value": "02 Dec 2026"
+      },
+      {
+        "kind": "row",
+        "label": "Movement reviewed",
+        "value": "Bodyweight squat"
+      },
+      {
+        "kind": "f",
+        "label": "Coaching observation",
+        "value": "Consistent tempo across sets"
+      },
+      {
+        "kind": "row",
+        "label": "Next review",
+        "value": "16 Dec"
+      },
+      {
+        "kind": "btn",
+        "label": "Save coaching notes",
+        "value": ""
+      }
+    ],
+    "related": [
+      "client",
+      "builder"
+    ]
+  },
+  {
+    "id": "booking",
+    "title": "Class timetable",
+    "role": "Member",
+    "chapter": "Coaching & classes",
+    "status": "Proposed",
+    "blocks": [
+      {
+        "kind": "photo",
+        "label": "3",
+        "value": "Group training"
+      },
+      {
+        "kind": "chips",
+        "label": "Today / Thu / Fri",
+        "value": ""
+      },
+      {
+        "kind": "row",
+        "label": "Strength circuit",
+        "value": "18:00 · Studio A · 3 spaces"
+      },
+      {
+        "kind": "row",
+        "label": "Mobility flow",
+        "value": "19:00 · Studio B · Full"
+      },
+      {
+        "kind": "btn",
+        "label": "View strength circuit",
+        "value": ""
+      }
+    ],
+    "related": [
+      "reserved",
+      "waitlist"
+    ]
+  },
+  {
+    "id": "reserved",
+    "title": "Class reservation",
+    "role": "Member",
+    "chapter": "Coaching & classes",
+    "status": "Proposed",
+    "blocks": [
+      {
+        "kind": "good",
+        "label": "You’re booked for Thursday.",
+        "value": ""
+      },
+      {
+        "kind": "row",
+        "label": "Strength circuit",
+        "value": "18:00–18:45 · Studio A"
+      },
+      {
+        "kind": "row",
+        "label": "Coach",
+        "value": "Mira Paul"
+      },
+      {
+        "kind": "row",
+        "label": "Booking reference",
+        "value": "CL-204"
+      },
+      {
+        "kind": "btn",
+        "label": "Manage reservation",
+        "value": ""
+      }
+    ],
+    "related": [
+      "waitlist",
+      "classdesk"
+    ]
+  },
+  {
+    "id": "waitlist",
+    "title": "Class waitlist",
+    "role": "Member",
+    "chapter": "Coaching & classes",
+    "status": "Proposed",
+    "blocks": [
+      {
+        "kind": "stat",
+        "label": "02",
+        "value": "Your position"
+      },
+      {
+        "kind": "row",
+        "label": "Mobility flow",
+        "value": "Thursday · 19:00"
+      },
+      {
+        "kind": "row",
+        "label": "Offer window",
+        "value": "10 min after notification"
+      },
+      {
+        "kind": "btn",
+        "label": "Leave waitlist",
+        "value": ""
+      }
+    ],
+    "related": [
+      "reserved",
+      "booking"
+    ]
+  },
+  {
+    "id": "classdesk",
+    "title": "Class roster",
+    "role": "Staff · trainer",
+    "chapter": "Coaching & classes",
+    "status": "Proposed",
+    "blocks": [
+      {
+        "kind": "stat",
+        "label": "09 / 12",
+        "value": "Checked in / booked"
+      },
+      {
+        "kind": "row",
+        "label": "Riya Shah",
+        "value": "Arrived"
+      },
+      {
+        "kind": "row",
+        "label": "Dev Roy",
+        "value": "Expected"
+      },
+      {
+        "kind": "row",
+        "label": "Mira Paul",
+        "value": "Coach"
+      },
+      {
+        "kind": "btn",
+        "label": "Check in participant",
+        "value": ""
+      }
+    ],
+    "related": [
+      "scan",
+      "booking"
+    ]
+  },
+  {
+    "id": "ptbook",
+    "title": "Book a PT session",
+    "role": "Member · trainer",
+    "chapter": "Coaching & classes",
+    "status": "Proposed",
+    "blocks": [
+      {
+        "kind": "photo",
+        "label": "2",
+        "value": "Personal training"
+      },
+      {
+        "kind": "row",
+        "label": "Coach",
+        "value": "Ravi K."
+      },
+      {
+        "kind": "row",
+        "label": "Package",
+        "value": "4 sessions remaining"
+      },
+      {
+        "kind": "chips",
+        "label": "09:00 / 11:30 / 16:00",
+        "value": ""
+      },
+      {
+        "kind": "btn",
+        "label": "Reserve 11:30",
+        "value": ""
+      }
+    ],
+    "related": [
+      "coachhome",
+      "ptcredit"
+    ]
+  },
+  {
+    "id": "ptcredit",
+    "title": "PT package balance",
+    "role": "Staff · trainer",
+    "chapter": "Coaching & classes",
+    "status": "Proposed",
+    "blocks": [
+      {
+        "kind": "stat",
+        "label": "03",
+        "value": "Available credits"
+      },
+      {
+        "kind": "row",
+        "label": "Reserved",
+        "value": "1 session · Thu 11:30"
+      },
+      {
+        "kind": "row",
+        "label": "Completed",
+        "value": "4 sessions this cycle"
+      },
+      {
+        "kind": "row",
+        "label": "Package expiry",
+        "value": "31 Dec 2026"
+      },
+      {
+        "kind": "btn",
+        "label": "View appointment",
+        "value": ""
+      }
+    ],
+    "related": [
+      "ptbook",
+      "client"
+    ]
+  },
+  {
+    "id": "kiosk",
+    "title": "Entry kiosk",
+    "role": "Front desk",
+    "chapter": "Gym operations & growth",
+    "status": "Proposed",
+    "blocks": [
+      {
+        "kind": "scan",
+        "label": "",
+        "value": ""
+      },
+      {
+        "kind": "row",
+        "label": "Station",
+        "value": "Main entrance · Staff mode"
+      },
+      {
+        "kind": "btn",
+        "label": "Use manual check-in",
+        "value": ""
+      }
+    ],
+    "related": [
+      "checked",
+      "manual"
+    ]
+  },
+  {
+    "id": "occupancy",
+    "title": "Live occupancy",
+    "role": "Staff · owner",
+    "chapter": "Gym operations & growth",
+    "status": "Proposed",
+    "blocks": [
+      {
+        "kind": "stat",
+        "label": "32 / 60",
+        "value": "Members on floor / capacity"
+      },
+      {
+        "kind": "chart",
+        "label": "Hourly occupancy",
+        "value": "10,16,24,32,29,25"
+      },
+      {
+        "kind": "row",
+        "label": "Data updates",
+        "value": "Entries and exits"
+      },
+      {
+        "kind": "btn",
+        "label": "Record exit",
+        "value": ""
+      }
+    ],
+    "related": [
+      "kiosk",
+      "branch"
+    ]
+  },
+  {
+    "id": "freeze",
+    "title": "Freeze a membership",
+    "role": "Staff · owner",
+    "chapter": "Gym operations & growth",
+    "status": "Proposed",
+    "blocks": [
+      {
+        "kind": "row",
+        "label": "Riya Shah",
+        "value": "Monthly Standard"
+      },
+      {
+        "kind": "f",
+        "label": "Freeze starts",
+        "value": "05 Dec 2026"
+      },
+      {
+        "kind": "f",
+        "label": "Resume on",
+        "value": "12 Dec 2026"
+      },
+      {
+        "kind": "row",
+        "label": "Review",
+        "value": "7-day pause"
+      },
+      {
+        "kind": "btn",
+        "label": "Confirm freeze",
+        "value": ""
+      }
+    ],
+    "related": [
+      "inactive",
+      "profile"
+    ]
+  },
+  {
+    "id": "contract",
+    "title": "Membership plans",
+    "role": "Owner · staff",
+    "chapter": "Gym operations & growth",
+    "status": "Proposed",
+    "blocks": [
+      {
+        "kind": "row",
+        "label": "Monthly Standard",
+        "value": "30 days · ₹999"
+      },
+      {
+        "kind": "row",
+        "label": "Quarterly Plus",
+        "value": "90 days · ₹2,699"
+      },
+      {
+        "kind": "row",
+        "label": "Annual Plus",
+        "value": "365 days · ₹9,999"
+      },
+      {
+        "kind": "btn",
+        "label": "Create membership plan",
+        "value": ""
+      }
+    ],
+    "related": [
+      "payment",
+      "freeze"
+    ]
+  },
+  {
+    "id": "family",
+    "title": "Family membership",
+    "role": "Owner · staff",
+    "chapter": "Gym operations & growth",
+    "status": "Proposed",
+    "blocks": [
+      {
+        "kind": "row",
+        "label": "Primary payer",
+        "value": "Riya Shah"
+      },
+      {
+        "kind": "row",
+        "label": "Linked member",
+        "value": "Dev Shah · Adult"
+      },
+      {
+        "kind": "row",
+        "label": "Shared renewal date",
+        "value": "31 Dec 2026"
+      },
+      {
+        "kind": "btn",
+        "label": "Review linked members",
+        "value": ""
+      }
+    ],
+    "related": [
+      "memberpass",
+      "ledger"
+    ]
+  },
+  {
+    "id": "waiver",
+    "title": "Gym agreement",
+    "role": "Member · staff",
+    "chapter": "Gym operations & growth",
+    "status": "Proposed",
+    "blocks": [
+      {
+        "kind": "row",
+        "label": "Document",
+        "value": "Gym participation agreement"
+      },
+      {
+        "kind": "row",
+        "label": "Version",
+        "value": "December 2026"
+      },
+      {
+        "kind": "row",
+        "label": "Member",
+        "value": "Riya Shah"
+      },
+      {
+        "kind": "toggle",
+        "label": "I have reviewed the agreement",
+        "value": "Off"
+      },
+      {
+        "kind": "btn",
+        "label": "Continue to signature",
+        "value": ""
+      }
+    ],
+    "related": [
+      "profile",
+      "docs"
+    ]
+  },
+  {
+    "id": "docs",
+    "title": "Member documents",
+    "role": "Staff · owner",
+    "chapter": "Gym operations & growth",
+    "status": "Proposed",
+    "blocks": [
+      {
+        "kind": "row",
+        "label": "Gym agreement",
+        "value": "Signed · 02 Dec"
+      },
+      {
+        "kind": "row",
+        "label": "Photo consent",
+        "value": "Not provided"
+      },
+      {
+        "kind": "row",
+        "label": "Membership terms",
+        "value": "Version 3"
+      },
+      {
+        "kind": "btn",
+        "label": "Request document",
+        "value": ""
+      }
+    ],
+    "related": [
+      "waiver",
+      "profile"
+    ]
+  },
+  {
+    "id": "branch",
+    "title": "Branch overview",
+    "role": "Owner",
+    "chapter": "Gym operations & growth",
+    "status": "Proposed",
+    "blocks": [
+      {
+        "kind": "chips",
+        "label": "Thrissur / Kochi / All",
+        "value": ""
+      },
+      {
+        "kind": "stat",
+        "label": "02",
+        "value": "Managed locations"
+      },
+      {
+        "kind": "row",
+        "label": "Thrissur Main",
+        "value": "32 on floor"
+      },
+      {
+        "kind": "row",
+        "label": "Kochi East",
+        "value": "18 on floor"
+      },
+      {
+        "kind": "btn",
+        "label": "Open Thrissur Main",
+        "value": ""
+      }
+    ],
+    "related": [
+      "occupancy",
+      "permissions"
+    ]
+  },
+  {
+    "id": "permissions",
+    "title": "Team permissions",
+    "role": "Owner",
+    "chapter": "Gym operations & growth",
+    "status": "Proposed",
+    "blocks": [
+      {
+        "kind": "row",
+        "label": "Front desk",
+        "value": "Check-in and member payments"
+      },
+      {
+        "kind": "row",
+        "label": "Trainer",
+        "value": "Assigned coaching clients"
+      },
+      {
+        "kind": "row",
+        "label": "Branch manager",
+        "value": "Thrissur only"
+      },
+      {
+        "kind": "btn",
+        "label": "Review access changes",
+        "value": ""
+      }
+    ],
+    "related": [
+      "audit",
+      "invite"
+    ]
+  },
+  {
+    "id": "audit",
+    "title": "Activity log",
+    "role": "Owner",
+    "chapter": "Gym operations & growth",
+    "status": "Proposed",
+    "blocks": [
+      {
+        "kind": "chips",
+        "label": "All / Payments / Access",
+        "value": ""
+      },
+      {
+        "kind": "row",
+        "label": "10:42 · Maya",
+        "value": "Updated branch access"
+      },
+      {
+        "kind": "row",
+        "label": "10:12 · Dev",
+        "value": "Recorded a renewal"
+      },
+      {
+        "kind": "row",
+        "label": "09:55 · Mira",
+        "value": "Closed class roster"
+      },
+      {
+        "kind": "btn",
+        "label": "View change details",
+        "value": ""
+      }
+    ],
+    "related": [
+      "permissions",
+      "report"
+    ]
+  },
+  {
+    "id": "equipment",
+    "title": "Equipment maintenance",
+    "role": "Staff",
+    "chapter": "Gym operations & growth",
+    "status": "Proposed",
+    "blocks": [
+      {
+        "kind": "photo",
+        "label": "1",
+        "value": "Equipment floor"
+      },
+      {
+        "kind": "row",
+        "label": "Cable station 02",
+        "value": "Inspection due Friday"
+      },
+      {
+        "kind": "row",
+        "label": "Treadmill 04",
+        "value": "Out of service"
+      },
+      {
+        "kind": "row",
+        "label": "Assigned technician",
+        "value": "Maintenance team"
+      },
+      {
+        "kind": "btn",
+        "label": "Create work order",
+        "value": ""
+      }
+    ],
+    "related": [
+      "workorder",
+      "inventory"
+    ]
+  },
+  {
+    "id": "workorder",
+    "title": "Maintenance ticket",
+    "role": "Staff · owner",
+    "chapter": "Gym operations & growth",
+    "status": "Proposed",
+    "blocks": [
+      {
+        "kind": "f",
+        "label": "Asset",
+        "value": "Treadmill 04"
+      },
+      {
+        "kind": "f",
+        "label": "Issue",
+        "value": "Belt alignment"
+      },
+      {
+        "kind": "chips",
+        "label": "Open / In progress / Resolved",
+        "value": ""
+      },
+      {
+        "kind": "row",
+        "label": "Next inspection",
+        "value": "09 Dec"
+      },
+      {
+        "kind": "btn",
+        "label": "Save ticket",
+        "value": ""
+      }
+    ],
+    "related": [
+      "equipment",
+      "inventory"
+    ]
+  },
+  {
+    "id": "inventory",
+    "title": "Stock and supplies",
+    "role": "Staff · owner",
+    "chapter": "Gym operations & growth",
+    "status": "Proposed",
+    "blocks": [
+      {
+        "kind": "stat",
+        "label": "03",
+        "value": "Items below reorder level"
+      },
+      {
+        "kind": "row",
+        "label": "Towels",
+        "value": "12 available · Min 20"
+      },
+      {
+        "kind": "row",
+        "label": "Resistance bands",
+        "value": "8 available · Min 10"
+      },
+      {
+        "kind": "row",
+        "label": "Water bottles",
+        "value": "36 available"
+      },
+      {
+        "kind": "btn",
+        "label": "Receive stock",
+        "value": ""
+      }
+    ],
+    "related": [
+      "shop",
+      "equipment"
+    ]
+  },
+  {
+    "id": "shop",
+    "title": "Front desk sale",
+    "role": "Staff",
+    "chapter": "Gym operations & growth",
+    "status": "Proposed",
+    "blocks": [
+      {
+        "kind": "row",
+        "label": "Water bottle × 1",
+        "value": "₹60"
+      },
+      {
+        "kind": "row",
+        "label": "Resistance band × 1",
+        "value": "₹240"
+      },
+      {
+        "kind": "stat",
+        "label": "₹300",
+        "value": "Basket total"
+      },
+      {
+        "kind": "chips",
+        "label": "Cash / UPI / Card",
+        "value": ""
+      },
+      {
+        "kind": "btn",
+        "label": "Record sale",
+        "value": ""
+      }
+    ],
+    "related": [
+      "inventory",
+      "ledger"
+    ]
+  },
+  {
+    "id": "crm",
+    "title": "Trial follow-ups",
+    "role": "Staff · owner",
+    "chapter": "Gym operations & growth",
+    "status": "Proposed",
+    "blocks": [
+      {
+        "kind": "chips",
+        "label": "Today / Upcoming / Closed",
+        "value": ""
+      },
+      {
+        "kind": "row",
+        "label": "Arun · Trial visit",
+        "value": "Call today at 16:00"
+      },
+      {
+        "kind": "row",
+        "label": "Nisha · Walk-in",
+        "value": "Assign first visit"
+      },
+      {
+        "kind": "row",
+        "label": "Follow-up owner",
+        "value": "Front desk"
+      },
+      {
+        "kind": "btn",
+        "label": "Schedule follow-up",
+        "value": ""
+      }
+    ],
+    "related": [
+      "newmember",
+      "referral"
+    ]
+  },
+  {
+    "id": "referral",
+    "title": "Guest and referral pass",
+    "role": "Member · owner",
+    "chapter": "Gym operations & growth",
+    "status": "Proposed",
+    "blocks": [
+      {
+        "kind": "f",
+        "label": "Guest name",
+        "value": "Dev Paul"
+      },
+      {
+        "kind": "row",
+        "label": "Pass validity",
+        "value": "One visit · 7 days"
+      },
+      {
+        "kind": "row",
+        "label": "Referred by",
+        "value": "Riya Shah"
+      },
+      {
+        "kind": "btn",
+        "label": "Create guest pass",
+        "value": ""
+      }
+    ],
+    "related": [
+      "crm",
+      "kiosk"
+    ]
+  },
+  {
+    "id": "messages",
+    "title": "Coach inbox",
+    "role": "Member · coach",
+    "chapter": "Gym operations & growth",
+    "status": "Proposed",
+    "blocks": [
+      {
+        "kind": "row",
+        "label": "Coach Mira",
+        "value": "How did the session feel?"
+      },
+      {
+        "kind": "row",
+        "label": "Riya Shah",
+        "value": "The last set felt easier."
+      },
+      {
+        "kind": "f",
+        "label": "Reply",
+        "value": "Type a message"
+      },
+      {
+        "kind": "btn",
+        "label": "Send reply",
+        "value": ""
+      }
+    ],
+    "related": [
+      "client",
+      "preferences"
+    ]
+  },
+  {
+    "id": "preferences",
+    "title": "Notification choices",
+    "role": "Member",
+    "chapter": "Gym operations & growth",
+    "status": "Proposed",
+    "blocks": [
+      {
+        "kind": "toggle",
+        "label": "Booking changes",
+        "value": "On"
+      },
+      {
+        "kind": "toggle",
+        "label": "Training reminders",
+        "value": "On"
+      },
+      {
+        "kind": "toggle",
+        "label": "Promotional messages",
+        "value": "Off"
+      },
+      {
+        "kind": "row",
+        "label": "Quiet hours",
+        "value": "21:00–07:00"
+      },
+      {
+        "kind": "btn",
+        "label": "Save preferences",
+        "value": ""
+      }
+    ],
+    "related": [
+      "messages",
+      "consent"
+    ]
+  },
+  {
+    "id": "report",
+    "title": "Gym performance",
+    "role": "Owner",
+    "chapter": "Gym operations & growth",
+    "status": "Proposed",
+    "blocks": [
+      {
+        "kind": "chips",
+        "label": "Week / Month / Quarter",
+        "value": ""
+      },
+      {
+        "kind": "chart",
+        "label": "Visits this week",
+        "value": "32,40,38,45,50,36"
+      },
+      {
+        "kind": "row",
+        "label": "Renewals due",
+        "value": "18 members"
+      },
+      {
+        "kind": "row",
+        "label": "Retention",
+        "value": "86% · sample"
+      },
+      {
+        "kind": "btn",
+        "label": "Export selected period",
+        "value": ""
+      }
+    ],
+    "related": [
+      "analytics",
+      "branch"
+    ]
+  },
+  {
+    "id": "locker",
+    "title": "Locker assignment",
+    "role": "Staff",
+    "chapter": "Gym operations & growth",
+    "status": "Proposed",
+    "blocks": [
+      {
+        "kind": "chips",
+        "label": "Available / Assigned / Maintenance",
+        "value": ""
+      },
+      {
+        "kind": "row",
+        "label": "L-018",
+        "value": "Available"
+      },
+      {
+        "kind": "row",
+        "label": "L-019",
+        "value": "Riya Shah · Day use"
+      },
+      {
+        "kind": "row",
+        "label": "L-020",
+        "value": "Maintenance"
+      },
+      {
+        "kind": "btn",
+        "label": "Assign available locker",
+        "value": ""
+      }
+    ],
+    "related": [
+      "profile",
+      "equipment"
+    ]
+  },
+  {
+    "id": "challenge",
+    "title": "Gym challenge",
+    "role": "Member",
+    "chapter": "Gym operations & growth",
+    "status": "Proposed",
+    "blocks": [
+      {
+        "kind": "photo",
+        "label": "3",
+        "value": "December consistency club"
+      },
+      {
+        "kind": "bar",
+        "label": "Weekly visits",
+        "value": "2/3 sessions"
+      },
+      {
+        "kind": "row",
+        "label": "Visibility",
+        "value": "Opt-in · Alias shown"
+      },
+      {
+        "kind": "btn",
+        "label": "Join challenge",
+        "value": ""
+      }
+    ],
+    "related": [
+      "goals",
+      "history"
+    ]
+  }
+]

@@ -1,3 +1,4 @@
+import '../../../../core/widgets/fitness_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
@@ -72,7 +73,16 @@ class _ScannerState extends ConsumerState<QrScannerScreen> {
             child: const Text('Check in manually')),
         if (!reading && message.isEmpty) const LinearProgressIndicator(),
         if (message.isNotEmpty) ...[
-          Text(message),
+          Semantics(
+              liveRegion: true,
+              child: AnimatedSwitcher(
+                  duration: fitnessMotion(context, 180),
+                  child: ListTile(
+                      key: ValueKey(message),
+                      leading: Icon(message.startsWith('Check-in recorded')
+                          ? Icons.check_circle
+                          : Icons.info_outline),
+                      title: Text(message)))),
           OutlinedButton(
               onPressed: () => setState(() {
                     reading = true;

@@ -43,6 +43,91 @@ service cloud.firestore {
         allow write: if hasRole(tenantId, ['owner', 'staff']);
       }
 
+      match /members/{memberId}/trainingJournal/{entryId} {
+        function ownJournal() {
+          return active(tenantId) && ownMember(memberId);
+        }
+        allow read: if ownJournal();
+        allow create: if ownJournal()
+          && request.resource.data.keys().hasOnly(['type','name','amount','unit','reps','recordedAt'])
+          && request.resource.data.type in ['set','goal','measurement','habit']
+          && request.resource.data.name is string && request.resource.data.name.size() > 0
+          && request.resource.data.name.size() <= 96
+          && request.resource.data.amount is number && request.resource.data.amount > 0
+          && request.resource.data.amount <= 100000
+          && request.resource.data.unit in ['kg','cm','times','sessions']
+          && request.resource.data.reps is int && request.resource.data.reps >= 0 && request.resource.data.reps <= 1000
+          && request.resource.data.recordedAt is timestamp;
+        allow update: if ownJournal() && request.resource.data == resource.data;
+      }
+
+      match /facilityAssets/{asset} {
+        function validAsset() {
+          let d = request.resource.data;
+          return d.keys().hasOnly(['kind','label','status','note','quantity','reorder'])
+            && d.label is string && d.label.size()>0 && d.label.size()<=120
+            && d.note is string && d.note.size()<=120 && d.quantity is int && d.quantity>=0
+            && d.reorder is int && d.reorder>=0
+            && ((d.kind=='equipment' && d.status in ['Ready','Inspection due','Out of service'])
+              || (d.kind=='locker' && d.status in ['Available','Assigned','Maintenance'])
+              || (d.kind=='stock' && d.status=='In stock'));
+        }
+        allow read: if hasRole(tenantId,['owner','staff']);
+        allow create: if hasRole(tenantId,['owner','staff']) && validAsset();
+        allow update: if hasRole(tenantId,['owner','staff']) && validAsset()
+          && request.resource.data.kind==resource.data.kind;
+        match /movements/{id} {
+          allow read: if hasRole(tenantId,['owner','staff']);
+          allow create: if hasRole(tenantId,['owner','staff'])
+            && request.resource.data.keys().hasOnly(['delta','reference','at'])
+            && request.resource.data.delta is int && request.resource.data.delta!=0
+            && request.resource.data.reference is string && request.resource.data.at==request.time;
+        }
+      }
+
+      match /coaching/{memberId} {
+        function coach(uid) {
+          let p=get(/databases/$(database)/documents/users/$(uid)).data;
+          return p.tenantId==tenantId && p.role=='trainer';
+        }
+        function assigned() {
+          return hasRole(tenantId,['trainer']) && resource.data.coachUid==request.auth.uid;
+        }
+        function validProgram() {
+          let d=request.resource.data;
+          return d.keys().hasOnly(['coachUid','name','exercises']) && d.coachUid is string
+            && d.name is string && d.name.size()<=128 && d.exercises is list && d.exercises.size()<=100;
+        }
+        allow read: if hasRole(tenantId,['owner']) || assigned() || (active(tenantId) && ownMember(memberId));
+        allow create: if hasRole(tenantId,['owner']) && validProgram() && coach(request.resource.data.coachUid)
+          && exists(/databases/$(database)/documents/tenants/$(tenantId)/members/$(memberId));
+        allow update: if validProgram() && ((hasRole(tenantId,['owner']) && coach(request.resource.data.coachUid))
+          || (assigned() && request.resource.data.coachUid==resource.data.coachUid));
+        match /messages/{messageId} {
+          function participant() {
+            let assignment=get(/databases/$(database)/documents/tenants/$(tenantId)/coaching/$(memberId)).data;
+            return active(tenantId) && (ownMember(memberId) || (userDoc().role=='trainer' && assignment.coachUid==request.auth.uid));
+          }
+          allow read: if participant();
+          allow create: if participant() && request.resource.data.keys().hasOnly(['text','sender','at'])
+            && request.resource.data.sender==request.auth.uid && request.resource.data.at==request.time
+            && request.resource.data.text is string && request.resource.data.text.size()>0 && request.resource.data.text.size()<=1000;
+        }
+      }
+
+      match /classes/{classId} {
+        allow read: if hasRole(tenantId, ['owner','staff','member','trainer']);
+        allow create: if hasRole(tenantId,['owner','staff'])
+          && request.resource.data.keys().hasOnly(['title','coach','studio','capacity','startsAt','booked'])
+          && request.resource.data.title is string && request.resource.data.title.size() > 0
+          && request.resource.data.coach is string && request.resource.data.studio is string
+          && request.resource.data.capacity is int && request.resource.data.capacity > 0 && request.resource.data.capacity <= 1000
+          && request.resource.data.booked == 0 && request.resource.data.startsAt > request.time;
+        match /roster/{memberId} {
+          allow read: if hasRole(tenantId,['owner','staff','trainer']) || (active(tenantId) && ownMember(memberId));
+        }
+      }
+
       match /plans/{planId} {
         allow read: if active(tenantId);
         allow write: if hasRole(tenantId, ['owner', 'staff']);

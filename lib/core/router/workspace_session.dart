@@ -94,6 +94,8 @@ class WorkspaceSession extends ChangeNotifier {
   }
 
   String? redirect(String path) {
+    // The catalogue uses bundled fixtures and never opens tenant documents.
+    if (path == '/designs' || path.startsWith('/designs/')) return null;
     if (loading) {
       return ['/loading', '/join', '/onboarding'].contains(path)
           ? null
@@ -112,11 +114,21 @@ class WorkspaceSession extends ChangeNotifier {
       final dest = role == 'owner' ? '/subscribe' : '/account';
       return path == dest ? null : dest;
     }
+    if (path == '/performance' && role == 'owner') return null;
+    if (path == '/coaching' && ['trainer', 'member'].contains(role)) {
+      return null;
+    }
+    if (path.startsWith('/coaching/') && ['trainer', 'owner'].contains(role)) {
+      return null;
+    }
     if (role == 'member') {
-      return path == '/member-portal' ? null : '/member-portal';
+      return ['/member-portal', '/classes', '/training', '/rest'].contains(path)
+          ? null
+          : '/member-portal';
     }
     if (role == 'trainer') {
-      return path == '/members' ||
+      return path == '/classes' ||
+              path == '/members' ||
               path.startsWith('/members/') && path != '/members/new' ||
               path == '/member/pass'
           ? null
@@ -128,6 +140,9 @@ class WorkspaceSession extends ChangeNotifier {
       return '/account';
     }
     const deskRoutes = [
+      '/membership-plans',
+      '/facilities',
+      '/classes',
       '/overview',
       '/members',
       '/check-in/scanner',

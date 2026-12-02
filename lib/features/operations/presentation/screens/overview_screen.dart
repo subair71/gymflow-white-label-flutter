@@ -1,3 +1,5 @@
+import '../../../../core/router/workspace_session.dart';
+import '../../../../core/widgets/fitness_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -18,6 +20,18 @@ class OverviewScreen extends ConsumerWidget {
           trailing: IconButton(
               onPressed: () => context.push('/account'),
               icon: const Icon(Icons.account_circle_outlined))),
+      const SizedBox(height: 16),
+      const FitnessPhoto(1, 'Training floor'),
+      if (ref.watch(workspaceSessionProvider).role == 'owner')
+        ListTile(
+            title: const Text('Gym performance'),
+            leading: const Icon(Icons.insights),
+            onTap: () => context.push('/performance')),
+      ListTile(
+          leading: const Icon(Icons.handyman_outlined),
+          title: const Text('Gym operations'),
+          subtitle: const Text('Equipment, lockers and stock'),
+          onTap: () => context.push('/facilities')),
       const SizedBox(height: 20),
       members.when(
           loading: () => const LinearProgressIndicator(),
