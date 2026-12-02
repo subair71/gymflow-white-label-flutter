@@ -16,6 +16,15 @@ import 'package:flutter/foundation.dart'
 /// ```
 class DefaultFirebaseOptions {
   static FirebaseOptions get currentPlatform {
+    if (const bool.fromEnvironment('GYMFLOW_CLOSED_TEST')) {
+      if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) {
+        throw UnsupportedError('The closed test is configured for Android.');
+      }
+      if (closedTestAndroid.apiKey.isEmpty) {
+        throw StateError('Supply the closed-test Firebase Android client key.');
+      }
+      return closedTestAndroid;
+    }
     if (kIsWeb) {
       return web;
     }
@@ -48,6 +57,14 @@ class DefaultFirebaseOptions {
         );
     }
   }
+
+  static const closedTestAndroid = FirebaseOptions(
+    apiKey: String.fromEnvironment('GYMFLOW_TEST_FIREBASE_API_KEY'),
+    appId: '1:310703240883:android:13ee8b9443839c3244e2c6',
+    messagingSenderId: '310703240883',
+    projectId: 'gymflow-closed-testing',
+    storageBucket: 'gymflow-closed-testing.firebasestorage.app',
+  );
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyAC13_R649XJ6c0CPRtcxaGJYfKyDGAKHc',

@@ -6,10 +6,12 @@ class LocalCacheService {
   LocalCacheService._();
   static final LocalCacheService instance = LocalCacheService._();
 
-  static const _brandBoxName = 'brand_config_box';
-  static const _membersBoxName = 'members_cache_box';
-  static const _syncQueueBoxName = 'sync_queue_box';
-  static const _activeTenantKey = 'active_tenant_id';
+  static const _prefix =
+      bool.fromEnvironment('GYMFLOW_CLOSED_TEST') ? 'closed_test_' : '';
+  static const _brandBoxName = '${_prefix}brand_config_box';
+  static const _membersBoxName = '${_prefix}members_cache_box';
+  static const _syncQueueBoxName = '${_prefix}sync_queue_box';
+  static const _activeTenantKey = '${_prefix}active_tenant_id';
 
   late Box<String> _brandBox;
   late Box<String> _membersBox;
