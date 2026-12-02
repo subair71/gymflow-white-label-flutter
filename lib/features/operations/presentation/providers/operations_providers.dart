@@ -107,10 +107,11 @@ class RenewalsDueNotifier extends Notifier<List<RenewalDueItem>> {
         return RenewalDueItem(
           memberId: m.id,
           memberName: m.fullName,
-          planAndDueLabel: daysLeft < 0
-              ? '${m.planName} · Overdue ${daysLeft.abs()}d'
-              : '${m.planName} · Due in ${daysLeft}d',
+          planName: m.planName,
           amount: 1499,
+          dueBadge: daysLeft < 0
+              ? 'Overdue ${daysLeft.abs()}d'
+              : 'Due in ${daysLeft}d',
           isOverdue: daysLeft < 0,
         );
       }).toList();

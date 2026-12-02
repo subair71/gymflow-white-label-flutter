@@ -47,7 +47,7 @@ class SubscriptionService {
   }) async {
     final result = await Purchases.purchasePackage(package);
     final active =
-        result.customerInfo.entitlements.active.containsKey(entitlementId);
+        result.entitlements.active.containsKey(entitlementId);
     if (active) {
       await _syncTenantStatus(tenantId, 'active');
     }

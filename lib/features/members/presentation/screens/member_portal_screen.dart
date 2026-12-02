@@ -117,7 +117,7 @@ class MemberPortalScreen extends ConsumerWidget {
               _PortalTile(
                 icon: Icons.fitness_center_rounded,
                 title: 'Workout Plan',
-                subtitle: 'Today's classes',
+                subtitle: "Today's classes",
                 color: cs.tertiary,
                 onTap: () => context.push('/schedule'),
               ),
