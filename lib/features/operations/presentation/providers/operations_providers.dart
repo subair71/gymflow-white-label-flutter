@@ -38,7 +38,7 @@ final firestoreCheckInsStreamProvider =
       final d = doc.data();
       final checkedAt = DateTime.tryParse(d['checkedInAt'] as String? ?? '');
       final timeLabel = checkedAt != null
-          ? DateFormat('hh:mm a').format(checkedAt)
+          ? DateFormat('hh:mm a').format(checkedAt.toLocal())
           : 'Just now';
       return CheckInRecord(
         memberId: d['memberId'] as String? ?? doc.id,

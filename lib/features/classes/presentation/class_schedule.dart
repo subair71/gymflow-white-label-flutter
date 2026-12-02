@@ -1,30 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import '../../../core/router/workspace_session.dart';
 import '../../../core/widgets/fitness_layout.dart';
 import '../domain/class_repository.dart';
-import '../data/firebase_class_repository.dart';
 
-final classRepositoryProvider = Provider<ClassRepository>((ref) =>
-    FirebaseClassRepository(
-        FirebaseFirestore.instance, FirebaseFunctions.instance));
-final timetableProvider = StreamProvider.autoDispose<List<GymClass>>((ref) {
-  final gym = ref.watch(workspaceSessionProvider).tenantId;
-  if (gym == null) return Stream.value([]);
-  final now = DateTime.now();
-  return ref
-      .watch(classRepositoryProvider)
-      .upcoming(gym, DateTime(now.year, now.month, now.day));
-});
-final seatProvider = StreamProvider.autoDispose
-    .family<ClassSeat?, ({String gym, String id, String member})>((ref, k) =>
-        ref.watch(classRepositoryProvider).ownSeat(k.gym, k.id, k.member));
-final rosterProvider = StreamProvider.autoDispose
-    .family<List<ClassSeat>, ({String gym, String id})>(
-        (ref, k) => ref.watch(classRepositoryProvider).roster(k.gym, k.id));
+import 'class_providers.dart';
+
 String _when(BuildContext context, DateTime date) {
   final l = MaterialLocalizations.of(context);
   return '${l.formatMediumDate(date)} · ${l.formatTimeOfDay(TimeOfDay.fromDateTime(date))}';
@@ -35,6 +18,9 @@ class ClassSchedule extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final role = ref.watch(workspaceSessionProvider).role;
+    final day = ref.watch(timetableDayProvider), now = DateTime.now();
+    final selectedDay =
+        day == null ? null : DateTime(now.year, now.month, now.day + day);
     return Scaffold(
         appBar: AppBar(title: const Text('Class timetable'), actions: [
           if (['owner', 'staff'].contains(role))
@@ -50,18 +36,39 @@ class ClassSchedule extends ConsumerWidget {
               onPressed: () => context.push('/personal-training'),
               icon: const Icon(Icons.sports),
               label: const Text('Personal training appointments')),
+          Wrap(spacing: 8, children: [
+            for (final option in <int?>[null, 0, 1, 2])
+              ChoiceChip(
+                  label: Text(option == null
+                      ? 'All'
+                      : option == 0
+                          ? 'Today'
+                          : option == 1
+                              ? 'Tomorrow'
+                              : MaterialLocalizations.of(context)
+                                  .formatShortDate(DateTime(
+                                      now.year, now.month, now.day + 2))),
+                  selected: day == option,
+                  onSelected: (_) =>
+                      ref.read(timetableDayProvider.notifier).state = option)
+          ]),
           const SizedBox(height: 14),
           ref.watch(timetableProvider).when(
               loading: () => const LinearProgressIndicator(),
               error: (_, __) => TextButton(
                   onPressed: () => ref.invalidate(timetableProvider),
                   child: const Text('Retry timetable')),
-              data: (items) => Column(children: [
-                    if (items.isEmpty)
-                      const ListTile(title: Text('No classes scheduled')),
-                    for (final item in items)
-                      _ClassCard(key: ValueKey(item.id), item: item)
-                  ]))
+              data: (rows) {
+                final items = rows.where((i) =>
+                    selectedDay == null ||
+                    DateUtils.isSameDay(selectedDay, i.startsAt));
+                return Column(children: [
+                  if (items.isEmpty)
+                    const ListTile(title: Text('No classes scheduled')),
+                  for (final item in items)
+                    _ClassCard(key: ValueKey(item.id), item: item)
+                ]);
+              })
         ]));
   }
 }

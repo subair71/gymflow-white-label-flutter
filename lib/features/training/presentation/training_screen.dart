@@ -1,4 +1,5 @@
 import 'widgets/progress_panel.dart';
+import 'widgets/weekly_training.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -54,7 +55,8 @@ class TrainingScreen extends ConsumerWidget {
               icon: const Icon(Icons.account_circle_outlined))
         ]),
         body: ListView(padding: const EdgeInsets.all(16), children: [
-          const FitnessPhoto(0, 'Today on the training floor'),
+          const WorkoutHero('Today on the training floor'),
+          const WeeklyTraining(),
           FilledButton(
               onPressed: () => context.push('/workout'),
               child: const Text('Open my workout')),

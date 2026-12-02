@@ -1,3 +1,4 @@
+import { checkBranch } from "./branch_scope";
 import { getFirestore, FieldValue } from "firebase-admin/firestore";
 import { HttpsError, onCall } from "firebase-functions/v2/https";
 
@@ -36,6 +37,7 @@ export const recordRetailSale = onCall(async ({ auth, data }) => {
     const p = (await tx.get(db.doc("users/" + auth.uid))).data();
     if (!p?.tenantId || !["owner", "staff"].includes(p.role))
       throw new HttpsError("permission-denied", "Front desk access required.");
+    checkBranch(data.branch, p.tenantId, p.branchCount);
     const gym = db.doc("tenants/" + p.tenantId),
       receipt = gym.collection("shopReceipts").doc(id);
     const [tenant, existing] = await tx.getAll(gym, receipt);

@@ -5,7 +5,8 @@ import '../domain/pt_repository.dart';
 class FirebasePtRepository implements PtRepository {
   final FirebaseFirestore db;
   final FirebaseFunctions functions;
-  FirebasePtRepository(this.db, this.functions);
+  FirebasePtRepository(this.db, this.functions, this.branch);
+  final String? branch;
   DocumentReference<Map<String, dynamic>> _gym(String id) =>
       db.collection('tenants').doc(id);
   @override
@@ -48,7 +49,7 @@ class FirebasePtRepository implements PtRepository {
   Future<void> _call(String action, Map<String, Object> fields) async {
     await functions
         .httpsCallable('managePersonalTraining')
-        .call({'action': action, ...fields});
+        .call({'branch': branch, 'action': action, ...fields});
   }
 
   @override

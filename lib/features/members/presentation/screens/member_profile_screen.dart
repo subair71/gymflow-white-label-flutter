@@ -70,6 +70,11 @@ class MemberProfileScreen extends ConsumerWidget {
                     path: '/personal-training',
                     queryParameters: {'member': member.id}).toString()),
                 child: const Text('PT package and credits')),
+          if (['owner', 'staff']
+              .contains(ref.watch(workspaceSessionProvider).role))
+            OutlinedButton(
+                onPressed: () => context.push('/membership-pause/${member.id}'),
+                child: const Text('Schedule membership pause')),
           if (ref.watch(workspaceSessionProvider).role != 'trainer')
             FilledButton(
                 onPressed: () => context.push(Uri(

@@ -175,6 +175,16 @@ try {
   await assertFails(
     getDoc(doc(member, "tenants/a/ptSlots/slot/private/booking")),
   );
+  await env.withSecurityRulesDisabled(async ctx=>{
+    const db=ctx.firestore();
+    await setDoc(doc(db,"tenants/other-location"),{ownerUid:"o",accessUntil:Timestamp.fromMillis(Date.now()+86400000)});
+    await setDoc(doc(db,"tenants/other-location/members/local"),{fullName:"Local"});
+    await updateDoc(doc(db,"users/o"),{tenantId:"other-location"});
+  });
+  await assertFails(getDoc(doc(staff,"tenants/other-location/members/local")));
+  await assertSucceeds(getDoc(doc(owner,"tenants/other-location/members/local")));
+  await assertFails(getDoc(doc(owner,"tenants/a/members/m")));
+  await assertSucceeds(getDoc(doc(staff,"tenants/a/members/m")));
   console.log(
     "Tenant, member privacy, roster and facility access checks passed.",
   );

@@ -1,3 +1,7 @@
+import 'workspace_companion.dart';
+import '../../features/branches/presentation/branches_screen.dart';
+import '../../features/insights/presentation/activity_screen.dart';
+import '../../features/member_services/presentation/membership_pause_screen.dart';
 import '../../features/retail/presentation/retail_screen.dart';
 import '../../features/front_desk/presentation/desk_screen.dart';
 import '../../features/personal_training/presentation/pt_screen.dart';
@@ -56,6 +60,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           path: '/loading',
           builder: (_, __) =>
               const Scaffold(body: Center(child: CircularProgressIndicator()))),
+      GoRoute(path: '/branches', builder: (_, __) => const BranchesScreen()),
       GoRoute(path: '/account', builder: (_, __) => const WorkspaceAccount()),
       GoRoute(path: '/join', builder: (_, __) => const GymInvitationScreen()),
       GoRoute(
@@ -72,7 +77,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/subscribe',
-        builder: (_, __) => const SubscriptionPaywallScreen(),
+        builder: (_, __) =>
+            SubscriptionPaywallScreen(key: ValueKey(session.tenantId)),
       ),
       GoRoute(path: '/designs', builder: (_, __) => const DesignPreview()),
       GoRoute(
@@ -81,6 +87,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       ShellRoute(
         navigatorKey: _shellNavigatorKey,
         builder: (context, state, child) => AppShell(
+          key: ValueKey(session.tenantId),
+          companion: WorkspaceCompanion(state.uri.path, session.role ?? ''),
           currentLocation: state.uri.path,
           child: child,
         ),
@@ -90,6 +98,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               builder: (_, s) =>
                   PtScreen(member: s.uri.queryParameters['member'])),
           GoRoute(path: '/retail', builder: (_, __) => const RetailScreen()),
+          GoRoute(
+              path: '/activity-log',
+              builder: (_, __) => const ActivityScreen()),
+          GoRoute(
+              path: '/membership-pause/:id',
+              builder: (_, s) =>
+                  MembershipPauseScreen(s.pathParameters['id']!)),
           GoRoute(path: '/workout', builder: (_, __) => const WorkoutScreen()),
           GoRoute(
               path: '/occupancy', builder: (_, __) => const OccupancyScreen()),

@@ -37,6 +37,18 @@ class FitnessPhoto extends StatelessWidget {
       );
 }
 
+class WorkoutHero extends StatelessWidget {
+  final String label;
+  const WorkoutHero(this.label, {super.key});
+  @override
+  Widget build(BuildContext context) => HeroMode(
+      enabled: !MediaQuery.disableAnimationsOf(context),
+      child: Hero(
+          tag: 'workout-photo',
+          child: Material(
+              type: MaterialType.transparency, child: FitnessPhoto(0, label))));
+}
+
 /// The same detail subtree survives rotation, preserving form drafts and focus.
 class FitnessPanes extends StatelessWidget {
   final Widget contextPane;

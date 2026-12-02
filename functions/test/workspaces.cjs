@@ -59,6 +59,8 @@ main()
   .then(() => require("./class-bookings.cjs")())
   .then(() => require("./personal-training.cjs")())
   .then(() => require("./retail.cjs")())
+  .then(() => require("./pause.cjs")())
+  .then(() => require("./branches.cjs")())
   .catch((e) => {
     console.error(e);
     process.exitCode = 1;

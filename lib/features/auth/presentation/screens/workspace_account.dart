@@ -22,6 +22,12 @@ class WorkspaceAccount extends ConsumerWidget {
                   : session.active
                       ? 'Your gym account'
                       : 'Gym access is paused. Contact the gym owner.'),
+          if (session.role == 'owner')
+            ListTile(
+                title: const Text('My branches'),
+                subtitle: Text(session.tenantId ?? ''),
+                leading: const Icon(Icons.storefront),
+                onTap: () => context.push('/branches')),
           if (session.tenantId == null) ...[
             TextButton(
                 onPressed: () => context.go('/onboarding'),
@@ -46,6 +52,13 @@ class WorkspaceAccount extends ConsumerWidget {
             TextButton(
                 onPressed: () => context.push('/guests'),
                 child: const Text('Guest passes and referrals')),
+          if (session.active &&
+              session.role == 'member' &&
+              session.memberId != null)
+            TextButton(
+                onPressed: () =>
+                    context.push('/membership-pause/${session.memberId}'),
+                child: const Text('My membership pauses')),
           const PrivacyPolicyLink(),
           TextButton(
               onPressed: () => ref.read(authRepositoryProvider).signOut(),
@@ -116,6 +129,7 @@ class _GymInvitationState extends ConsumerState<GymInvitationScreen> {
         final result = await FirebaseFunctions.instance
             .httpsCallable('createGymInvite')
             .call({
+          'branch': ref.read(workspaceSessionProvider).tenantId,
           'role': widget.memberId == null ? role : 'member',
           'memberId': widget.memberId
         });

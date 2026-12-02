@@ -21,6 +21,8 @@ class WorkspaceSession extends ChangeNotifier {
   bool loading = true;
   String? uid, tenantId, role, memberId, error;
   DateTime? until;
+  String? billingCustomer;
+  int billingSlot = 1;
   bool get active => until?.isAfter(DateTime.now()) == true;
 
   void _userChanged(User? user) {
@@ -30,6 +32,8 @@ class WorkspaceSession extends ChangeNotifier {
     uid = user?.uid;
     tenantId = role = memberId = error = null;
     until = null;
+    billingCustomer = null;
+    billingSlot = 1;
     loading = user != null;
     ref.read(tenantBrandProvider.notifier).switchTenant(
         TenantBrandConfig.fromJson({'gymName': 'GymFlow', 'tenantId': ''}));
@@ -63,6 +67,8 @@ class WorkspaceSession extends ChangeNotifier {
           return;
         }
         error = null;
+        billingSlot = (brand['billingSlot'] as int?) ?? 1;
+        billingCustomer = (brand['billingCustomer'] as String?) ?? id;
         until = (brand['accessUntil'] as Timestamp?)?.toDate();
         final config = TenantBrandConfig.fromJson({...brand, 'tenantId': id});
         ref.read(tenantBrandProvider.notifier).switchTenant(config);
@@ -96,6 +102,7 @@ class WorkspaceSession extends ChangeNotifier {
   String? redirect(String path) {
     // The catalogue uses bundled fixtures and never opens tenant documents.
     if (path == '/designs' || path.startsWith('/designs/')) return null;
+    if (path == '/branches' && uid != null && role == 'owner') return null;
     if (loading) {
       return ['/loading', '/join', '/onboarding'].contains(path)
           ? null
@@ -123,6 +130,12 @@ class WorkspaceSession extends ChangeNotifier {
       return null;
     }
     if (path == '/agreements' && ['owner', 'staff', 'member'].contains(role)) {
+      return null;
+    }
+    if (path == '/activity-log' && role == 'owner') return null;
+    if (path.startsWith('/membership-pause/') &&
+        (['owner', 'staff'].contains(role) ||
+            (role == 'member' && path == '/membership-pause/$memberId'))) {
       return null;
     }
     if (path == '/performance' && role == 'owner') return null;

@@ -1,3 +1,5 @@
+import { checkBranch } from "./branch_scope";
+import { pausedAt } from "./membership_pause";
 import { getFirestore, Timestamp, FieldValue } from "firebase-admin/firestore";
 import { HttpsError, onCall } from "firebase-functions/v2/https";
 
@@ -18,6 +20,7 @@ export const managePersonalTraining = onCall(async ({ auth, data }) => {
   return db.runTransaction(async (tx) => {
     const profile = (await tx.get(db.doc("users/" + uid))).data();
     if (!profile?.tenantId) throw invalid("Join a gym first.");
+    checkBranch(data.branch, profile.tenantId, profile.branchCount);
     const gym = db.doc("tenants/" + profile.tenantId),
       role = profile.role;
     if (!((await tx.get(gym)).get("accessUntil")?.toMillis() > Date.now()))
@@ -139,6 +142,7 @@ export const managePersonalTraining = onCall(async ({ auth, data }) => {
       if (
         !m ||
         !["active", "expiring"].includes(m.status) ||
+        pausedAt(m, current.start.toMillis()) ||
         !(Date.parse(m.expiryDate) > current.start.toMillis())
       )
         throw invalid("An active membership on the session date is required.");

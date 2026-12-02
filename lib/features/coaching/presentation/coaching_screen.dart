@@ -7,6 +7,7 @@ import '../../../core/widgets/fitness_layout.dart';
 import '../domain/coaching_repository.dart';
 
 import 'coaching_providers.dart';
+import 'assessment_panel.dart';
 
 class CoachingScreen extends ConsumerWidget {
   final String? member;
@@ -152,6 +153,9 @@ class _ClientProgramState extends ConsumerState<_ClientProgram> {
                   FilledButton(
                       onPressed: () => compose(p, false),
                       child: const Text('Edit training program')),
+                if (p != null && widget.role != 'owner')
+                  AssessmentPanel(widget.client,
+                      coach: widget.role == 'trainer' ? widget.uid : null),
                 if (p != null && widget.role == 'member')
                   FilledButton(
                       onPressed: () => context.push('/training'),

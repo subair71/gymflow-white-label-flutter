@@ -1,3 +1,4 @@
+import '../data/firestore_assessment_repository.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/router/workspace_session.dart';
@@ -19,3 +20,9 @@ final assignedClientsProvider =
   if (s.tenantId == null || s.uid == null) return Stream.value([]);
   return ref.watch(coachingRepoProvider).watchClients(s.tenantId!, s.uid!);
 });
+
+final assessmentRepositoryProvider = Provider<AssessmentRepository>(
+    (ref) => FirestoreAssessments(FirebaseFirestore.instance));
+final clientAssessments = StreamProvider.autoDispose
+    .family<List<CoachAssessment>, ClientRef>((ref, k) =>
+        ref.watch(assessmentRepositoryProvider).watch(k.gym, k.member));

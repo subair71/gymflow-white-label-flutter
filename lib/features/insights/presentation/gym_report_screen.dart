@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/router/workspace_session.dart';
@@ -24,6 +25,9 @@ class GymReportScreen extends ConsumerWidget {
       appBar: AppBar(title: const Text('Gym performance')),
       body: ListView(padding: const EdgeInsets.all(16), children: [
         const FitnessPhoto(1, 'Gym performance'),
+        OutlinedButton(
+            onPressed: () => context.push('/activity-log'),
+            child: const Text('View activity log')),
         const SizedBox(height: 12),
         Wrap(spacing: 8, children: [
           for (final d in [7, 30, 90])

@@ -5,7 +5,8 @@ import '../domain/retail_repository.dart';
 class FirebaseRetailRepository implements RetailRepository {
   final FirebaseFirestore db;
   final FirebaseFunctions functions;
-  FirebaseRetailRepository(this.db, this.functions);
+  FirebaseRetailRepository(this.db, this.functions, this.branch);
+  final String? branch;
   DocumentReference<Map<String, dynamic>> _gym(String gym) =>
       db.collection('tenants').doc(gym);
   @override
@@ -37,6 +38,7 @@ class FirebaseRetailRepository implements RetailRepository {
   Future<void> checkout(
       String id, String method, List<BasketItem> basket) async {
     await functions.httpsCallable('recordRetailSale').call({
+      'branch': branch,
       'id': id,
       'method': method,
       'lines': [

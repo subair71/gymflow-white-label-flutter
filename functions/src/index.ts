@@ -242,3 +242,7 @@ export { changeClassBooking, releaseClassOffers } from "./classes";
 export {trackGymEntry} from "./attendance";
 export {managePersonalTraining} from "./personal_training";
 export {recordRetailSale} from "./retail";
+export {scheduleMembershipPause} from "./membership_pause";
+export {auditGymPayment,auditRetailReceipt,auditMembershipPause,auditFacilityChange} from "./audit";
+
+export {changeGymBranch,listGymBranches} from "./branches";

@@ -1,3 +1,4 @@
+import '../../../core/router/workspace_session.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -5,8 +6,8 @@ import '../data/firebase_pt_repository.dart';
 import '../domain/pt_repository.dart';
 
 final ptRepositoryProvider = Provider<PtRepository>((ref) =>
-    FirebasePtRepository(
-        FirebaseFirestore.instance, FirebaseFunctions.instance));
+    FirebasePtRepository(FirebaseFirestore.instance, FirebaseFunctions.instance,
+        ref.watch(workspaceSessionProvider.select((s) => s.tenantId))));
 typedef PtMember = ({String gym, String member});
 final ptTimetable =
     StreamProvider.autoDispose.family<List<PtSlot>, String>((ref, gym) {

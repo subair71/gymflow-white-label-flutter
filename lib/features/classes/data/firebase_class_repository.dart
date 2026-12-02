@@ -5,7 +5,8 @@ import '../domain/class_repository.dart';
 class FirebaseClassRepository implements ClassRepository {
   final FirebaseFirestore db;
   final FirebaseFunctions functions;
-  FirebaseClassRepository(this.db, this.functions);
+  FirebaseClassRepository(this.db, this.functions, this.branch);
+  final String? branch;
   CollectionReference<Map<String, dynamic>> _classes(String gym) =>
       db.collection('tenants').doc(gym).collection('classes');
   @override
@@ -58,6 +59,7 @@ class FirebaseClassRepository implements ClassRepository {
   @override
   Future<void> change(String id, String action, {String? member}) async {
     await functions.httpsCallable('changeClassBooking').call({
+      'branch': branch,
       'classId': id,
       'action': action,
       if (member != null) 'memberId': member

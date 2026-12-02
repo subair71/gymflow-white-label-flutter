@@ -150,6 +150,16 @@ service cloud.firestore {
           && exists(/databases/$(database)/documents/tenants/$(tenantId)/members/$(memberId));
         allow update: if validProgram() && ((hasRole(tenantId,['owner']) && coach(request.resource.data.coachUid))
           || (assigned() && request.resource.data.coachUid==resource.data.coachUid));
+        match /assessments/{id} {
+          function assignedCoach() {
+            return hasRole(tenantId,['trainer']) && get(/databases/$(database)/documents/tenants/$(tenantId)/coaching/$(memberId)).data.coachUid==request.auth.uid;
+          }
+          allow read: if assignedCoach() || (active(tenantId) && ownMember(memberId));
+          allow create: if assignedCoach() && request.resource.data.keys().hasOnly(['coach','movement','observation','review','recorded'])
+            && request.resource.data.coach==request.auth.uid && request.resource.data.movement is string && request.resource.data.movement.size()>0 && request.resource.data.movement.size()<=96
+            && request.resource.data.observation is string && request.resource.data.observation.size()>0 && request.resource.data.observation.size()<=800
+            && request.resource.data.review is timestamp && request.resource.data.recorded==request.time;
+        }
         match /messages/{messageId} {
           function participant() {
             let assignment=get(/databases/$(database)/documents/tenants/$(tenantId)/coaching/$(memberId)).data;
@@ -209,6 +219,10 @@ service cloud.firestore {
         allow update: if hasRole(tenantId, ['owner', 'staff']) && request.resource.data == resource.data;
       }
 
+      match /activityLog/{id} {allow read: if hasRole(tenantId,['owner']);}
+      match /members/{memberId}/pauseHistory/{id} {
+        allow read: if hasRole(tenantId,['owner','staff']) || (active(tenantId) && ownMember(memberId));
+      }
       match /shopReceipts/{receipt} {allow read: if hasRole(tenantId,['owner','staff']);}
       match /guestPasses/{code} {
         function desk() {return hasRole(tenantId,['owner','staff']);}

@@ -1,3 +1,5 @@
+import { checkBranch } from "./branch_scope";
+import { pausedAt } from "./membership_pause";
 import * as admin from "firebase-admin";
 import { onSchedule } from "firebase-functions/v2/scheduler";
 import { HttpsError, onCall } from "firebase-functions/v2/https";
@@ -17,6 +19,7 @@ export const changeClassBooking = onCall(async ({ auth, data }) => {
   return db.runTransaction(async (tx) => {
     const profile = await tx.get(db.doc(`users/${auth.uid}`));
     const gymId = profile.get("tenantId");
+    checkBranch(data.branch, gymId, profile.get("branchCount") || 1);
     const role = profile.get("role");
     if (typeof gymId !== "string")
       throw new HttpsError("permission-denied", "Gym unavailable.");
@@ -46,6 +49,10 @@ export const changeClassBooking = onCall(async ({ auth, data }) => {
       const m = person.data()!;
       if (
         !["active", "expiring"].includes(m.status) ||
+        pausedAt(
+          m,
+          action === "arrive" ? Date.now() : cls.get("startsAt").toMillis(),
+        ) ||
         !(Date.parse(m.expiryDate) > Date.now())
       )
         throw new HttpsError("failed-precondition", "Membership is inactive.");

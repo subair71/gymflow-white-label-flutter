@@ -18,3 +18,16 @@ abstract interface class CoachingRepository {
   Stream<List<CoachingMessage>> messages(String gym, String member);
   Future<void> send(String gym, String member, String sender, String text);
 }
+
+class CoachAssessment {
+  final String movement, observation;
+  final DateTime recorded, review;
+  const CoachAssessment(
+      this.movement, this.observation, this.recorded, this.review);
+}
+
+abstract interface class AssessmentRepository {
+  Stream<List<CoachAssessment>> watch(String gym, String member);
+  Future<void> record(String gym, String member, String coach, String movement,
+      String observation, DateTime review);
+}

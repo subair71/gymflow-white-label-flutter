@@ -27,3 +27,18 @@ test("missing entitlement, wrong store and sandbox are rejected in production", 
   assert.equal(paidUntil(info({ is_sandbox: true }), false), 0);
   assert.equal(paidUntil(info({ is_sandbox: true }), true), Date.parse(end));
 });
+test("branch subscriptions expire independently and a single Play product cannot unlock two branches", () => {
+  const customer = info(
+    {},
+    {
+      pro_gym: { product_identifier: "pro", expires_date: end },
+      pro_gym_branch_2: { product_identifier: "second", expires_date: grace },
+    },
+  );
+  customer.subscriber.subscriptions.second = { store: "play_store" };
+  assert.equal(paidUntil(customer, false, 1), Date.parse(end));
+  assert.equal(paidUntil(customer, false, 2), Date.parse(grace));
+  assert.equal(paidUntil(customer, false, 3), 0);
+  customer.subscriber.entitlements.pro_gym_branch_2.product_identifier = "pro";
+  assert.equal(paidUntil(customer, false, 2), 0);
+});

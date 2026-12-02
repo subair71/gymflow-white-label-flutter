@@ -62,7 +62,7 @@ class _WorkoutState extends ConsumerState<WorkoutScreen> {
     return Scaffold(
         appBar: AppBar(title: const Text('My workout')),
         body: ListView(padding: const EdgeInsets.all(16), children: [
-          const FitnessPhoto(0, 'Strength training'),
+          const WorkoutHero('Strength training'),
           if (error != null) Text(error!),
           ref.watch(workoutsProvider).when(
               loading: () => const LinearProgressIndicator(),
