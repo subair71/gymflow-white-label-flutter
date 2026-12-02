@@ -52,7 +52,9 @@ class MemberDigitalPassScreen extends ConsumerWidget {
                               size: 240,
                               backgroundColor: Colors.white))
                     else
-                      const Text('Pass inactive'),
+                      Text(m.pausedAt(DateTime.now())
+                          ? 'Membership paused until ${MaterialLocalizations.of(context).formatMediumDate(m.pauseEnd!.toLocal())}'
+                          : 'Pass inactive'),
                     Center(child: SelectableText(id)),
                   ]);
                 }));

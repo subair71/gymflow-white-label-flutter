@@ -1,3 +1,5 @@
+import '../../../memberships/domain/membership_plan.dart';
+import '../../../memberships/data/firestore_membership_plans.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -26,6 +28,7 @@ class RecordPaymentScreen extends ConsumerStatefulWidget {
 class _RecordPaymentScreenState extends ConsumerState<RecordPaymentScreen> {
   final _amountCtrl = TextEditingController();
   String _method = 'card';
+  MembershipPlan selectedPlan = MembershipPlan.standard;
   bool _sendReceipt = false;
   bool _submitting = false;
 
@@ -53,12 +56,12 @@ class _RecordPaymentScreenState extends ConsumerState<RecordPaymentScreen> {
             memberId: widget.memberId,
             memberName: widget.memberName,
             memberPhone: widget.memberPhone,
-            planId: 'monthly_standard',
-            planName: 'Monthly Standard',
+            planId: selectedPlan.id,
+            planName: selectedPlan.name,
             amount: amount,
             currency: brand.currencySymbol.trim(),
             method: _method,
-            durationDays: 30,
+            durationDays: selectedPlan.days,
             sendWhatsAppReceipt: _sendReceipt,
           );
       if (mounted) {
@@ -121,6 +124,33 @@ class _RecordPaymentScreenState extends ConsumerState<RecordPaymentScreen> {
               subtitle: Text(widget.memberPhone),
             ),
           ),
+          const SizedBox(height: 12),
+          ref.watch(availablePlansProvider).when(
+              loading: () => const LinearProgressIndicator(),
+              error: (_, __) => const Text(
+                  'Plan catalogue unavailable. Monthly Standard can still be recorded.'),
+              data: (plans) => DropdownButtonFormField<String>(
+                    initialValue: plans.any((p) => p.id == selectedPlan.id)
+                        ? selectedPlan.id
+                        : MembershipPlan.standard.id,
+                    decoration:
+                        const InputDecoration(labelText: 'Membership plan'),
+                    items: [
+                      for (final plan in plans)
+                        DropdownMenuItem(
+                            value: plan.id,
+                            child: Text('${plan.name} · ${plan.days} days'))
+                    ],
+                    onChanged: _submitting
+                        ? null
+                        : (id) {
+                            final plan = plans.firstWhere((p) => p.id == id);
+                            setState(() => selectedPlan = plan);
+                            if (plan.price != null) {
+                              _amountCtrl.text = plan.price!.toStringAsFixed(2);
+                            }
+                          },
+                  )),
           const SizedBox(height: 12),
           Card(
             child: Padding(
@@ -195,7 +225,7 @@ class _RecordPaymentScreenState extends ConsumerState<RecordPaymentScreen> {
               secondary: Icon(Icons.receipt_long_outlined, color: cs.primary),
               title: const Text('Send WhatsApp Receipt'),
               subtitle: const Text(
-                'Sends invoice confirmation & extends membership by 30 days',
+                'Send an invoice confirmation for this payment',
               ),
             ),
           ),
@@ -212,8 +242,9 @@ class _RecordPaymentScreenState extends ConsumerState<RecordPaymentScreen> {
                     ),
                   )
                 : const Icon(Icons.check_circle_outline, size: 18),
-            label:
-                Text(_submitting ? 'Processing...' : 'Confirm & Extend (+30d)'),
+            label: Text(_submitting
+                ? 'Processing...'
+                : 'Confirm & Extend (+${selectedPlan.days}d)'),
           ),
         ],
       ),

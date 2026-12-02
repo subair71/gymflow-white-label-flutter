@@ -10,7 +10,12 @@ class MembershipPlansScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final gym = ref.watch(workspaceSessionProvider).tenantId;
     return Scaffold(
-        appBar: AppBar(title: const Text('Membership payments')),
+        appBar: AppBar(title: const Text('Membership payments'), actions: [
+          IconButton(
+              tooltip: 'Manage membership plans',
+              onPressed: () => context.push('/membership-plans'),
+              icon: const Icon(Icons.tune))
+        ]),
         body: StreamBuilder(
             stream: FirebaseFirestore.instance
                 .collection('tenants/$gym/payments')

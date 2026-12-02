@@ -1,3 +1,24 @@
+import '../../features/branches/presentation/team_screen.dart';
+import '../../features/facilities/presentation/work_orders_screen.dart';
+import '../../features/families/presentation/family_screen.dart';
+import '../../features/challenges/presentation/challenge_screen.dart';
+import 'workspace_companion.dart';
+import '../../features/branches/presentation/branches_screen.dart';
+import '../../features/insights/presentation/activity_screen.dart';
+import '../../features/member_services/presentation/membership_pause_screen.dart';
+import '../../features/retail/presentation/retail_screen.dart';
+import '../../features/front_desk/presentation/desk_screen.dart';
+import '../../features/personal_training/presentation/pt_screen.dart';
+import '../../features/member_services/presentation/member_services_screen.dart';
+import '../../features/training/presentation/workout_screen.dart';
+import '../../features/operations/presentation/screens/occupancy_screen.dart';
+import '../../features/memberships/presentation/manage_plans.dart';
+import '../../features/insights/presentation/gym_report_screen.dart';
+import '../../features/coaching/presentation/coaching_screen.dart';
+import '../../features/facilities/presentation/facilities_screen.dart';
+import '../../features/design_preview/presentation/design_preview.dart';
+import '../../features/training/presentation/training_screen.dart';
+import '../../features/classes/presentation/class_schedule.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -17,7 +38,6 @@ import '../../features/growth/presentation/screens/membership_plans_screen.dart'
 import '../../features/growth/presentation/screens/online_presence_screen.dart';
 import '../../features/growth/presentation/screens/trainers_pt_screen.dart';
 import '../../features/members/presentation/screens/add_edit_member_screen.dart';
-import '../../features/members/presentation/screens/enquiries_leads_screen.dart';
 import '../../features/members/presentation/screens/member_digital_pass_screen.dart';
 
 import '../../features/members/presentation/screens/member_profile_screen.dart';
@@ -44,6 +64,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           path: '/loading',
           builder: (_, __) =>
               const Scaffold(body: Center(child: CircularProgressIndicator()))),
+      GoRoute(
+          path: '/entry-kiosk',
+          builder: (_, __) => const QrScannerScreen(kiosk: true)),
+      GoRoute(path: '/branches', builder: (_, __) => const BranchesScreen()),
       GoRoute(path: '/account', builder: (_, __) => const WorkspaceAccount()),
       GoRoute(path: '/join', builder: (_, __) => const GymInvitationScreen()),
       GoRoute(
@@ -60,19 +84,83 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/subscribe',
-        builder: (_, __) => const SubscriptionPaywallScreen(),
+        builder: (_, __) =>
+            SubscriptionPaywallScreen(key: ValueKey(session.tenantId)),
       ),
+      GoRoute(path: '/designs', builder: (_, __) => const DesignPreview()),
       GoRoute(
-        path: '/member-portal',
-        builder: (_, __) => const MemberDigitalPassScreen(),
-      ),
+          path: '/designs/:id',
+          builder: (_, s) => DesignPreview(id: s.pathParameters['id'])),
       ShellRoute(
         navigatorKey: _shellNavigatorKey,
         builder: (context, state, child) => AppShell(
+          key: ValueKey(session.tenantId),
+          companion: WorkspaceCompanion(state.uri.path, session.role ?? ''),
           currentLocation: state.uri.path,
           child: child,
         ),
         routes: [
+          GoRoute(
+              path: '/personal-training',
+              builder: (_, s) =>
+                  PtScreen(member: s.uri.queryParameters['member'])),
+          GoRoute(path: '/retail', builder: (_, __) => const RetailScreen()),
+          GoRoute(
+              path: '/activity-log',
+              builder: (_, __) => const ActivityScreen()),
+          GoRoute(
+              path: '/membership-pause/:id',
+              builder: (_, s) =>
+                  MembershipPauseScreen(s.pathParameters['id']!)),
+          GoRoute(
+              path: '/challenge', builder: (_, __) => const ChallengeScreen()),
+          GoRoute(
+              path: '/families/:payer',
+              builder: (_, s) => FamilyScreen(s.pathParameters['payer']!)),
+          GoRoute(
+              path: '/maintenance',
+              builder: (_, __) => const WorkOrdersScreen()),
+          GoRoute(path: '/team-access', builder: (_, __) => const TeamScreen()),
+          GoRoute(path: '/workout', builder: (_, __) => const WorkoutScreen()),
+          GoRoute(
+              path: '/occupancy', builder: (_, __) => const OccupancyScreen()),
+          GoRoute(
+              path: '/membership-plans',
+              builder: (_, __) => const ManagePlans()),
+          GoRoute(
+              path: '/agreements',
+              builder: (_, s) => MemberServicesScreen(
+                  member: s.uri.queryParameters['member'])),
+          GoRoute(
+            path: '/member-portal',
+            builder: (_, __) => const MemberDigitalPassScreen(),
+          ),
+          GoRoute(
+            path: '/members/new',
+            builder: (_, __) => const AddEditMemberScreen(),
+          ),
+          GoRoute(
+            path: '/members/:id',
+            builder: (_, state) => MemberProfileScreen(
+              memberId: state.pathParameters['id'] ?? '',
+            ),
+          ),
+          GoRoute(
+              path: '/coaching', builder: (_, __) => const CoachingScreen()),
+          GoRoute(
+              path: '/coaching/:member',
+              builder: (_, s) =>
+                  CoachingScreen(member: s.pathParameters['member'])),
+          GoRoute(
+              path: '/performance',
+              builder: (_, __) => const GymReportScreen()),
+          GoRoute(
+              path: '/facilities',
+              builder: (_, __) => const FacilitiesScreen()),
+          GoRoute(
+              path: '/training', builder: (_, __) => const TrainingScreen()),
+          GoRoute(path: '/rest', builder: (_, __) => const RestTimerScreen()),
+          GoRoute(path: '/classes', builder: (_, __) => const ClassSchedule()),
           GoRoute(
             path: '/overview',
             builder: (_, __) => const OverviewScreen(),
@@ -100,16 +188,6 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (_, __) => const NotificationsScreen(),
       ),
       GoRoute(
-        path: '/members/new',
-        builder: (_, __) => const AddEditMemberScreen(),
-      ),
-      GoRoute(
-        path: '/members/:id',
-        builder: (_, state) => MemberProfileScreen(
-          memberId: state.pathParameters['id'] ?? '',
-        ),
-      ),
-      GoRoute(
         path: '/member/pass',
         builder: (_, s) =>
             MemberDigitalPassScreen(memberId: s.uri.queryParameters['id']),
@@ -126,8 +204,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         },
       ),
       GoRoute(
+          path: '/guests', builder: (_, __) => const DeskScreen(guests: true)),
+      GoRoute(
         path: '/leads',
-        builder: (_, __) => const EnquiriesLeadsScreen(),
+        builder: (_, __) => const DeskScreen(),
       ),
       GoRoute(
         path: '/trainers',

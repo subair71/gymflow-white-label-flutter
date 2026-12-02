@@ -97,7 +97,18 @@ class MembersDirectoryScreen extends ConsumerWidget {
                   for (var i = 0; i < members.length; i++) ...[
                     if (i > 0) const Divider(height: 1),
                     ListTile(
-                      onTap: () => context.push('/members/${members[i].id}'),
+                      onTap: () {
+                        final path = '/members/${members[i].id}';
+                        if (MediaQuery.sizeOf(context).width >= 840 &&
+                            GoRouterState.of(context)
+                                .uri
+                                .path
+                                .startsWith('/members/')) {
+                          context.replace(path);
+                        } else {
+                          context.push(path);
+                        }
+                      },
                       leading: CircleAvatar(child: Text(members[i].initials)),
                       title: Text(members[i].name, style: tt.titleMedium),
                       subtitle: Text(

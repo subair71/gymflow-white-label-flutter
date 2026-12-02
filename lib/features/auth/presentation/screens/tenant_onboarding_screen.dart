@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../core/widgets/fitness_layout.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -24,11 +25,12 @@ class _TenantOnboardingScreenState
   final _emailCtrl = TextEditingController();
   final _passwordCtrl = TextEditingController();
   String _currency = 'INR';
-  Color _brandColor = const Color(0xFFA1000C);
+  Color _brandColor = forest;
   bool _obscurePassword = true;
   bool _saving = false;
 
   static const _brandPalette = [
+    forest,
     Color(0xFFA1000C),
     Color(0xFF00508B),
     Color(0xFF15803D),

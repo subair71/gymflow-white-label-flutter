@@ -19,9 +19,17 @@ class WorkspaceAccount extends ConsumerWidget {
               ? 'Unable to load your gym. Check your connection and sign in again.'
               : session.tenantId == null
                   ? 'Create a gym or accept an invitation from your gym owner.'
-                  : session.active
-                      ? 'Your gym account'
-                      : 'Gym access is paused. Contact the gym owner.'),
+                  : session.role == 'suspended'
+                      ? 'Your branch access is suspended. Contact your gym owner.'
+                      : session.active
+                          ? 'Your gym account'
+                          : 'Gym access is paused. Contact the gym owner.'),
+          if (session.role == 'owner')
+            ListTile(
+                title: const Text('My branches'),
+                subtitle: Text(session.tenantId ?? ''),
+                leading: const Icon(Icons.storefront),
+                onTap: () => context.push('/branches')),
           if (session.tenantId == null) ...[
             TextButton(
                 onPressed: () => context.go('/onboarding'),
@@ -30,10 +38,31 @@ class WorkspaceAccount extends ConsumerWidget {
                 onPressed: () => context.go('/join'),
                 child: const Text('Accept invitation')),
           ],
-          if (session.tenantId != null && session.active)
+          if (session.tenantId != null &&
+              session.active &&
+              session.role != 'suspended')
             TextButton(
                 onPressed: () => context.go('/overview'),
                 child: const Text('Open gym')),
+          TextButton(
+              onPressed: () => context.push('/designs'),
+              child: const Text('Explore GymFlow designs')),
+          if (session.active &&
+              ['owner', 'staff', 'member'].contains(session.role))
+            TextButton(
+                onPressed: () => context.push('/agreements'),
+                child: const Text('Gym agreements and preferences')),
+          if (session.active && session.role == 'member')
+            TextButton(
+                onPressed: () => context.push('/guests'),
+                child: const Text('Guest passes and referrals')),
+          if (session.active &&
+              session.role == 'member' &&
+              session.memberId != null)
+            TextButton(
+                onPressed: () =>
+                    context.push('/membership-pause/${session.memberId}'),
+                child: const Text('My membership pauses')),
           const PrivacyPolicyLink(),
           TextButton(
               onPressed: () => ref.read(authRepositoryProvider).signOut(),
@@ -104,6 +133,7 @@ class _GymInvitationState extends ConsumerState<GymInvitationScreen> {
         final result = await FirebaseFunctions.instance
             .httpsCallable('createGymInvite')
             .call({
+          'branch': ref.read(workspaceSessionProvider).tenantId,
           'role': widget.memberId == null ? role : 'member',
           'memberId': widget.memberId
         });

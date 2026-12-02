@@ -12,6 +12,8 @@ class MemberModel {
     required this.expiryDate,
     required this.qrToken,
     this.whatsappReminders = false,
+    this.pauseStart,
+    this.pauseEnd,
   });
 
   final String id;
@@ -27,7 +29,16 @@ class MemberModel {
   final String qrToken;
   final bool whatsappReminders;
 
+  final DateTime? pauseStart, pauseEnd;
+
+  bool pausedAt(DateTime at) =>
+      pauseStart != null &&
+      pauseEnd != null &&
+      !at.isBefore(pauseStart!) &&
+      at.isBefore(pauseEnd!);
+
   bool get isAccessAllowed =>
+      !pausedAt(DateTime.now()) &&
       (status == 'active' || status == 'expiring') &&
       expiryDate.isAfter(DateTime.now());
 
@@ -42,6 +53,9 @@ class MemberModel {
         'status': status,
         'startDate': startDate.toIso8601String(),
         'expiryDate': expiryDate.toIso8601String(),
+        if (pauseStart != null)
+          'pauseStart': pauseStart!.toUtc().toIso8601String(),
+        if (pauseEnd != null) 'pauseEnd': pauseEnd!.toUtc().toIso8601String(),
         'qrToken': qrToken,
         'whatsappReminders': whatsappReminders,
       };
@@ -58,6 +72,8 @@ class MemberModel {
         startDate: DateTime.parse(json['startDate'] as String),
         expiryDate: DateTime.parse(json['expiryDate'] as String),
         whatsappReminders: json['whatsappReminders'] == true,
+        pauseStart: DateTime.tryParse(json['pauseStart'] as String? ?? ''),
+        pauseEnd: DateTime.tryParse(json['pauseEnd'] as String? ?? ''),
         qrToken: json['qrToken'] as String? ?? '',
       );
 }

@@ -55,7 +55,14 @@ async function main() {
     "Workspace onboarding, role invitations, retry, expiry and deletion request checks passed.",
   );
 }
-main().catch((e) => {
-  console.error(e);
-  process.exitCode = 1;
-});
+main()
+  .then(() => require("./class-bookings.cjs")())
+  .then(() => require("./personal-training.cjs")())
+  .then(() => require("./retail.cjs")())
+  .then(() => require("./pause.cjs")())
+  .then(() => require("./branches.cjs")())
+  .then(() => require("./family-challenge.cjs")())
+  .catch((e) => {
+    console.error(e);
+    process.exitCode = 1;
+  });

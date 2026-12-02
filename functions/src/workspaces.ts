@@ -1,3 +1,4 @@
+import { checkBranch } from "./branch_scope";
 import * as admin from "firebase-admin";
 import { randomBytes, createHash, timingSafeEqual } from "node:crypto";
 import { onCall, onRequest, HttpsError } from "firebase-functions/v2/https";
@@ -96,6 +97,15 @@ export const createGym = onCall(async ({ auth, data }) => {
 
 export const createGymInvite = onCall(async ({ auth, data }) => {
   const gym = await ownerGym(requiredUid(auth?.uid));
+  checkBranch(
+    data.branch,
+    gym.id,
+    (
+      await db()
+        .doc("users/" + auth!.uid)
+        .get()
+    ).get("branchCount") || 1,
+  );
   if ((gym.get("accessUntil")?.toMillis() ?? 0) <= Date.now())
     throw new HttpsError("failed-precondition", "Gym plan has expired.");
   if (!["staff", "trainer", "member"].includes(data.role))
@@ -164,9 +174,11 @@ export const acceptGymInvite = onCall(async ({ auth, data }) => {
 
 async function syncBilling(tenantId: string) {
   const gym = db().doc(`tenants/${tenantId}`);
-  if (!(await gym.get()).exists) return;
+  const source = await gym.get();
+  if (!source.exists) return;
+  const customer = source.get("billingCustomer") || tenantId;
   const response = await fetch(
-    `https://api.revenuecat.com/v1/subscribers/${encodeURIComponent(tenantId)}`,
+    `https://api.revenuecat.com/v1/subscribers/${encodeURIComponent(customer)}`,
     {
       headers: { Authorization: `Bearer ${rcKey.value()}` },
       signal: AbortSignal.timeout(12000),
@@ -176,28 +188,55 @@ async function syncBilling(tenantId: string) {
   const info = (await response.json()) as CustomerInfo;
   if (!Number.isSafeInteger(info.request_date_ms))
     throw new Error("Missing verification time");
-  const paid = paidUntil(info, allowSandbox.value());
-  await db().runTransaction(async (tx) => {
-    const current = await tx.get(gym);
-    if (
-      !current.exists ||
-      (current.get("billingCheckedAtMs") ?? 0) >= info.request_date_ms
-    )
-      return;
-    const trial = current.get("trialUntil")?.toMillis() ?? 0;
-    const until = Math.max(trial, paid);
-    tx.update(gym, {
-      accessUntil: stamp.fromMillis(until),
-      billingCheckedAtMs: info.request_date_ms,
-      subscriptionStatus:
-        paid > Date.now() ? "active" : trial > Date.now() ? "trial" : "expired",
+  const branches = await db()
+    .collection("tenants")
+    .where("billingCustomer", "==", customer)
+    .get();
+  const ids = new Set([
+    customer,
+    ...branches.docs
+      .filter((d) => d.get("ownerUid") === source.get("ownerUid"))
+      .map((d) => d.id),
+  ]);
+  for (const id of ids) {
+    const target = db().doc("tenants/" + id);
+    await db().runTransaction(async (tx) => {
+      const current = await tx.get(target);
+      if (!current.exists || current.get("ownerUid") !== source.get("ownerUid"))
+        return;
+      const paid = paidUntil(
+        info,
+        allowSandbox.value(),
+        current.get("billingSlot") || 1,
+      );
+      if (
+        (current.get("billingCheckedAtMs") ?? 0) >= info.request_date_ms
+      )
+        return;
+      const trial = current.get("trialUntil")?.toMillis() ?? 0;
+      const until = Math.max(trial, paid);
+      tx.update(target, {
+        accessUntil: stamp.fromMillis(until),
+        billingCheckedAtMs: info.request_date_ms,
+        subscriptionStatus:
+          paid > Date.now()
+            ? "active"
+            : trial > Date.now()
+              ? "trial"
+              : "expired",
+      });
     });
-  });
+  }
 }
 export const refreshGymSubscription = onCall(
   { secrets: [rcKey] },
-  async ({ auth }) => {
+  async ({ auth, data }) => {
     const gym = await ownerGym(requiredUid(auth?.uid));
+    if (data?.branch && data.branch !== gym.id)
+      throw new HttpsError(
+        "failed-precondition",
+        "Branch changed. Reopen billing.",
+      );
     await syncBilling(gym.id);
   },
 );

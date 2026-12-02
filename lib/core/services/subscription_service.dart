@@ -9,26 +9,30 @@ class SubscriptionService {
   static const _key = String.fromEnvironment('REVENUECAT_ANDROID_KEY');
   static const entitlementId = 'pro_gym';
 
-  Future<List<Package>> packages(String gym) async {
+  Future<List<Package>> packages(String customer, {int slot = 1}) async {
     if (kIsWeb ||
         defaultTargetPlatform != TargetPlatform.android ||
         _key.isEmpty) {
       return [];
     }
     if (!await Purchases.isConfigured) {
-      await Purchases.configure(PurchasesConfiguration(_key)..appUserID = gym);
-    } else if (await Purchases.appUserID != gym) {
-      await Purchases.logIn(gym);
+      await Purchases.configure(
+          PurchasesConfiguration(_key)..appUserID = customer);
+    } else if (await Purchases.appUserID != customer) {
+      await Purchases.logIn(customer);
     }
-    final offering = (await Purchases.getOfferings()).current;
+    final offerings = await Purchases.getOfferings();
+    final offering =
+        slot == 1 ? offerings.current : offerings.all['gymflow_branch_$slot'];
     return [
       if (offering?.monthly != null) offering!.monthly!,
       if (offering?.annual != null) offering!.annual!
     ];
   }
 
-  Future<void> checkout(String gym, Package? package) async {
-    if (await Purchases.appUserID != gym) {
+  Future<void> checkout(
+      String customer, String branch, Package? package) async {
+    if (await Purchases.appUserID != customer) {
       throw StateError('Gym account changed. Reopen subscriptions.');
     }
     if (package == null) {
@@ -38,6 +42,6 @@ class SubscriptionService {
     }
     await FirebaseFunctions.instance
         .httpsCallable('refreshGymSubscription')
-        .call();
+        .call({'branch': branch});
   }
 }

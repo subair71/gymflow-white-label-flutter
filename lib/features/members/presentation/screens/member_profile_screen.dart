@@ -14,7 +14,7 @@ class MemberProfileScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final members = ref.watch(membersListProvider);
+    final members = ref.watch(gymMembersProvider);
     final member = members.where((m) => m.id == memberId).firstOrNull;
     if (member == null) {
       return Scaffold(
@@ -56,6 +56,30 @@ class MemberProfileScreen extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 14),
+          if (['owner', 'staff']
+              .contains(ref.watch(workspaceSessionProvider).role))
+            OutlinedButton(
+                onPressed: () => context.push(Uri(
+                    path: '/agreements',
+                    queryParameters: {'member': member.id}).toString()),
+                child: const Text('Member documents')),
+          if (['owner', 'staff']
+              .contains(ref.watch(workspaceSessionProvider).role))
+            OutlinedButton(
+                onPressed: () => context.push(Uri(
+                    path: '/personal-training',
+                    queryParameters: {'member': member.id}).toString()),
+                child: const Text('PT package and credits')),
+          if (['owner', 'staff']
+              .contains(ref.watch(workspaceSessionProvider).role))
+            OutlinedButton(
+                onPressed: () => context.push('/membership-pause/${member.id}'),
+                child: const Text('Schedule membership pause')),
+          if (['owner', 'staff']
+              .contains(ref.watch(workspaceSessionProvider).role))
+            OutlinedButton(
+                onPressed: () => context.push('/families/${member.id}'),
+                child: const Text('Manage as family payer')),
           if (ref.watch(workspaceSessionProvider).role != 'trainer')
             FilledButton(
                 onPressed: () => context.push(Uri(
@@ -66,6 +90,11 @@ class MemberProfileScreen extends ConsumerWidget {
                           'memberPhone': member.phone
                         }).toString()),
                 child: const Text('Record membership payment')),
+          if (['owner', 'trainer']
+              .contains(ref.watch(workspaceSessionProvider).role))
+            OutlinedButton(
+                onPressed: () => context.push('/coaching/${member.id}'),
+                child: const Text('Coaching program')),
           if (ref.watch(workspaceSessionProvider).role == 'owner')
             TextButton(
                 onPressed: () => context.push(Uri(

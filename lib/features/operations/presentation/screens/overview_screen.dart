@@ -1,3 +1,5 @@
+import '../../../../core/router/workspace_session.dart';
+import '../../../../core/widgets/fitness_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -18,6 +20,35 @@ class OverviewScreen extends ConsumerWidget {
           trailing: IconButton(
               onPressed: () => context.push('/account'),
               icon: const Icon(Icons.account_circle_outlined))),
+      const SizedBox(height: 16),
+      const FitnessPhoto(1, 'Training floor'),
+      ListTile(
+          title: const Text('Live occupancy'),
+          leading: const Icon(Icons.meeting_room_outlined),
+          onTap: () => context.push('/occupancy')),
+      if (ref.watch(workspaceSessionProvider).role == 'owner')
+        ListTile(
+            title: const Text('Gym performance'),
+            leading: const Icon(Icons.insights),
+            onTap: () => context.push('/performance')),
+      ListTile(
+          leading: const Icon(Icons.handyman_outlined),
+          title: const Text('Gym operations'),
+          subtitle: const Text('Equipment, lockers and stock'),
+          onTap: () => context.push('/facilities')),
+      ListTile(
+          leading: const Icon(Icons.event_note),
+          title: const Text('Trial follow-ups'),
+          onTap: () => context.push('/leads')),
+      ListTile(
+          leading: const Icon(Icons.confirmation_number_outlined),
+          title: const Text('Redeem a guest pass'),
+          onTap: () => context.push('/guests')),
+      if (ref.watch(workspaceSessionProvider).role == 'owner')
+        ListTile(
+            title: const Text('Team permissions'),
+            leading: const Icon(Icons.manage_accounts),
+            onTap: () => context.push('/team-access')),
       const SizedBox(height: 20),
       members.when(
           loading: () => const LinearProgressIndicator(),

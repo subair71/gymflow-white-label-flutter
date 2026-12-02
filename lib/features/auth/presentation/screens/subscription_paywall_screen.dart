@@ -23,9 +23,12 @@ class _PaywallState extends ConsumerState<SubscriptionPaywallScreen> {
   }
 
   Future<void> load() async {
-    final gym = ref.read(workspaceSessionProvider).tenantId!;
+    final session = ref.read(workspaceSessionProvider);
+    final gym = session.billingCustomer ?? session.tenantId!;
+    final slot = session.billingSlot;
     try {
-      final result = await ref.read(subscriptionServiceProvider).packages(gym);
+      final result =
+          await ref.read(subscriptionServiceProvider).packages(gym, slot: slot);
       if (mounted) {
         setState(() {
           packages = result;
@@ -50,9 +53,11 @@ class _PaywallState extends ConsumerState<SubscriptionPaywallScreen> {
       status = '';
     });
     try {
-      await ref
-          .read(subscriptionServiceProvider)
-          .checkout(ref.read(workspaceSessionProvider).tenantId!, package);
+      final session = ref.read(workspaceSessionProvider);
+      await ref.read(subscriptionServiceProvider).checkout(
+          session.billingCustomer ?? session.tenantId!,
+          session.tenantId!,
+          package);
       if (mounted) {
         setState(() => status =
             'Purchase status refreshed. Your gym access is shown above.');
@@ -82,8 +87,12 @@ class _PaywallState extends ConsumerState<SubscriptionPaywallScreen> {
                   ? 'Gym access until ${MaterialLocalizations.of(context).formatMediumDate(session.until!.toLocal())}'
                   : 'Choose a gym subscription',
               style: Theme.of(context).textTheme.titleLarge),
+          TextButton(
+              onPressed: busy ? null : () => context.go('/branches'),
+              child: const Text('Switch branch')),
+          Text('Branch · ${session.tenantId}'),
           const Text(
-              'One subscription covers your gym team, member directory, digital passes and attendance. Plans renew automatically until cancelled in Google Play.'),
+              'One subscription covers this branch’s gym team, member directory, digital passes and attendance. Plans renew automatically until cancelled in Google Play.'),
           for (final p in packages)
             Padding(
                 padding: const EdgeInsets.only(top: 12),
