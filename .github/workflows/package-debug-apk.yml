@@ -1,0 +1,54 @@
+name: Package GymFlow Android APK
+on:
+  push:
+    branches: [build/redesign-apk-d424209]
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: d424209bd6d2289d4a5b2ec1e0ae28399989ed06
+      - name: Configure dependency mirror
+        run: install -Dm644 .github/gradle/central-mirror.gradle "$HOME/.gradle/init.d/central-mirror.gradle"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.38.5'
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+      - name: Build and verify installable APK
+        env:
+          TEST_CONFIG: ${{ vars.GYMFLOW_CLOSED_TEST_GOOGLE_SERVICES_JSON }}
+          TEST_RC_KEY: ${{ secrets.GYMFLOW_CLOSED_TEST_REVENUECAT_ANDROID_KEY }}
+        run: |
+          set -eu
+          args=()
+          backend=default
+          if [[ -n "$TEST_CONFIG" ]]; then
+            key=$(python scripts/closed_test_client_key.py <<< "$TEST_CONFIG")
+            args+=(--dart-define=GYMFLOW_CLOSED_TEST=true "--dart-define=GYMFLOW_TEST_FIREBASE_API_KEY=$key")
+            [[ -z "$TEST_RC_KEY" ]] || args+=("--dart-define=REVENUECAT_ANDROID_KEY=$TEST_RC_KEY")
+            backend=closed-test
+          fi
+          flutter build apk --debug "${args[@]}"
+          dest="GymFlow-$backend-debug.apk"
+          cp build/app/outputs/flutter-apk/app-debug.apk "$dest"
+          tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
+          "$tools/apksigner" verify "$dest"
+          "$tools/aapt" dump badging "$dest" > "$RUNNER_TEMP/gymflow-badging.txt"
+          grep -q "package: name='com.gymflow.gymflow_white_label'" "$RUNNER_TEMP/gymflow-badging.txt"
+          echo "apk_name=$dest" >> "$GITHUB_ENV"
+          sha256sum "$dest"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.apk_name }}
+          path: ${{ env.apk_name }}
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
