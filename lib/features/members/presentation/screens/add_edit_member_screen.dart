@@ -1,3 +1,4 @@
+import '../../../../core/widgets/workspace_design.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -113,7 +114,10 @@ class _AddEditMemberScreenState extends ConsumerState<AddEditMemberScreen> {
     final tt = Theme.of(context).textTheme;
 
     return Scaffold(
-      appBar: AppBar(title: Text(isEdit ? 'Edit Member' : 'Add New Member')),
+      appBar: WorkspaceHeader(
+          title: isEdit ? 'Edit member' : 'Add member',
+          group: 'Membership',
+          subtitle: widget.existing?.fullName ?? 'New membership record'),
       body: Form(
         key: _formKey,
         child: ListView(

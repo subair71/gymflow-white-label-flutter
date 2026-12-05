@@ -14,6 +14,9 @@ final dynamicQrDoorSyncProvider = StateProvider<bool>((ref) => true);
 final biometricTurnstileLockProvider = StateProvider<bool>((ref) => true);
 
 class ExpensesNotifier extends Notifier<List<ExpenseEntry>> {
+  ExpensesNotifier({this.preview = false});
+  final bool preview;
+
   @override
   List<ExpenseEntry> build() {
     return ref.read(adminRepositoryProvider).fetchExpenses();
@@ -28,7 +31,7 @@ class ExpensesNotifier extends Notifier<List<ExpenseEntry>> {
       amount: amount,
     );
     state = [entry, ...state];
-    if (Firebase.apps.isNotEmpty) {
+    if (!preview && Firebase.apps.isNotEmpty) {
       final tenantId = LocalCacheService.instance.activeTenantId ?? 'default';
       FirebaseFirestore.instance
           .collection('tenants/$tenantId/expenses')
@@ -45,12 +48,14 @@ class ExpensesNotifier extends Notifier<List<ExpenseEntry>> {
   }
 }
 
-final expensesProvider =
-    NotifierProvider<ExpensesNotifier, List<ExpenseEntry>>(
+final expensesProvider = NotifierProvider<ExpensesNotifier, List<ExpenseEntry>>(
   ExpensesNotifier.new,
 );
 
 class StaffNotifier extends Notifier<List<StaffMember>> {
+  StaffNotifier({this.preview = false});
+  final bool preview;
+
   @override
   List<StaffMember> build() {
     return ref.read(adminRepositoryProvider).fetchStaff();
@@ -61,7 +66,7 @@ class StaffNotifier extends Notifier<List<StaffMember>> {
       for (final s in state)
         if (s.id == staffId) s.copyWith(paidThisMonth: true) else s,
     ];
-    if (Firebase.apps.isNotEmpty) {
+    if (!preview && Firebase.apps.isNotEmpty) {
       final tenantId = LocalCacheService.instance.activeTenantId ?? 'default';
       FirebaseFirestore.instance
           .collection('tenants/$tenantId/staff')

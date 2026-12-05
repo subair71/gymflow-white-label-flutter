@@ -1,3 +1,5 @@
+import '../../../../core/widgets/workspace_design.dart';
+import '../../../../core/config/tenant_brand_config.dart';
 import '../../../../core/widgets/privacy_policy_link.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:flutter/material.dart';
@@ -8,32 +10,74 @@ import '../../../../core/router/workspace_session.dart';
 import '../../../../data/repositories/auth_repository.dart';
 
 class WorkspaceAccount extends ConsumerWidget {
-  const WorkspaceAccount({super.key});
+  const WorkspaceAccount({super.key, this.settings = false});
+  final bool settings;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final session = ref.watch(workspaceSessionProvider);
+    final brand = ref.watch(tenantBrandProvider);
+    if (!settings) {
+      return Scaffold(
+          appBar: const WorkspaceHeader(
+              title: 'Your workspaces',
+              group: 'Account & setup',
+              subtitle: 'Account and branch access'),
+          body: ListView(padding: const EdgeInsets.all(18), children: [
+            if (session.error != null)
+              const Text('Unable to load your gym. Check your connection.'),
+            if (session.tenantId != null) ...[
+              Text('Choose a branch',
+                  style: Theme.of(context).textTheme.titleLarge),
+              const SizedBox(height: 12),
+              Card(
+                  child: ListTile(
+                      leading: CircleAvatar(child: Text(brand.memberIdPrefix)),
+                      title: Text(brand.branchName),
+                      subtitle: Text(brand.gymName),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: session.active
+                          ? () => context.go('/overview')
+                          : null)),
+              if (!session.active) const Text('Gym access is paused.'),
+              if (session.active && session.role == 'owner')
+                ListTile(
+                    title: const Text('Gym settings'),
+                    onTap: () => context.push('/settings')),
+              if (session.active && session.role == 'owner')
+                ListTile(
+                    title: const Text('Operations previews'),
+                    subtitle: const Text('Explore proposed screens'),
+                    onTap: () => context.push('/operations-preview')),
+            ] else ...[
+              FilledButton(
+                  onPressed: () => context.go('/onboarding'),
+                  child: const Text('Create gym')),
+              OutlinedButton(
+                  onPressed: () => context.go('/join'),
+                  child: const Text('Accept invitation')),
+            ],
+            const SizedBox(height: 18),
+            Card(
+                child: ListTile(
+                    title: const Text('Account settings'),
+                    subtitle: const Text('Privacy and access'),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => context.push('/account/settings'))),
+          ]));
+    }
     return Scaffold(
-        appBar: AppBar(title: const Text('GymFlow account')),
+        appBar: const WorkspaceHeader(
+            title: 'Account settings',
+            group: 'Account & setup',
+            subtitle: 'Privacy and access'),
         body: ListView(padding: const EdgeInsets.all(20), children: [
-          Text(session.error != null
-              ? 'Unable to load your gym. Check your connection and sign in again.'
-              : session.tenantId == null
-                  ? 'Create a gym or accept an invitation from your gym owner.'
-                  : session.active
-                      ? 'Your gym account'
-                      : 'Gym access is paused. Contact the gym owner.'),
-          if (session.tenantId == null) ...[
-            TextButton(
-                onPressed: () => context.go('/onboarding'),
-                child: const Text('Create gym')),
-            TextButton(
-                onPressed: () => context.go('/join'),
-                child: const Text('Accept invitation')),
-          ],
-          if (session.tenantId != null && session.active)
-            TextButton(
-                onPressed: () => context.go('/overview'),
-                child: const Text('Open gym')),
+          if (session.role == 'owner' && session.tenantId != null)
+            Card(
+                child: ListTile(
+                    title: const Text('GymFlow Pro'),
+                    subtitle: const Text('Billing and subscription'),
+                    trailing: const Text('Manage'),
+                    onTap: () => context.push('/subscribe'))),
           const PrivacyPolicyLink(),
           TextButton(
               onPressed: () => ref.read(authRepositoryProvider).signOut(),
@@ -130,8 +174,10 @@ class _GymInvitationState extends ConsumerState<GymInvitationScreen> {
   Widget build(BuildContext context) {
     final signedIn = ref.watch(workspaceSessionProvider).uid != null;
     return Scaffold(
-        appBar: AppBar(
-            title: Text(widget.issue ? 'Invite to gym' : 'Join your gym')),
+        appBar: WorkspaceHeader(
+            title: widget.issue ? 'Invite to gym' : 'Accept invitation',
+            group: 'Account & setup',
+            subtitle: widget.issue ? 'Owner tools' : 'Join an existing gym'),
         body: ListView(padding: const EdgeInsets.all(20), children: [
           if (widget.issue && widget.memberId == null)
             DropdownButton<String>(

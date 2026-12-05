@@ -1,3 +1,5 @@
+import 'package:intl/intl.dart';
+import '../../../../core/widgets/workspace_design.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -17,10 +19,16 @@ class WorkoutScheduleScreen extends ConsumerWidget {
     final tt = Theme.of(context).textTheme;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Workout schedule & classes')),
+      appBar: const WorkspaceHeader(
+          title: 'Schedule',
+          group: 'Growth & operations',
+          subtitle: 'Classes and bookings'),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          Text(DateFormat.yMMMM().format(DateTime.now()),
+              style: tt.headlineMedium),
+          const SizedBox(height: 12),
           SizedBox(
             height: 44,
             child: ListView.separated(
@@ -37,8 +45,9 @@ class WorkoutScheduleScreen extends ConsumerWidget {
                     color: active ? cs.onPrimary : cs.onSurface,
                     fontWeight: FontWeight.w600,
                   ),
-                  onSelected: (_) =>
-                      ref.read(selectedScheduleDayProvider.notifier).state = idx,
+                  onSelected: (_) => ref
+                      .read(selectedScheduleDayProvider.notifier)
+                      .state = idx,
                 );
               },
             ),

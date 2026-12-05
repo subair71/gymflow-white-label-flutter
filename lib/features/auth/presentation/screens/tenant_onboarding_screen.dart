@@ -1,3 +1,4 @@
+import '../../../../core/widgets/workspace_design.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -24,12 +25,13 @@ class _TenantOnboardingScreenState
   final _emailCtrl = TextEditingController();
   final _passwordCtrl = TextEditingController();
   String _currency = 'INR';
-  Color _brandColor = const Color(0xFFA1000C);
+  Color _brandColor = const Color(0xFFBE1523);
   bool _obscurePassword = true;
   bool _saving = false;
+  bool _ownerStep = false;
 
   static const _brandPalette = [
-    Color(0xFFA1000C),
+    Color(0xFFBE1523),
     Color(0xFF00508B),
     Color(0xFF15803D),
     Color(0xFF6D28D9),
@@ -105,181 +107,213 @@ class _TenantOnboardingScreenState
     const currencies = ['INR', 'AED', 'USD', 'GBP', 'SAR'];
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Launch Your Branded Gym')),
+      appBar: WorkspaceHeader(
+          title: _ownerStep ? 'Owner account' : 'Create your gym',
+          group: 'Account & setup',
+          subtitle: _ownerStep
+              ? 'Registration · Step 2 of 2'
+              : 'Registration · Step 1 of 2'),
       body: Form(
         key: _formKey,
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Icon(Icons.storefront_outlined, color: cs.primary),
-                        const SizedBox(width: 8),
-                        Text('1. Gym Branding', style: tt.titleMedium),
-                      ],
-                    ),
-                    const SizedBox(height: 14),
-                    TextFormField(
-                      controller: _gymNameCtrl,
-                      decoration: const InputDecoration(
-                        labelText: 'Gym Brand Name',
-                        hintText: 'e.g., IronPulse Fitness',
-                      ),
-                      validator: (v) =>
-                          (v == null || v.isEmpty) ? 'Required' : null,
-                    ),
-                    const SizedBox(height: 12),
-                    Row(
-                      children: [
-                        Expanded(
-                          flex: 2,
-                          child: TextFormField(
-                            controller: _tenantSlugCtrl,
-                            decoration: const InputDecoration(
-                              labelText: 'Gym Code (slug)',
-                              hintText: 'ironpulse',
-                            ),
-                            validator: (v) =>
-                                (v == null || v.isEmpty) ? 'Required' : null,
-                          ),
-                        ),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: TextFormField(
-                            controller: _prefixCtrl,
-                            maxLength: 3,
-                            decoration: const InputDecoration(
-                              labelText: 'ID Prefix',
-                              counterText: '',
-                            ),
-                            validator: (v) =>
-                                (v == null || v.isEmpty) ? 'Required' : null,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 12),
-                    TextFormField(
-                      controller: _branchCtrl,
-                      decoration: const InputDecoration(
-                        labelText: 'Primary Branch / Location',
-                      ),
-                    ),
-                    const SizedBox(height: 14),
-                    Text('Brand Accent Color', style: tt.labelMedium),
-                    const SizedBox(height: 8),
-                    Wrap(
-                      spacing: 10,
-                      children: _brandPalette.map((color) {
-                        final selected = _brandColor == color;
-                        return GestureDetector(
-                          onTap: () => setState(() => _brandColor = color),
-                          child: Container(
-                            width: 34,
-                            height: 34,
-                            decoration: BoxDecoration(
-                              color: color,
-                              shape: BoxShape.circle,
-                              border: Border.all(
-                                color: selected
-                                    ? cs.onSurface
-                                    : Colors.transparent,
-                                width: 2.5,
-                              ),
-                            ),
-                            child: selected
-                                ? const Icon(Icons.check,
-                                    size: 16, color: Colors.white)
-                                : null,
-                          ),
-                        );
-                      }).toList(),
-                    ),
-                    const SizedBox(height: 14),
-                    Text('Billing Currency', style: tt.labelMedium),
-                    const SizedBox(height: 8),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: currencies
-                          .map(
-                            (c) => ChoiceChip(
-                              label: Text(c),
-                              selected: _currency == c,
-                              onSelected: (_) => setState(() => _currency = c),
-                            ),
-                          )
-                          .toList(),
-                    ),
-                  ],
-                ),
-              ),
-            ),
+            Wrap(spacing: 12, children: [
+              ActionChip(
+                  label: const Text('1   Gym & branch'),
+                  onPressed: _ownerStep && !_saving
+                      ? () => setState(() => _ownerStep = false)
+                      : null),
+              const Chip(label: Text('2   Owner account')),
+            ]),
             const SizedBox(height: 12),
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Icon(Icons.admin_panel_settings_outlined,
-                            color: cs.primary),
-                        const SizedBox(width: 8),
-                        Text('2. Owner Account (14-Day Free Trial)',
-                            style: tt.titleMedium),
-                      ],
-                    ),
-                    const SizedBox(height: 14),
-                    TextFormField(
-                      controller: _ownerNameCtrl,
-                      decoration:
-                          const InputDecoration(labelText: 'Owner Full Name'),
-                      validator: (v) =>
-                          (v == null || v.isEmpty) ? 'Required' : null,
-                    ),
-                    const SizedBox(height: 12),
-                    TextFormField(
-                      controller: _emailCtrl,
-                      keyboardType: TextInputType.emailAddress,
-                      decoration:
-                          const InputDecoration(labelText: 'Owner Email'),
-                      validator: (v) => (v == null || !v.contains('@'))
-                          ? 'Valid email required'
-                          : null,
-                    ),
-                    const SizedBox(height: 12),
-                    TextFormField(
-                      controller: _passwordCtrl,
-                      obscureText: _obscurePassword,
-                      decoration: InputDecoration(
-                        labelText: 'Password',
-                        suffixIcon: IconButton(
-                          onPressed: () => setState(
-                              () => _obscurePassword = !_obscurePassword),
-                          icon: Icon(_obscurePassword
-                              ? Icons.visibility_outlined
-                              : Icons.visibility_off_outlined),
+            if (!_ownerStep)
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Icon(Icons.storefront_outlined, color: cs.primary),
+                          const SizedBox(width: 8),
+                          Text('1. Gym Branding', style: tt.titleMedium),
+                        ],
+                      ),
+                      const SizedBox(height: 14),
+                      TextFormField(
+                        controller: _gymNameCtrl,
+                        decoration: const InputDecoration(
+                          labelText: 'Gym Brand Name',
+                          hintText: 'e.g., IronPulse Fitness',
+                        ),
+                        validator: (v) =>
+                            (v == null || v.isEmpty) ? 'Required' : null,
+                      ),
+                      const SizedBox(height: 12),
+                      Row(
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: TextFormField(
+                              controller: _tenantSlugCtrl,
+                              decoration: const InputDecoration(
+                                labelText: 'Gym Code (slug)',
+                                hintText: 'ironpulse',
+                              ),
+                              validator: (v) =>
+                                  (v == null || v.isEmpty) ? 'Required' : null,
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: TextFormField(
+                              controller: _prefixCtrl,
+                              maxLength: 3,
+                              decoration: const InputDecoration(
+                                labelText: 'ID Prefix',
+                                counterText: '',
+                              ),
+                              validator: (v) =>
+                                  (v == null || v.isEmpty) ? 'Required' : null,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 12),
+                      TextFormField(
+                        controller: _branchCtrl,
+                        decoration: const InputDecoration(
+                          labelText: 'Primary Branch / Location',
                         ),
                       ),
-                      validator: (v) => (v == null || v.length < 6)
-                          ? 'Min 6 characters'
-                          : null,
-                    ),
-                  ],
+                      const SizedBox(height: 14),
+                      Text('Brand Accent Color', style: tt.labelMedium),
+                      const SizedBox(height: 8),
+                      Wrap(
+                        spacing: 10,
+                        children: _brandPalette.map((color) {
+                          final selected = _brandColor == color;
+                          return GestureDetector(
+                            onTap: () => setState(() => _brandColor = color),
+                            child: Container(
+                              width: 34,
+                              height: 34,
+                              decoration: BoxDecoration(
+                                color: color,
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                  color: selected
+                                      ? cs.onSurface
+                                      : Colors.transparent,
+                                  width: 2.5,
+                                ),
+                              ),
+                              child: selected
+                                  ? const Icon(Icons.check,
+                                      size: 16, color: Colors.white)
+                                  : null,
+                            ),
+                          );
+                        }).toList(),
+                      ),
+                      const SizedBox(height: 14),
+                      Text('Billing Currency', style: tt.labelMedium),
+                      const SizedBox(height: 8),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: currencies
+                            .map(
+                              (c) => ChoiceChip(
+                                label: Text(c),
+                                selected: _currency == c,
+                                onSelected: (_) =>
+                                    setState(() => _currency = c),
+                              ),
+                            )
+                            .toList(),
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
+            const SizedBox(height: 12),
+            if (_ownerStep)
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Icon(Icons.admin_panel_settings_outlined,
+                              color: cs.primary),
+                          const SizedBox(width: 8),
+                          Expanded(
+                              child:
+                                  Text('Owner details', style: tt.titleMedium)),
+                        ],
+                      ),
+                      const SizedBox(height: 14),
+                      TextFormField(
+                        controller: _ownerNameCtrl,
+                        decoration:
+                            const InputDecoration(labelText: 'Owner Full Name'),
+                        validator: (v) =>
+                            (v == null || v.isEmpty) ? 'Required' : null,
+                      ),
+                      const SizedBox(height: 12),
+                      TextFormField(
+                        controller: _emailCtrl,
+                        keyboardType: TextInputType.emailAddress,
+                        decoration:
+                            const InputDecoration(labelText: 'Owner Email'),
+                        validator: (v) => (v == null || !v.contains('@'))
+                            ? 'Valid email required'
+                            : null,
+                      ),
+                      const SizedBox(height: 12),
+                      TextFormField(
+                        controller: _passwordCtrl,
+                        obscureText: _obscurePassword,
+                        decoration: InputDecoration(
+                          labelText: 'Password',
+                          suffixIcon: IconButton(
+                            onPressed: () => setState(
+                                () => _obscurePassword = !_obscurePassword),
+                            icon: Icon(_obscurePassword
+                                ? Icons.visibility_outlined
+                                : Icons.visibility_off_outlined),
+                          ),
+                        ),
+                        validator: (v) => (v == null || v.length < 6)
+                            ? 'Min 6 characters'
+                            : null,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            if (_ownerStep)
+              Card(
+                  child: ListTile(
+                      title: Text(_gymNameCtrl.text),
+                      subtitle: Text(_branchCtrl.text),
+                      trailing: const Text('14-day trial'))),
             const SizedBox(height: 20),
             FilledButton.icon(
-              onPressed: _saving ? null : _register,
+              onPressed: _saving
+                  ? null
+                  : _ownerStep
+                      ? _register
+                      : () {
+                          if (_formKey.currentState!.validate()) {
+                            setState(() => _ownerStep = true);
+                          }
+                        },
               icon: _saving
                   ? const SizedBox(
                       width: 18,
@@ -291,7 +325,9 @@ class _TenantOnboardingScreenState
                     )
                   : const Icon(Icons.rocket_launch_outlined, size: 18),
               label: Text(
-                _saving ? 'Creating workspace...' : 'Start 14-Day Free Trial',
+                _saving
+                    ? 'Creating workspace...'
+                    : (_ownerStep ? 'Create gym' : 'Continue'),
               ),
             ),
           ],

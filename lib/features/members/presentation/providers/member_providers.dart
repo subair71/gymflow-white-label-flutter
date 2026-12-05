@@ -75,6 +75,9 @@ final membersListProvider = Provider<List<GymMember>>((ref) {
 });
 
 class LeadsNotifier extends Notifier<List<EnquiryLead>> {
+  LeadsNotifier({this.preview = false});
+  final bool preview;
+
   @override
   List<EnquiryLead> build() {
     return ref.read(memberRepositoryProvider).fetchLeads();
@@ -88,7 +91,7 @@ class LeadsNotifier extends Notifier<List<EnquiryLead>> {
         else
           lead,
     ];
-    if (Firebase.apps.isNotEmpty) {
+    if (!preview && Firebase.apps.isNotEmpty) {
       final tenantId = LocalCacheService.instance.activeTenantId ?? 'default';
       FirebaseFirestore.instance
           .collection(FirestorePaths.enquiries(tenantId))

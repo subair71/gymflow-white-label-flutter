@@ -1,10 +1,10 @@
+import '../../../../core/widgets/workspace_design.dart';
 import 'package:flutter/material.dart';
 import '../../../../core/router/workspace_session.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/config/tenant_brand_config.dart';
-import '../../../../core/widgets/brand_header.dart';
 import '../../../../core/widgets/status_badge.dart';
 import '../../domain/entities/member_entities.dart';
 import '../providers/member_providers.dart';
@@ -20,28 +20,26 @@ class MembersDirectoryScreen extends ConsumerWidget {
     final tt = Theme.of(context).textTheme;
 
     return Scaffold(
+      appBar: WorkspaceHeader(
+          title: 'Members',
+          group: 'Membership',
+          subtitle: '${brand.branchName} · Directory',
+          actions: [
+            if (ref.watch(workspaceSessionProvider).role == 'trainer')
+              IconButton(
+                  onPressed: () => context.push('/account'),
+                  icon: const Icon(Icons.account_circle_outlined))
+          ]),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            BrandHeader(
-              trailing: ref.watch(workspaceSessionProvider).role == 'trainer'
-                  ? IconButton(
-                      onPressed: () => context.push('/account'),
-                      icon: const Icon(Icons.account_circle))
-                  : FilledButton.icon(
-                      onPressed: () => context.push('/members/new'),
-                      icon: const Icon(Icons.person_add, size: 18),
-                      label: const Text('Add'),
-                    ),
-            ),
-            const SizedBox(height: 14),
             TextField(
               onChanged: (v) =>
                   ref.read(memberSearchQueryProvider.notifier).state = v,
-              decoration: InputDecoration(
-                hintText: 'Search members or ${brand.memberIdPrefix} ID...',
-                prefixIcon: const Icon(Icons.search),
+              decoration: const InputDecoration(
+                hintText: 'Search name, phone or ID',
+                prefixIcon: Icon(Icons.search),
               ),
             ),
             const SizedBox(height: 12),
@@ -84,6 +82,11 @@ class MembersDirectoryScreen extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: 14),
+            Row(children: [
+              Expanded(child: Text('Member directory', style: tt.titleLarge)),
+              Text('${members.length} members')
+            ]),
+            const SizedBox(height: 12),
             if (ref.watch(firestoreMembersStreamProvider).hasError)
               const Text(
                   'Unable to load members. Check your connection or access.')
@@ -121,6 +124,12 @@ class MembersDirectoryScreen extends ConsumerWidget {
                 ],
               ),
             ),
+            if (ref.watch(workspaceSessionProvider).role != 'trainer') ...[
+              const SizedBox(height: 20),
+              FilledButton(
+                  onPressed: () => context.push('/members/new'),
+                  child: const Text('Add member')),
+            ],
           ],
         ),
       ),

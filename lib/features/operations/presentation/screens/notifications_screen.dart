@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/config/tenant_brand_config.dart';
-import '../../../../core/widgets/status_badge.dart';
-import '../providers/operations_providers.dart';
+import '../../../../core/widgets/workspace_design.dart';
+import '../../../members/presentation/providers/member_providers.dart';
 
 class NotificationsScreen extends ConsumerWidget {
   const NotificationsScreen({super.key});
@@ -11,60 +12,64 @@ class NotificationsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final brand = ref.watch(tenantBrandProvider);
-    final rules = ref.watch(reminderRulesProvider);
-    final tt = Theme.of(context).textTheme;
-
+    final members = ref.watch(firestoreMembersStreamProvider);
+    final now = DateTime.now();
     return Scaffold(
-      appBar: AppBar(title: const Text('Notifications & reminders')),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
+        appBar: const WorkspaceHeader(
+            title: 'Reminders',
+            group: 'Growth & operations',
+            subtitle: 'Notifications and WhatsApp'),
+        body: ListView(padding: const EdgeInsets.all(18), children: [
           Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('Automated sender identity', style: tt.titleMedium),
-                  const SizedBox(height: 4),
-                  Text(
-                    'All WhatsApp & SMS alerts send under "${brand.gymName}".',
-                    style: tt.bodyMedium,
-                  ),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(height: 16),
-          Text('Reminder automations', style: tt.titleLarge),
-          const SizedBox(height: 8),
-          Card(
-            child: Column(
-              children: [
-                for (var i = 0; i < rules.length; i++) ...[
-                  if (i > 0) const Divider(height: 1),
-                  SwitchListTile(
-                    value: rules[i].enabled,
-                    onChanged: (v) => ref
-                        .read(reminderRulesProvider.notifier)
-                        .toggleRule(rules[i].id, v),
-                    title: Row(
-                      children: [
-                        Expanded(child: Text(rules[i].title)),
-                        StatusBadge(
-                          label: rules[i].channel,
-                          tone: BadgeTone.neutral,
-                        ),
-                      ],
-                    ),
-                    subtitle: Text(rules[i].description),
-                  ),
-                ],
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
+              child: Column(children: [
+            ListTile(
+                title: const Text('WhatsApp sender'),
+                subtitle: Text(brand.gymName)),
+            const Divider(height: 1),
+            ListTile(
+                title: const Text('Branch'), subtitle: Text(brand.branchName)),
+          ])),
+          const SizedBox(height: 18),
+          Text('Reminder automations',
+              style: Theme.of(context).textTheme.titleLarge),
+          const SizedBox(height: 12),
+          const Card(
+              child: Column(children: [
+            ListTile(
+                title: Text('Upcoming expiry'),
+                subtitle: Text(
+                    'WhatsApp reminder within three days of expiry for members who opted in.')),
+            Divider(height: 1),
+            ListTile(
+                title: Text('Member welcome'),
+                subtitle: Text(
+                    'Choose whether to send a welcome when adding a member.')),
+          ])),
+          const SizedBox(height: 18),
+          Text('Renewals due', style: Theme.of(context).textTheme.titleLarge),
+          const SizedBox(height: 10),
+          members.when(
+              loading: () => const LinearProgressIndicator(),
+              error: (_, __) => const Text('Unable to load renewals.'),
+              data: (items) {
+                final due = items
+                    .where((m) =>
+                        m.expiryDate.isBefore(now.add(const Duration(days: 7))))
+                    .toList()
+                  ..sort((a, b) => a.expiryDate.compareTo(b.expiryDate));
+                return Card(
+                    child: Column(children: [
+                  if (due.isEmpty)
+                    const ListTile(title: Text('No renewals due.')),
+                  for (final m in due)
+                    ListTile(
+                        title: Text(m.fullName),
+                        subtitle: Text(m.planName),
+                        trailing: Text(MaterialLocalizations.of(context)
+                            .formatShortDate(m.expiryDate)),
+                        onTap: () => context.push('/members/${m.id}'))
+                ]));
+              }),
+        ]));
   }
 }

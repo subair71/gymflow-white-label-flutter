@@ -1,3 +1,4 @@
+import '../../../../core/widgets/workspace_design.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -16,39 +17,20 @@ class ExpensesLedgerScreen extends ConsumerWidget {
     final tt = Theme.of(context).textTheme;
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Expenses & finance ledger'),
-        actions: [
-          TextButton.icon(
-            onPressed: () => ref
-                .read(expensesProvider.notifier)
-                .addQuickExpense('Sanitizer & Floor Supplies', 1200),
-            icon: const Icon(Icons.add),
-            label: const Text('Add'),
-          ),
-        ],
+      appBar: const WorkspaceHeader(
+        title: 'Expense ledger',
+        group: 'Branch & billing',
+        subtitle: 'Branch accounts',
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('Monthly expenses total', style: tt.labelMedium),
-                  const SizedBox(height: 4),
-                  Text(
-                    brand.formatMoney(total),
-                    style: tt.displaySmall?.copyWith(
-                      fontFeatures: const [FontFeature.tabularFigures()],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
+          SummaryPanel(
+              label: 'Branch expenses',
+              value: brand.formatMoney(total),
+              detail: '${expenses.length} ledger entries'),
+          const SizedBox(height: 18),
+          Text('Expense entries', style: tt.titleLarge),
           const SizedBox(height: 14),
           Card(
             child: Column(
@@ -70,6 +52,12 @@ class ExpensesLedgerScreen extends ConsumerWidget {
               ],
             ),
           ),
+          const SizedBox(height: 18),
+          FilledButton(
+              onPressed: () => ref
+                  .read(expensesProvider.notifier)
+                  .addQuickExpense('Cleaning supplies', 1200),
+              child: const Text('Add expense')),
         ],
       ),
     );

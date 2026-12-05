@@ -1,72 +1,91 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../router/workspace_session.dart';
+import 'workspace_design.dart';
 
-class AppShell extends StatelessWidget {
+class AppShell extends ConsumerWidget {
+  const AppShell(
+      {super.key, required this.currentLocation, required this.child});
   final String currentLocation;
   final Widget child;
-
-  const AppShell({
-    super.key,
-    required this.currentLocation,
-    required this.child,
-  });
-
-  int get _selectedIndex {
-    if (currentLocation.startsWith('/members')) return 1;
-    if (currentLocation.startsWith('/check-in')) return 2;
-    if (currentLocation.startsWith('/plans')) return 3;
-    return 0;
-  }
-
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final session = ref.watch(workspaceSessionProvider);
+    if (!session.active || !['owner', 'staff'].contains(session.role)) {
+      return child;
+    }
+    const tabs = [
+      ('/overview', 'Home', Icons.home_outlined),
+      ('/members', 'Members', Icons.group_outlined),
+      ('/members/new', 'Add member', Icons.add),
+      ('/notifications', 'Reminders', Icons.notifications_outlined),
+      ('/account', 'Account', Icons.person_outline)
+    ];
     final cs = Theme.of(context).colorScheme;
     return Scaffold(
-      body: child,
-      bottomNavigationBar: DecoratedBox(
-        decoration: BoxDecoration(
-          border: Border(
-            top: BorderSide(color: cs.outlineVariant.withValues(alpha: 0.85)),
-          ),
-        ),
-        child: NavigationBar(
-          selectedIndex: _selectedIndex,
-          onDestinationSelected: (idx) {
-            switch (idx) {
-              case 0:
-                context.go('/overview');
-              case 1:
-                context.go('/members');
-              case 2:
-                context.go('/check-in/scanner');
-              case 3:
-                context.go('/plans');
-            }
-          },
-          destinations: const [
-            NavigationDestination(
-              icon: Icon(Icons.dashboard_outlined),
-              selectedIcon: Icon(Icons.dashboard_rounded),
-              label: 'Overview',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.group_outlined),
-              selectedIcon: Icon(Icons.group_rounded),
-              label: 'Members',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.qr_code_scanner_outlined),
-              selectedIcon: Icon(Icons.qr_code_scanner_rounded),
-              label: 'Check-in',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.receipt_long_outlined),
-              selectedIcon: Icon(Icons.receipt_long_rounded),
-              label: 'Payments',
-            ),
-          ],
-        ),
-      ),
-    );
+        body: child,
+        bottomNavigationBar: Material(
+            color: cs.surfaceContainerLowest,
+            child: SafeArea(
+                top: false,
+                child: DecoratedBox(
+                    decoration: BoxDecoration(
+                        border:
+                            Border(top: BorderSide(color: cs.outlineVariant))),
+                    child: Row(children: [
+                      for (final tab in tabs)
+                        Expanded(
+                            child: Semantics(
+                                button: true,
+                                selected: currentLocation == tab.$1,
+                                label: tab.$2,
+                                excludeSemantics: true,
+                                child: InkWell(
+                                    onTap: () => tab.$1 == '/members/new'
+                                        ? context.push(tab.$1)
+                                        : context.go(tab.$1),
+                                    child: Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                            vertical: 6),
+                                        child: Column(
+                                            mainAxisSize: MainAxisSize.min,
+                                            children: [
+                                              Container(
+                                                  width: tab.$3 == Icons.add
+                                                      ? 32
+                                                      : 42,
+                                                  height: 30,
+                                                  decoration: BoxDecoration(
+                                                      color: tab.$3 == Icons.add
+                                                          ? crimson
+                                                          : currentLocation ==
+                                                                  tab.$1
+                                                              ? cs
+                                                                  .surfaceContainerLow
+                                                              : Colors
+                                                                  .transparent,
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              10)),
+                                                  child: Icon(tab.$3,
+                                                      size: 20,
+                                                      color: tab.$3 == Icons.add
+                                                          ? Colors.white
+                                                          : currentLocation ==
+                                                                  tab.$1
+                                                              ? cs.primary
+                                                              : cs.outline)),
+                                              if (tab.$3 != Icons.add)
+                                                Text(tab.$2,
+                                                    style: TextStyle(
+                                                        fontSize: 10,
+                                                        color:
+                                                            currentLocation ==
+                                                                    tab.$1
+                                                                ? cs.primary
+                                                                : cs.outline)),
+                                            ])))))
+                    ])))));
   }
 }

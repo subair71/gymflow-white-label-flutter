@@ -1,3 +1,4 @@
+import '../../../../core/widgets/workspace_design.dart';
 import '../../../../core/widgets/privacy_policy_link.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -5,7 +6,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/config/tenant_brand_config.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../../core/widgets/status_badge.dart';
 import '../../../../data/repositories/auth_repository.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
@@ -54,8 +54,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     final tt = Theme.of(context).textTheme;
 
     return Scaffold(
+      appBar: const WorkspaceHeader(
+          title: 'Sign in',
+          group: 'Account & setup',
+          subtitle: 'Access your gym workspace'),
       body: SafeArea(
-        child: Center(
+        child: Align(
+          alignment: Alignment.topCenter,
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(20),
             child: ConstrainedBox(
@@ -63,72 +68,22 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Container(
-                    padding: const EdgeInsets.all(22),
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [
-                          brand.primaryColor,
-                          brand.primaryContainerColor,
-                        ],
-                      ),
-                      borderRadius: BorderRadius.circular(24),
-                      boxShadow: [
-                        BoxShadow(
-                          color: brand.primaryColor.withValues(alpha: 0.25),
-                          blurRadius: 20,
-                          offset: const Offset(0, 8),
-                        ),
-                      ],
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Container(
-                              width: 48,
-                              height: 48,
-                              decoration: BoxDecoration(
-                                color: Colors.white.withValues(alpha: 0.18),
-                                borderRadius: BorderRadius.circular(14),
-                              ),
-                              alignment: Alignment.center,
-                              child: Text(
-                                brand.memberIdPrefix,
-                                style: tt.titleLarge?.copyWith(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.w800,
-                                ),
-                              ),
-                            ),
-                            const StatusBadge(
-                              label: 'MULTI-TENANT SAAS',
-                              tone: BadgeTone.neutral,
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 18),
-                        Text(
-                          brand.gymName,
-                          style: tt.headlineMedium?.copyWith(
-                            color: Colors.white,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          'Sign in to manage check-ins, members, and billing.',
-                          style: tt.bodyMedium?.copyWith(
-                            color: Colors.white.withValues(alpha: 0.88),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                  Card(
+                      color: cs.surfaceContainerLow,
+                      child: Padding(
+                          padding: const EdgeInsets.all(20),
+                          child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(brand.gymName,
+                                    style: tt.labelMedium
+                                        ?.copyWith(color: cs.primary)),
+                                const SizedBox(height: 18),
+                                Text('Welcome back.', style: tt.displaySmall),
+                                const SizedBox(height: 4),
+                                const Text(
+                                    'Sign in to open your gym workspace.'),
+                              ]))),
                   const SizedBox(height: 14),
                   Card(
                     child: Padding(
@@ -138,7 +93,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            Text('Account Sign In', style: tt.titleLarge),
+                            Text('Sign in to GymFlow', style: tt.titleLarge),
                             const SizedBox(height: 4),
                             Text(
                               'Owner, staff, or member credentials',

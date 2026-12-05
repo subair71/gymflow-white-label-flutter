@@ -1,3 +1,4 @@
+import '../../../../core/widgets/workspace_design.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -12,10 +13,18 @@ class OnlinePresenceScreen extends ConsumerWidget {
     final tt = Theme.of(context).textTheme;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Online presence & public links')),
+      appBar: const WorkspaceHeader(
+          title: 'Public links',
+          group: 'Growth & operations',
+          subtitle: 'Branch website and enquiries'),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          SummaryPanel(
+              label: 'Public branch profile',
+              value: brand.gymName,
+              detail: brand.branchName),
+          const SizedBox(height: 16),
           Card(
             child: Padding(
               padding: const EdgeInsets.all(16),
@@ -28,7 +37,7 @@ class OnlinePresenceScreen extends ConsumerWidget {
                       style: tt.bodyMedium),
                   const SizedBox(height: 12),
                   FilledButton.icon(
-                    onPressed: () {},
+                    onPressed: null,
                     icon: const Icon(Icons.share, size: 18),
                     label: const Text('Share gym signup link'),
                   ),

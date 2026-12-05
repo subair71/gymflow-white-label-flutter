@@ -1,9 +1,8 @@
+import '../../../../core/widgets/workspace_design.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/config/tenant_brand_config.dart';
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/widgets/kpi_card.dart';
 
 class AnalyticsReportsScreen extends ConsumerWidget {
   const AnalyticsReportsScreen({super.key});
@@ -18,40 +17,31 @@ class AnalyticsReportsScreen extends ConsumerWidget {
     final tt = Theme.of(context).textTheme;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Analytics & reports')),
+      appBar: const WorkspaceHeader(
+          title: 'Analytics',
+          group: 'Branch & billing',
+          subtitle: 'Branch reports'),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: KpiCard(
-                  title: 'Net revenue',
-                  value: brand.formatMoney(184500),
-                  subtitle: 'Expenses ${brand.formatMoney(42000)}',
-                  subtitleColor: AppColors.lightOutline,
-                  icon: Icons.trending_up,
-                  iconColor: AppColors.success,
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: KpiCard(
-                  title: 'Retention rate',
-                  value: '89%',
-                  subtitle: '+4% vs last mo',
-                  subtitleColor: AppColors.success,
-                  icon: Icons.loyalty,
-                  iconColor: cs.primary,
-                ),
-              ),
-            ],
-          ),
+          Row(children: [
+            Expanded(
+                child: SummaryPanel(
+                    label: 'Net revenue',
+                    value: brand.formatMoney(7650),
+                    detail: 'This month')),
+            const SizedBox(width: 8),
+            const Expanded(
+                child: SummaryPanel(
+                    label: 'Retention rate',
+                    value: '89%',
+                    detail: 'This month'))
+          ]),
           const SizedBox(height: 18),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('Daily check-ins', style: tt.titleLarge),
+              Text('Weekly attendance', style: tt.titleLarge),
               Text('Avg 54 / day', style: tt.labelMedium),
             ],
           ),
@@ -81,7 +71,8 @@ class AnalyticsReportsScreen extends ConsumerWidget {
                                         color: i == 6
                                             ? cs.secondaryContainer
                                             : cs.primary,
-                                        borderRadius: const BorderRadius.vertical(
+                                        borderRadius:
+                                            const BorderRadius.vertical(
                                           top: Radius.circular(6),
                                         ),
                                       ),
@@ -108,17 +99,20 @@ class AnalyticsReportsScreen extends ConsumerWidget {
               children: [
                 ListTile(
                   title: const Text('Membership renewals'),
-                  trailing: Text(brand.formatMoney(118000), style: tt.titleMedium),
+                  trailing:
+                      Text(brand.formatMoney(118000), style: tt.titleMedium),
                 ),
                 const Divider(height: 1),
                 ListTile(
                   title: const Text('Personal training (PT)'),
-                  trailing: Text(brand.formatMoney(38100), style: tt.titleMedium),
+                  trailing:
+                      Text(brand.formatMoney(38100), style: tt.titleMedium),
                 ),
                 const Divider(height: 1),
                 ListTile(
                   title: const Text('Events & workshops'),
-                  trailing: Text(brand.formatMoney(28400), style: tt.titleMedium),
+                  trailing:
+                      Text(brand.formatMoney(28400), style: tt.titleMedium),
                 ),
               ],
             ),
