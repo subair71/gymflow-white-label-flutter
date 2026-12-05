@@ -104,7 +104,7 @@ class TenantBrandConfig {
       };
 
   factory TenantBrandConfig.fromJson(Map<String, dynamic> json) {
-    final primaryHex = json['primaryColorHex'] as int? ?? 0xFFA1000C;
+    final primaryHex = json['primaryColorHex'] as int? ?? 0xFFBE1523;
     final containerHex = json['primaryContainerHex'] as int? ?? 0xFFC81E1E;
     final trialRaw = json['trialEndsAt'] as String?;
     return TenantBrandConfig(
@@ -133,7 +133,7 @@ class TenantBrandConfig {
     currencySymbol: '₹',
     localeCode: 'en_IN',
     slug: 'ultimate-fitness-kunnamkulam',
-    primaryColor: Color(0xFFA1000C),
+    primaryColor: Color(0xFFBE1523),
     primaryContainerColor: Color(0xFFC81E1E),
   );
 

@@ -1,3 +1,4 @@
+import '../../../../core/widgets/workspace_design.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -14,10 +15,21 @@ class TrainersPtScreen extends ConsumerWidget {
     final tt = Theme.of(context).textTheme;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Trainers & PT assignments')),
+      appBar: const WorkspaceHeader(
+          title: 'Trainers & PT',
+          group: 'Growth & operations',
+          subtitle: 'Personal training assignments'),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          SummaryPanel(
+              label: 'Training team',
+              value: '${trainers.length} trainers',
+              detail:
+                  '${trainers.fold<int>(0, (sum, t) => sum + t.activeClients)} PT clients'),
+          const SizedBox(height: 16),
+          Text('Client assignments', style: tt.titleLarge),
+          const SizedBox(height: 12),
           for (final t in trainers) ...[
             Card(
               child: Padding(

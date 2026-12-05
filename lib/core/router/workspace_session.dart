@@ -101,23 +101,32 @@ class WorkspaceSession extends ChangeNotifier {
     }
     final registration = ['/login', '/join', '/onboarding'].contains(path);
     if (uid == null) return registration ? null : '/login';
-    if (error != null) return path == '/account' ? null : '/account';
-    if (tenantId == null) {
-      return ['/account', '/join', '/onboarding'].contains(path)
+    if (error != null) {
+      return path == '/account' || path == '/account/settings'
           ? null
           : '/account';
     }
-    if (path == '/account') return null;
+    if (tenantId == null) {
+      return ['/account', '/account/settings', '/join', '/onboarding']
+              .contains(path)
+          ? null
+          : '/account';
+    }
+    if (path == '/account' || path == '/account/settings') return null;
     if (!active) {
       final dest = role == 'owner' ? '/subscribe' : '/account';
       return path == dest ? null : dest;
     }
     if (role == 'member') {
-      return path == '/member-portal' ? null : '/member-portal';
+      return path == '/member-portal' || path == '/member/pass'
+          ? null
+          : '/member-portal';
     }
     if (role == 'trainer') {
       return path == '/members' ||
-              path.startsWith('/members/') && path != '/members/new' ||
+              path.startsWith('/members/') &&
+                  path != '/members/new' &&
+                  !path.endsWith('/edit') ||
               path == '/member/pass'
           ? null
           : '/members';
@@ -127,8 +136,14 @@ class WorkspaceSession extends ChangeNotifier {
         ['/settings', '/subscribe', '/invite', '/staff'].contains(path)) {
       return '/account';
     }
+    if (role == 'owner' &&
+        (path == '/operations-preview' ||
+            path.startsWith('/operations-preview/'))) {
+      return null;
+    }
     const deskRoutes = [
       '/overview',
+      '/notifications',
       '/members',
       '/check-in/scanner',
       '/plans',

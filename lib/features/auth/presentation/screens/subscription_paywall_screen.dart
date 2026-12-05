@@ -1,3 +1,5 @@
+import '../../../../core/config/tenant_brand_config.dart';
+import '../../../../core/widgets/workspace_design.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -14,6 +16,7 @@ class SubscriptionPaywallScreen extends ConsumerStatefulWidget {
 
 class _PaywallState extends ConsumerState<SubscriptionPaywallScreen> {
   List<Package> packages = [];
+  Package? selected;
   bool busy = true, storeReady = false;
   String status = '';
   @override
@@ -29,6 +32,7 @@ class _PaywallState extends ConsumerState<SubscriptionPaywallScreen> {
       if (mounted) {
         setState(() {
           packages = result;
+          selected = result.firstOrNull;
           status = result.isEmpty ? 'Plans are currently unavailable.' : '';
         });
       }
@@ -71,26 +75,48 @@ class _PaywallState extends ConsumerState<SubscriptionPaywallScreen> {
   Widget build(BuildContext context) {
     final session = ref.watch(workspaceSessionProvider);
     return Scaffold(
-        appBar: AppBar(title: const Text('GymFlow Pro'), actions: [
-          IconButton(
-              onPressed: () => context.go('/account'),
-              icon: const Icon(Icons.account_circle_outlined))
-        ]),
+        appBar: WorkspaceHeader(
+            title: 'GymFlow Pro',
+            group: 'Branch & billing',
+            subtitle: 'Branch subscription',
+            actions: [
+              IconButton(
+                  onPressed: () => context.go('/account'),
+                  icon: const Icon(Icons.account_circle_outlined))
+            ]),
         body: ListView(padding: const EdgeInsets.all(20), children: [
-          Text(
-              session.active
-                  ? 'Gym access until ${MaterialLocalizations.of(context).formatMediumDate(session.until!.toLocal())}'
-                  : 'Choose a gym subscription',
-              style: Theme.of(context).textTheme.titleLarge),
-          const Text(
-              'One subscription covers your gym team, member directory, digital passes and attendance. Plans renew automatically until cancelled in Google Play.'),
-          for (final p in packages)
+          SummaryPanel(
+              label: 'Branch subscription',
+              value: 'GymFlow Pro',
+              detail:
+                  'Access for the ${ref.watch(tenantBrandProvider).branchName} workspace'),
+          if (session.active)
             Padding(
                 padding: const EdgeInsets.only(top: 12),
-                child: FilledButton(
-                    onPressed: busy ? null : () => checkout(p),
-                    child: Text(
-                        '${p.storeProduct.priceString} / ${p.packageType == PackageType.monthly ? "month" : "year"}'))),
+                child: Text(
+                    'Gym access until ${MaterialLocalizations.of(context).formatMediumDate(session.until!.toLocal())}')),
+          const SizedBox(height: 20),
+          Text('Billing period', style: Theme.of(context).textTheme.titleLarge),
+          const SizedBox(height: 12),
+          for (final p in packages)
+            Card(
+                child: ListTile(
+              leading: Icon(selected == p
+                  ? Icons.radio_button_checked
+                  : Icons.radio_button_off),
+              title: Text(p.storeProduct.title),
+              subtitle: Text(p.storeProduct.priceString),
+              selected: selected == p,
+              onTap: busy ? null : () => setState(() => selected = p),
+            )),
+          const Padding(
+              padding: EdgeInsets.symmetric(vertical: 16),
+              child: Text(
+                  'Plans renew automatically until cancelled in Google Play.')),
+          FilledButton(
+              onPressed:
+                  busy || selected == null ? null : () => checkout(selected),
+              child: const Text('Continue with Google Play')),
           if (busy) const LinearProgressIndicator(),
           if (status.isNotEmpty) Text(status),
           if (packages.isEmpty && !busy)

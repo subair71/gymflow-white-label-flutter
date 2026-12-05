@@ -13,7 +13,7 @@ class AppTheme {
       onPrimary: Colors.white,
       primaryContainer: brand.primaryContainerColor,
       onPrimaryContainer: const Color(0xFFFFDDD9),
-      secondary: const Color(0xFF545F73),
+      secondary: const Color(0xFF5A5152),
       onSecondary: Colors.white,
       secondaryContainer: AppColors.lightSecondaryContainer,
       onSecondaryContainer: AppColors.lightOnSecondaryContainer,
@@ -86,8 +86,7 @@ class AppTheme {
         isDark ? AppColors.darkSurfaceLow : AppColors.lightSurfaceLowest;
     final inputFill =
         isDark ? AppColors.darkSurfaceLow : AppColors.lightSurfaceLowest;
-    final buttonBg =
-        isDark ? brand.primaryContainerColor : brand.primaryColor;
+    final buttonBg = isDark ? brand.primaryContainerColor : brand.primaryColor;
 
     final textTheme = TextTheme(
       displaySmall: AppTypography.displayLg(onSurface),
@@ -101,6 +100,8 @@ class AppTheme {
 
     return ThemeData(
       useMaterial3: true,
+      fontFamily: "Open Sans",
+      fontFamilyFallback: const ["GymFlow Numbers"],
       colorScheme: colorScheme,
       scaffoldBackgroundColor: colorScheme.surface,
       textTheme: textTheme,
@@ -118,7 +119,7 @@ class AppTheme {
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(14),
           side: BorderSide(color: outlineVariant.withValues(alpha: 0.9)),
         ),
       ),
@@ -147,7 +148,7 @@ class AppTheme {
       ),
       chipTheme: ChipThemeData(
         backgroundColor: cardColor,
-        selectedColor: colorScheme.primary.withValues(alpha: 0.14),
+        selectedColor: colorScheme.primary.withValues(alpha: 0.10),
         side: BorderSide(color: outlineVariant),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(9999),
@@ -184,8 +185,7 @@ class AppTheme {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(14),
         ),
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
@@ -197,7 +197,7 @@ class AppTheme {
         height: 68,
         backgroundColor: colorScheme.surfaceContainerLowest,
         surfaceTintColor: Colors.transparent,
-        indicatorColor: colorScheme.primary.withValues(alpha: 0.14),
+        indicatorColor: colorScheme.primary.withValues(alpha: 0.10),
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
           final selected = states.contains(WidgetState.selected);
           return AppTypography.labelSm(

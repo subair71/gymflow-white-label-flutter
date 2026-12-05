@@ -17,6 +17,9 @@ final plansListProvider = Provider<List<MembershipPlan>>((ref) {
 });
 
 class TrainersNotifier extends Notifier<List<TrainerCoach>> {
+  TrainersNotifier({this.preview = false});
+  final bool preview;
+
   @override
   List<TrainerCoach> build() {
     return ref.read(growthRepositoryProvider).fetchTrainers();
@@ -31,18 +34,18 @@ class TrainersNotifier extends Notifier<List<TrainerCoach>> {
         else
           t,
     ];
-    if (updated != null && Firebase.apps.isNotEmpty) {
+    if (updated != null && !preview && Firebase.apps.isNotEmpty) {
       final tenantId = LocalCacheService.instance.activeTenantId ?? 'default';
       FirebaseFirestore.instance
           .collection('tenants/$tenantId/trainers')
           .doc(trainerId)
-          .set({'activeClients': updated.activeClients}, SetOptions(merge: true));
+          .set({'activeClients': updated.activeClients},
+              SetOptions(merge: true));
     }
   }
 }
 
-final trainersProvider =
-    NotifierProvider<TrainersNotifier, List<TrainerCoach>>(
+final trainersProvider = NotifierProvider<TrainersNotifier, List<TrainerCoach>>(
   TrainersNotifier.new,
 );
 

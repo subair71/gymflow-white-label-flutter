@@ -1,3 +1,4 @@
+import '../../../../core/widgets/workspace_design.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -94,33 +95,21 @@ class _RecordPaymentScreenState extends ConsumerState<RecordPaymentScreen> {
       ('bank', 'Bank', Icons.account_balance_outlined),
     ];
 
-    final initials = widget.memberName
-        .trim()
-        .split(RegExp(r'\s+'))
-        .where((w) => w.isNotEmpty)
-        .take(2)
-        .map((w) => w[0].toUpperCase())
-        .join();
-
     return Scaffold(
-      appBar: AppBar(title: const Text('Record Payment')),
+      appBar: WorkspaceHeader(
+          title: 'Record payment',
+          group: 'Branch & billing',
+          subtitle: widget.memberName),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Card(
-            child: ListTile(
-              leading: CircleAvatar(
-                backgroundColor: cs.primary.withValues(alpha: 0.14),
-                foregroundColor: cs.primary,
-                child: Text(
-                  initials.isEmpty ? 'M' : initials,
-                  style: tt.titleMedium?.copyWith(fontWeight: FontWeight.w700),
-                ),
-              ),
-              title: Text(widget.memberName, style: tt.titleMedium),
-              subtitle: Text(widget.memberPhone),
-            ),
-          ),
+          ValueListenableBuilder<TextEditingValue>(
+              valueListenable: _amountCtrl,
+              builder: (context, amount, _) => SummaryPanel(
+                  label: 'Payment amount',
+                  value:
+                      '${brand.currencySymbol}${amount.text.isEmpty ? "0" : amount.text}',
+                  detail: '${widget.memberName} · ${widget.memberId}')),
           const SizedBox(height: 12),
           Card(
             child: Padding(

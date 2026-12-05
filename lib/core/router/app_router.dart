@@ -1,3 +1,5 @@
+import '../widgets/operations_preview.dart';
+import '../widgets/workspace_design.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -42,9 +44,22 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     routes: [
       GoRoute(
           path: '/loading',
-          builder: (_, __) =>
-              const Scaffold(body: Center(child: CircularProgressIndicator()))),
-      GoRoute(path: '/account', builder: (_, __) => const WorkspaceAccount()),
+          builder: (_, __) => const Scaffold(
+              appBar: WorkspaceHeader(
+                  title: 'Loading workspace',
+                  group: 'Account & setup',
+                  subtitle: 'GymFlow account'),
+              body: Center(
+                  child: Column(mainAxisSize: MainAxisSize.min, children: [
+                CircularProgressIndicator(),
+                SizedBox(height: 24),
+                Text('Opening your gym'),
+                SizedBox(height: 8),
+                Text('Checking your branch access…')
+              ])))),
+      GoRoute(
+          path: '/account/settings',
+          builder: (_, __) => const WorkspaceAccount(settings: true)),
       GoRoute(path: '/join', builder: (_, __) => const GymInvitationScreen()),
       GoRoute(
           path: '/invite',
@@ -64,7 +79,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/member-portal',
-        builder: (_, __) => const MemberDigitalPassScreen(),
+        builder: (_, __) => const MemberDigitalPassScreen(home: true),
       ),
       ShellRoute(
         navigatorKey: _shellNavigatorKey,
@@ -73,6 +88,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           child: child,
         ),
         routes: [
+          GoRoute(
+              path: '/account', builder: (_, __) => const WorkspaceAccount()),
+          GoRoute(
+              path: '/notifications',
+              builder: (_, __) => const NotificationsScreen()),
           GoRoute(
             path: '/overview',
             builder: (_, __) => const OverviewScreen(),
@@ -83,7 +103,9 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: '/check-in/scanner',
-            builder: (_, __) => const QrScannerScreen(),
+            builder: (_, state) => QrScannerScreen(
+                manual: state.uri.queryParameters['method'] == 'manual',
+                initialId: state.uri.queryParameters['id']),
           ),
           GoRoute(
             path: '/plans',
@@ -92,17 +114,26 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         ],
       ),
       GoRoute(
+          path: '/operations-preview',
+          builder: (_, __) => const OperationsPreview(),
+          routes: [
+            GoRoute(
+                path: ':screen',
+                builder: (_, state) =>
+                    OperationsPreview(screen: state.pathParameters['screen']))
+          ]),
+      GoRoute(
         path: '/schedule',
         builder: (_, __) => const WorkoutScheduleScreen(),
-      ),
-      GoRoute(
-        path: '/notifications',
-        builder: (_, __) => const NotificationsScreen(),
       ),
       GoRoute(
         path: '/members/new',
         builder: (_, __) => const AddEditMemberScreen(),
       ),
+      GoRoute(
+          path: '/members/:id/edit',
+          builder: (_, state) =>
+              EditMemberRoute(id: state.pathParameters['id']!)),
       GoRoute(
         path: '/members/:id',
         builder: (_, state) => MemberProfileScreen(

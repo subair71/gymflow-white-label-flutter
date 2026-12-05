@@ -1,3 +1,4 @@
+import '../../../../core/widgets/workspace_design.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -19,10 +20,34 @@ class EnquiriesLeadsScreen extends ConsumerWidget {
         : leads.where((l) => l.stage == stageFilter).toList();
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Membership enquiries & leads')),
+      appBar: const WorkspaceHeader(
+          title: 'Enquiries',
+          group: 'Growth & operations',
+          subtitle: 'Membership leads'),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          Row(children: [
+            for (final metric in [
+              ('New leads', LeadStage.newLead),
+              ('Trials booked', LeadStage.trial)
+            ])
+              Expanded(
+                  child: Card(
+                      child: Padding(
+                          padding: const EdgeInsets.all(14),
+                          child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(metric.$1),
+                                Text(
+                                    '${leads.where((l) => l.stage == metric.$2).length}',
+                                    style: tt.displaySmall)
+                              ]))))
+          ]),
+          const SizedBox(height: 20),
+          Text('Lead pipeline', style: tt.titleLarge),
+          const SizedBox(height: 10),
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Row(
@@ -31,8 +56,9 @@ class EnquiriesLeadsScreen extends ConsumerWidget {
                   FilterChip(
                     label: Text(stage.name),
                     selected: stageFilter == stage,
-                    onSelected: (_) =>
-                        ref.read(leadStageFilterProvider.notifier).state = stage,
+                    onSelected: (_) => ref
+                        .read(leadStageFilterProvider.notifier)
+                        .state = stage,
                   ),
                   const SizedBox(width: 8),
                 ],

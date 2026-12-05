@@ -1,3 +1,4 @@
+import '../../../../core/widgets/workspace_design.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -15,10 +16,21 @@ class EventsTicketingScreen extends ConsumerWidget {
     final tt = Theme.of(context).textTheme;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Events & ticketing')),
+      appBar: const WorkspaceHeader(
+          title: 'Events & tickets',
+          group: 'Growth & operations',
+          subtitle: 'Workshops and branch events'),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          if (events.isNotEmpty) ...[
+            SummaryPanel(
+                label: 'Workshop ticket',
+                value: events.first.title,
+                detail:
+                    '${events.first.dateTime} · ${events.first.soldCount} tickets issued'),
+            const SizedBox(height: 16)
+          ],
           for (final ev in events) ...[
             Card(
               child: Padding(
@@ -46,7 +58,7 @@ class EventsTicketingScreen extends ConsumerWidget {
                       children: [
                         Expanded(
                           child: OutlinedButton.icon(
-                            onPressed: () {},
+                            onPressed: null,
                             icon: const Icon(Icons.share, size: 18),
                             label: const Text('Share link'),
                           ),
@@ -54,7 +66,7 @@ class EventsTicketingScreen extends ConsumerWidget {
                         const SizedBox(width: 8),
                         Expanded(
                           child: FilledButton.icon(
-                            onPressed: () {},
+                            onPressed: null,
                             icon: const Icon(Icons.qr_code_scanner, size: 18),
                             label: const Text('Verify ticket'),
                           ),

@@ -1,3 +1,4 @@
+import '../../../../core/widgets/workspace_design.dart';
 import 'dart:io';
 
 import 'package:firebase_storage/firebase_storage.dart';
@@ -25,7 +26,7 @@ class _GymSettingsScreenState extends ConsumerState<GymSettingsScreen> {
   bool _savingBrand = false;
 
   static const _palette = [
-    Color(0xFFA1000C),
+    Color(0xFFBE1523),
     Color(0xFF00508B),
     Color(0xFF15803D),
     Color(0xFF6D28D9),
@@ -145,10 +146,18 @@ class _GymSettingsScreenState extends ConsumerState<GymSettingsScreen> {
     final cs = Theme.of(context).colorScheme;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Settings & White-Label Brand')),
+      appBar: const WorkspaceHeader(
+          title: 'Gym settings',
+          group: 'Branch & billing',
+          subtitle: 'Brand and branch preferences'),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          SummaryPanel(
+              label: brand.memberIdPrefix,
+              value: brand.gymName,
+              detail: brand.branchName),
+          const SizedBox(height: 12),
           Card(
             child: ListTile(
               leading:
@@ -166,7 +175,7 @@ class _GymSettingsScreenState extends ConsumerState<GymSettingsScreen> {
             ),
           ),
           const SizedBox(height: 16),
-          Text('Customize your gym app', style: tt.titleLarge),
+          Text('Brand details', style: tt.titleLarge),
           const SizedBox(height: 8),
           Card(
             child: Padding(
